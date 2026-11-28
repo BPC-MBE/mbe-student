@@ -1,0 +1,2 @@
+# mbe-student
+Student scripts
