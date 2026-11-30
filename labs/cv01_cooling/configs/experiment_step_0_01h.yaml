@@ -1,0 +1,6 @@
+# Experiment: jemný krok h = 0,01 h (krok v legacy/converted/cv01_cooling/configs/base.yaml).
+# Odchylku porovnejte s výchozím krokem 0,1 h: u Eulerovy metody klesne přibližně desetkrát.
+# Spuštění: python main.py configs/experiment_step_0_01h.yaml
+
+solver:
+  h: 0.01             # krok [h]

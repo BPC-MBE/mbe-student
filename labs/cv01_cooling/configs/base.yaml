@@ -1,0 +1,38 @@
+# Konfigurace cvičení 1: ochlazování tělesa (výchozí hodnoty podle zadání).
+# Experimenty přepisují jen vybrané hodnoty: python main.py configs/experiment_<název>.yaml
+
+model:                # prezentace cvičení 1, s. 9
+  tau0: 100.0         # počáteční teplota tělesa τ(0) [°C]
+  tau_p: 20.0         # teplota okolí τp [°C]
+  k: 0.5              # rychlostní konstanta ochlazování [h^-1]
+
+time:
+  t_end: 10.0         # konec simulace [h] (mbe_cv01_symb_euler_2026.m: tmax)
+
+solver:               # vlastní integrátor (integrators.py, continuity gate)
+  method: euler       # euler | rk2 | rk4 (rk2 a rk4 se doplňují ve cvičení 2)
+  h: 0.1              # krok [h] (mbe_cv01_symb_euler_2026.m: deltaT); libovolný kladný
+
+# Model v Simulinku (mbe_cv01_simulink_2025.slx) má řešič VariableStepAuto, RelTol 1e-3,
+# AbsTol auto, MaxStep auto, StopTime 10; spojitou simulaci zde provádí solve_ivp níže.
+reference:            # solve_ivp, obdoba ode45 (bonus v mbe_cv01_symb_euler_2026.m);
+                      # testy proti přesnému řešení nastavují vlastní, přísnější toleranci
+  method: RK45        # RK45 | RK23 | DOP853 | Radau | BDF | LSODA
+  rtol: 1.0e-3        # relativní tolerance (výchozí hodnota ode45 i solve_ivp)
+  atol: 1.0e-6        # absolutní tolerance [°C] (výchozí hodnota ode45 i solve_ivp)
+
+analytical:
+  h_plot: 0.01        # krok mřížky pro vykreslení analytického řešení [h] (t_ana v MATLABu)
+
+output:
+  table_rows: 10      # počet řádků tabulky diskrétní simulace vypsaných do terminálu
+
+plotting:
+  figsize: [9.0, 5.5] # velikost grafu [palce]
+  font_size: 12       # velikost písma popisků [pt]
+  colors:             # barvy jako v MATLABu: diskrétní 'rx', analytické 'b', ode45 'gx'
+    numerical: red
+    analytical: blue
+    reference: green
+  save: false         # true = uložit grafy do adresáře graphs/ (PNG)
+  dpi: 150            # rozlišení uložených grafů [bodů na palec]

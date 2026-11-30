@@ -1,2 +1,19 @@
-# mbe-student
-Student scripts
+# BPC-MBE – šablony cvičení
+
+Repozitář obsahuje šablony cvičení předmětu BPC-MBE (Modely v biologii a epidemiologii). Zadání cvičení, přednášky a příklady k procvičení jsou na webu předmětu: <https://bpc-mbe.github.io/mbe-student/>.
+
+## Cvičení
+
+- [`labs/cv01_cooling/`](labs/cv01_cooling/README.md): Cvičení 1: Ochlazování tělesa
+
+## Použití
+
+Šablonu jednoho cvičení lze stáhnout z webu jako zip. Všechna cvičení najednou:
+
+```
+git clone --single-branch https://github.com/BPC-MBE/mbe-student.git
+```
+
+Každé cvičení se spouští ze svého adresáře a má vlastní `requirements.txt`; postup uvádí `README.md` cvičení. Aktualizace šablon se stáhnou příkazem `git pull`.
+
+Repozitář generuje CI z podkladů vyučujících; ruční změny v něm se přepisují. Adresář `.site/` obsahuje nástroje publikace a pro cvičení se nepoužívá.

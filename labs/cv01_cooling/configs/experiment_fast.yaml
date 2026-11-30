@@ -1,0 +1,6 @@
+# Experiment: rychlejší ochlazování, k = 1 h^-1 (legacy/converted/cv01_cooling,
+# experiment_fast.yaml; varianta v komentáři bloku Gain v mbe_cv01_simulink_2025.slx).
+# Spuštění: python main.py configs/experiment_fast.yaml
+
+model:
+  k: 1.0              # rychlostní konstanta ochlazování [h^-1]

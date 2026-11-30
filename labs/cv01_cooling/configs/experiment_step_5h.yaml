@@ -1,0 +1,9 @@
+# Experiment: příliš velký krok h = 5 h (k·h > 2). Eulerova metoda je nestabilní,
+# odchylka od teploty okolí v každém kroku roste (1 − k·h = −1,5).
+# Spuštění: python main.py configs/experiment_step_5h.yaml
+
+time:
+  t_end: 30.0         # konec simulace [h]
+
+solver:
+  h: 5.0              # krok [h]

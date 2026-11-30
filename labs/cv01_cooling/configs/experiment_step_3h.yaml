@@ -1,0 +1,6 @@
+# Experiment: hrubý krok h = 3 h. Eulerova metoda kmitá kolem teploty okolí
+# (1 − k·h = −0,5). Konec simulace 10 h není násobkem kroku: poslední krok je 1 h.
+# Spuštění: python main.py configs/experiment_step_3h.yaml
+
+solver:
+  h: 3.0              # krok [h]
