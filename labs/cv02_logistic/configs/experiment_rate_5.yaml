@@ -1,0 +1,7 @@
+# Experiment: rychlý růst, r = 5 roků^-1 (varianta v komentáři bloku Gain
+# v mbe_cv02_simulink_2025.slx: 1 %[1 2 5]; zadání f). Porovnejte odchylky metod
+# s výchozím r = 1: při stejném kroku je r·h pětkrát větší.
+# Spuštění: python main.py configs/experiment_rate_5.yaml
+
+model:
+  r: 5.0              # rychlostní konstanta růstu [roky^-1]

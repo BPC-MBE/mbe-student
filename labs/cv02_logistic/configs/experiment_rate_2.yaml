@@ -1,0 +1,6 @@
+# Experiment: rychlejší růst, r = 2 roky^-1 (varianta v komentáři bloku Gain
+# v mbe_cv02_simulink_2025.slx: 1 %[1 2 5]; zadání f).
+# Spuštění: python main.py configs/experiment_rate_2.yaml
+
+model:
+  r: 2.0              # rychlostní konstanta růstu [roky^-1]

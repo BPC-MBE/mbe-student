@@ -1,0 +1,11 @@
+# Experiment: příliš velký krok h = 2,5 roku (r·h > 2). Eulerova metoda v okolí
+# kapacity prostředí K kmitá a k rovnovážnému stavu P = K nekonverguje; RK2 se ustálí
+# na hodnotě, která rovnovážným stavem modelu není. U proměnné kapacity K(t) výpočet
+# všech tří metod diverguje.
+# Spuštění: python main.py configs/experiment_step_2_5.yaml
+
+time:
+  t_end: 30.0         # konec simulace [roky]
+
+solver:
+  h: 2.5              # krok [roky]

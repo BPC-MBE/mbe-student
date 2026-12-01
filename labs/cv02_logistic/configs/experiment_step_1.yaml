@@ -1,0 +1,5 @@
+# Experiment: hrubý krok h = 1 rok (zadání e). Odchylky metod se zřetelně liší.
+# Spuštění: python main.py configs/experiment_step_1.yaml
+
+solver:
+  h: 1.0              # krok [roky]
