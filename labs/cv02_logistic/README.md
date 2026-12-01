@@ -54,7 +54,7 @@ Model se nakonec rozšíří o kapacitu prostředí proměnnou v čase.
 
 - Diferenciální rovnice 1. řádu, žádné omezení, řešením je rostoucí exponenciála:
 
-  $$\frac{dP(t)}{dt} = r \cdot P(t)$$
+    $$\frac{dP(t)}{dt} = r \cdot P(t)$$
 
 - Stavovou proměnnou je četnost populace $P$.
 - Nezávislou proměnnou je čas $t$.
@@ -92,13 +92,13 @@ $$\frac{dP(t)}{dt} = 0 \Rightarrow r \cdot P(t) = 0$$
 Potom:
 
 - a) stagnace, $r = 0$ (systém na mezi stability),
-- b) žádná populace, $P = 0$ (stabilní pro $r < 0$).
+- b) žádná populace, $P = 0$ – rovnovážný stav pro každé $r$; stabilní pro $r < 0$, nestabilní pro $r > 0$.
 
 ### Logistický model
 
 - Exponenciální růst, ale omezený kapacitou prostředí:
 
-  $$\frac{dP(t)}{dt} = r \cdot P(t) \cdot \left(1 - \frac{P(t)}{K}\right)$$
+    $$\frac{dP(t)}{dt} = r \cdot P(t) \cdot \left(1 - \frac{P(t)}{K}\right)$$
 
 - Stavovou proměnnou je četnost populace $P$.
 - Nezávislou proměnnou je čas $t$.
@@ -165,10 +165,12 @@ Potom:
   rovnovážných stavů.
 - Obecně se rozlišují stavy stabilní, nestabilní, na mezi stability, oscilační, …
 - U jednoduchých modelů lze využít limitu pro čas jdoucí k $+\infty$.
-- Postup pro stanovení:
-  1. derivace rovnice modelu podle stavové proměnné,
-  2. zjištění znaménka po dosazení stacionárního stavu do derivace z bodu 1,
-  3. ověření znaménka výsledku tohoto dosazení:
+
+Postup pro stanovení:
+
+1. derivace rovnice modelu podle stavové proměnné,
+2. zjištění znaménka po dosazení stacionárního stavu do derivace z bodu 1,
+3. ověření znaménka výsledku tohoto dosazení:
 
 | znaménko | stabilita |
 |---|---|
@@ -202,27 +204,27 @@ $f(P) = 0$ řeší `sp.solve`, derivaci počítá `sp.diff` a dosazení metoda `
   odhad nebo podmínka).
 - Eulerova metoda:
 
-  $$y_{n+1} = y_n + \Delta t \cdot f(t_n, y_n), \qquad n = 0, 1, 2, \dots$$
+    $$y_{n+1} = y_n + \Delta t \cdot f(t_n, y_n), \qquad n = 0, 1, 2, \dots$$
 
 - Rungeova-Kuttova metoda 2. řádu:
 
-  $$k_1 = \Delta t \cdot f(t_n, y_n)$$
+    $$k_1 = \Delta t \cdot f(t_n, y_n)$$
 
-  $$k_2 = \Delta t \cdot f\left(t_n + \frac{\Delta t}{2}, y_n + \frac{k_1}{2}\right)$$
+    $$k_2 = \Delta t \cdot f\left(t_n + \frac{\Delta t}{2}, y_n + \frac{k_1}{2}\right)$$
 
-  $$y_{n+1} = y_n + k_2$$
+    $$y_{n+1} = y_n + k_2$$
 
 - Rungeova-Kuttova metoda 4. řádu:
 
-  $$k_1 = \Delta t \cdot f(t_n, y_n)$$
+    $$k_1 = \Delta t \cdot f(t_n, y_n)$$
 
-  $$k_2 = \Delta t \cdot f\left(t_n + \frac{\Delta t}{2}, y_n + \frac{k_1}{2}\right)$$
+    $$k_2 = \Delta t \cdot f\left(t_n + \frac{\Delta t}{2}, y_n + \frac{k_1}{2}\right)$$
 
-  $$k_3 = \Delta t \cdot f\left(t_n + \frac{\Delta t}{2}, y_n + \frac{k_2}{2}\right)$$
+    $$k_3 = \Delta t \cdot f\left(t_n + \frac{\Delta t}{2}, y_n + \frac{k_2}{2}\right)$$
 
-  $$k_4 = \Delta t \cdot f(t_n + \Delta t, y_n + k_3)$$
+    $$k_4 = \Delta t \cdot f(t_n + \Delta t, y_n + k_3)$$
 
-  $$y_{n+1} = y_n + \frac{k_1}{6} + \frac{k_2}{3} + \frac{k_3}{3} + \frac{k_4}{6}$$
+    $$y_{n+1} = y_n + \frac{k_1}{6} + \frac{k_2}{3} + \frac{k_3}{3} + \frac{k_4}{6}$$
 
 Krok $\Delta t$ se v kódu značí `h`. Podrobněji viz přednáška 3 (Matematické a počítačové
 modely); populační modely viz přednáška 4 (Modely jednodruhových populací).
@@ -307,13 +309,13 @@ rovnicí.
    řešení a řešení `solve_ivp` a vypíše tabulku hodnot a největší odchylky od analytického
    řešení. Porovnejte výsledky pro různé hodnoty časového kroku $\Delta t$:
 
-   | Experiment | Krok | Co sledovat |
-   |---|---|---|
-   | (bez argumentu, `base.yaml`) | 0,1 roku | výchozí nastavení |
-   | `configs\experiment_step_0_2.yaml` | 0,2 roku | jak se změní odchylky metod při dvojnásobném kroku |
-   | `configs\experiment_step_0_5.yaml` | 0,5 roku | Eulerova metoda se od analytického řešení zřetelně odchyluje |
-   | `configs\experiment_step_1.yaml` | 1 rok | rozdíl přesnosti metod 1., 2. a 4. řádu |
-   | `configs\experiment_step_2_5.yaml` | 2,5 roku | příliš velký krok ($r \cdot \Delta t > 2$): výsledek neodpovídá modelu (konec simulace 30 let) |
+    | Experiment | Krok | Co sledovat |
+    |---|---|---|
+    | (bez argumentu, `base.yaml`) | 0,1 roku | výchozí nastavení |
+    | `configs\experiment_step_0_2.yaml` | 0,2 roku | jak se změní odchylky metod při dvojnásobném kroku |
+    | `configs\experiment_step_0_5.yaml` | 0,5 roku | Eulerova metoda se od analytického řešení zřetelně odchyluje |
+    | `configs\experiment_step_1.yaml` | 1 rok | rozdíl přesnosti metod 1., 2. a 4. řádu |
+    | `configs\experiment_step_2_5.yaml` | 2,5 roku | příliš velký krok ($r \cdot \Delta t > 2$): výsledek neodpovídá modelu (konec simulace 30 let) |
 
 6. **Vliv parametrů $r$ a $P(0)$ (f).** Pro hodnotu kapacity $K = 1$ (normalizované hodnoty
    $P$) testujte vliv nastavení parametrů $r$ a $P(0)$ i v diskrétní simulaci. Model
@@ -321,29 +323,29 @@ rovnicí.
    v posledním řádku jako doplňující experiment mimo bod f). Hodnoty všech experimentů
    pocházejí z modelu v Simulinku:
 
-   | Experiment | Hodnota | Co sledovat |
-   |---|---|---|
-   | `configs\experiment_rate_2.yaml`, `configs\experiment_rate_5.yaml` | $r = 2$, $r = 5$ rok⁻¹ | rychlost dosažení kapacity; přesnost metod při stejném kroku |
-   | `configs\experiment_rate_0.yaml` | $r = 0$ | stagnace (systém na mezi stability) |
-   | `configs\experiment_rate_minus_1.yaml` | $r = -1$ rok⁻¹ | úbytek populace; stabilní stav $P = 0$ |
-   | `configs\experiment_initial_0_3.yaml`, `configs\experiment_initial_0_6.yaml` | $P(0) = 0{,}3$, $P(0) = 0{,}6$ | tvar průběhu pro různý počáteční stav |
-   | `configs\experiment_initial_1_6.yaml` | $P(0) = 1{,}6$ | populace nad kapacitou prostředí klesá ke $K$ |
-   | `configs\experiment_capacity_2.yaml`, `configs\experiment_capacity_5.yaml` | $K = 2$, $K = 5$ | doplňující experiment (mimo bod f): jiná kapacita prostředí, varianty modelu v Simulinku |
+    | Experiment | Hodnota | Co sledovat |
+    |---|---|---|
+    | `configs\experiment_rate_2.yaml`, `configs\experiment_rate_5.yaml` | $r = 2$, $r = 5$ rok⁻¹ | rychlost dosažení kapacity; přesnost metod při stejném kroku |
+    | `configs\experiment_rate_0.yaml` | $r = 0$ | stagnace (systém na mezi stability) |
+    | `configs\experiment_rate_minus_1.yaml` | $r = -1$ rok⁻¹ | úbytek populace; stabilní stav $P = 0$ |
+    | `configs\experiment_initial_0_3.yaml`, `configs\experiment_initial_0_6.yaml` | $P(0) = 0{,}3$, $P(0) = 0{,}6$ | tvar průběhu pro různý počáteční stav |
+    | `configs\experiment_initial_1_6.yaml` | $P(0) = 1{,}6$ | populace nad kapacitou prostředí klesá ke $K$ |
+    | `configs\experiment_capacity_2.yaml`, `configs\experiment_capacity_5.yaml` | $K = 2$, $K = 5$ | doplňující experiment (mimo bod f): jiná kapacita prostředí, varianty modelu v Simulinku |
 
-   Další hodnoty lze nastavit vlastním souborem, který obsahuje jen přepisované klíče,
-   například `configs\muj_experiment.yaml`:
+    Další hodnoty lze nastavit vlastním souborem, který obsahuje jen přepisované klíče,
+    například `configs\muj_experiment.yaml`:
 
-   ```yaml
-   model:
-     r: 3.0
-     P0: 0.05
-   solver:
-     h: 0.2
-   ```
+    ```yaml
+    model:
+      r: 3.0
+      P0: 0.05
+    solver:
+      h: 0.2
+    ```
 
-   Spuštění: `python main.py configs\muj_experiment.yaml`. Hodnoty, se kterými výpočet
-   nefunguje (např. krok $h \le 0$, $P(0) \le 0$ nebo $K \le 0$), program odmítne hláškou
-   `Chyba konfigurace`.
+    Spuštění: `python main.py configs\muj_experiment.yaml`. Hodnoty, se kterými výpočet
+    nefunguje (např. krok $h \le 0$, $P(0) \le 0$ nebo $K \le 0$), program odmítne hláškou
+    `Chyba konfigurace`.
 
 7. **Proměnná kapacita prostředí (g).** Model rozšiřte o časově proměnnou kapacitu prostředí
    v podobě harmonického průběhu, který je zadán rovnicí
@@ -353,11 +355,11 @@ rovnicí.
    přesného řešení (model nemá analytické řešení, přesné řešení počítá `solve_ivp`
    s tolerancí `rtol = 1e-10`). Sledujte:
 
-   | Experiment | Co sledovat |
-   |---|---|
-   | (bez argumentu, `base.yaml`) | odchylky metod; `solve_ivp` s tolerancemi funkce `ode45` volí dlouhé kroky a průběh se od přesného řešení odchyluje |
-   | `configs\experiment_simulink_solver.yaml` | `solve_ivp` s největším krokem 0,01 jako model v Simulinku |
-   | `configs\experiment_step_0_5.yaml`, `configs\experiment_step_1.yaml` | vliv kroku: krok srovnatelný s periodou $K(t)$ (2 roky) |
+    | Experiment | Co sledovat |
+    |---|---|
+    | (bez argumentu, `base.yaml`) | odchylky metod; `solve_ivp` s tolerancemi funkce `ode45` volí dlouhé kroky a průběh se od přesného řešení odchyluje |
+    | `configs\experiment_simulink_solver.yaml` | `solve_ivp` s největším krokem 0,01 jako model v Simulinku |
+    | `configs\experiment_step_0_5.yaml`, `configs\experiment_step_1.yaml` | vliv kroku: krok srovnatelný s periodou $K(t)$ (2 roky) |
 
 ## Spuštění
 

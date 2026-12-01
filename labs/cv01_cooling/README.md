@@ -133,11 +133,11 @@ sp.dsolve(sp.Eq(x(t).diff(t), A), x(t), ics={x(0): x0})   # Eq(x(t), A*t + x0)
   odhad nebo podmínka).
 - Hodnota řešení v dalších bodech se vypočítá jako
 
-  $$y_{i+1} = y_i + h \cdot f(x_i, y_i), \qquad i = 0, 1, 2, \dots$$
+    $$y_{i+1} = y_i + h \cdot f(x_i, y_i), \qquad i = 0, 1, 2, \dots$$
 
 - V tomto případě je nezávislou proměnnou čas $t$, potom
 
-  $$y_{n+1} = y_n + \Delta t \cdot f(t_n, y_n), \qquad n = 0, 1, 2, \dots$$
+    $$y_{n+1} = y_n + \Delta t \cdot f(t_n, y_n), \qquad n = 0, 1, 2, \dots$$
 
 - Je nutné znát počáteční odhad $y(t_0)$, v tomto případě $y_0$, tedy $\tau(0)$.
 
@@ -241,40 +241,40 @@ kratší a výsledek je k dispozici přesně v čase konce simulace.
 4. **Diskrétní simulace.** Doplňte krok Eulerovy metody `euler_step` v `integrators.py`.
    Ověřte výpočet proti tabulce v oddílu *Eulerova metoda*:
 
-   ```powershell
-   python main.py configs\experiment_step_1h.yaml
-   ```
+    ```powershell
+    python main.py configs\experiment_step_1h.yaml
+    ```
 
 5. **Srovnání a vliv časového kroku.** Fáze „Srovnání s analytickým řešením“ vykreslí do
    jednoho obrázku diskrétní simulaci, analytické řešení a řešení `solve_ivp` a vypíše
    největší odchylky od analytického řešení. Sledujte vliv časového kroku na přesnost
    výsledků. Spusťte skript s jednotlivými experimenty a výsledky porovnejte:
 
-   | Experiment | Krok | Co sledovat |
-   |---|---|---|
-   | (bez argumentu, `base.yaml`) | 0,1 h | výchozí nastavení |
-   | `configs\experiment_step_0_01h.yaml` | 0,01 h | jak se změní odchylka při desetkrát menším kroku |
-   | `configs\experiment_step_1h.yaml` | 1 h | tabulka v oddílu *Eulerova metoda* |
-   | `configs\experiment_step_3h.yaml` | 3 h | průběh, který překmitává teplotu okolí; poslední krok je zkrácený |
-   | `configs\experiment_step_5h.yaml` | 5 h | příliš velký krok: výsledek neodpovídá realitě (konec simulace 30 h) |
+    | Experiment | Krok | Co sledovat |
+    |---|---|---|
+    | (bez argumentu, `base.yaml`) | 0,1 h | výchozí nastavení |
+    | `configs\experiment_step_0_01h.yaml` | 0,01 h | jak se změní odchylka při desetkrát menším kroku |
+    | `configs\experiment_step_1h.yaml` | 1 h | tabulka v oddílu *Eulerova metoda* |
+    | `configs\experiment_step_3h.yaml` | 3 h | průběh, který překmitává teplotu okolí; poslední krok je zkrácený |
+    | `configs\experiment_step_5h.yaml` | 5 h | příliš velký krok: výsledek neodpovídá realitě (konec simulace 30 h) |
 
 6. **Doplňující experiment.** Sledujte vliv rychlostní konstanty $k$ na průběh teploty
    (`configs\experiment_slow.yaml`: $k = 0{,}25$ h⁻¹, `configs\experiment_fast.yaml`:
    $k = 1$ h⁻¹). Další hodnoty lze nastavit vlastním souborem, který obsahuje jen
    přepisované klíče, například `configs\muj_experiment.yaml`:
 
-   ```yaml
-   model:
-     k: 2.0
-   solver:
-     h: 0.2
-   ```
+    ```yaml
+    model:
+      k: 2.0
+    solver:
+      h: 0.2
+    ```
 
-   Spuštění: `python main.py configs\muj_experiment.yaml`.
+    Spuštění: `python main.py configs\muj_experiment.yaml`.
 
-   Hodnoty, se kterými výpočet nefunguje (např. krok $h \le 0$), program odmítne hláškou
-   `Chyba konfigurace`. Hodnoty mimo předpoklad zadání program přijme a vypíše upozornění:
-   například pro $\tau(0) < \tau_p$ model popisuje ohřev tělesa, ne ochlazování.
+    Hodnoty, se kterými výpočet nefunguje (např. krok $h \le 0$), program odmítne hláškou
+    `Chyba konfigurace`. Hodnoty mimo předpoklad zadání program přijme a vypíše upozornění:
+    například pro $\tau(0) < \tau_p$ model popisuje ohřev tělesa, ne ochlazování.
 
 ## Spuštění
 
