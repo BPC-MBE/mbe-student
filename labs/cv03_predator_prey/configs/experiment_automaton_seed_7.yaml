@@ -1,0 +1,8 @@
+# Experiment: populační automat s jiným počátečním stavem generátoru náhodných čísel.
+# Výsledek automatu je náhodný: s jiným seedem je jiné počáteční rozmístění ovcí i průběh.
+# S výchozími hodnotami (p2 = 0,4) vlci ve většině běhů vymřou; seed 7 je vybraný běh,
+# ve kterém přežijí (ze seedů 1–10 jen 7 a 9).
+# Spuštění: python main.py configs/experiment_automaton_seed_7.yaml
+
+automaton:
+  seed: 7             # počáteční stav generátoru náhodných čísel

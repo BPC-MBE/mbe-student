@@ -1,0 +1,9 @@
+# Experiment: počáteční množství trávy jako v modelu v Simulinku
+# (mbe_cv03_trojdruhovy_simulink_2025.slx: Integrator „T“ 800, Integrator „T1“ 200);
+# zadání (s. 13) má T(0) = 1000 pro obě varianty.
+# Spuštění: python main.py configs/experiment_simulink_initial.yaml
+
+variant_a:
+  T0: 800.0           # počáteční množství trávy ve variantě a) [–]
+variant_b:
+  T0: 200.0           # počáteční množství trávy ve variantě b) [–]

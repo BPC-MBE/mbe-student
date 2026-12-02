@@ -6,6 +6,7 @@ Repozitář obsahuje šablony cvičení předmětu BPC-MBE (Modely v biologii a 
 
 - [`labs/cv01_cooling/`](labs/cv01_cooling/README.md): Cvičení 1: Ochlazování tělesa
 - [`labs/cv02_logistic/`](labs/cv02_logistic/README.md): Cvičení 2: Modely jednodruhových populací
+- [`labs/cv03_predator_prey/`](labs/cv03_predator_prey/README.md): Cvičení 3: Modely vícedruhových populací
 
 ## Použití
 

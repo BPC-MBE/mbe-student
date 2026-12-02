@@ -1,0 +1,6 @@
+# Experiment: trojdruhový model, dvojnásobný přírůstek trávy R = 60 (zadání úkol 2 a: vliv R
+# na konvergenci do ustáleného stavu). Mění se jen varianta a).
+# Spuštění: python main.py configs/experiment_grass_R_60.yaml
+
+variant_a:
+  R: 60.0             # absolutní přírůstek trávy [roky^-1]

@@ -1,0 +1,10 @@
+# Experiment: fázové diagramy pro 10 hodnot veličiny b od 0,05 do 0,5
+# (účinnost přeměny úlovku na nové dravce b;
+# mbe_cv03_dravec_korist_parametry_2026.m: velicina = 'b', b_vec = linspace(0.05, 0.5, 10)).
+# Ostatní hodnoty podle sekce model v base.yaml.
+# Spuštění: python main.py configs/experiment_sweep_b.yaml
+
+sweep:
+  parameter: b
+  start: 0.05
+  stop: 0.5

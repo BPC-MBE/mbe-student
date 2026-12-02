@@ -1,0 +1,9 @@
+# Experiment: fázové diagramy pro 10 hodnot veličiny s od 0,05 do 0,5
+# (koeficient úbytku dravce s; mbe_cv03_dravec_korist_parametry_2026.m: velicina = 's',
+# s_vec = linspace(0.05, 0.5, 10)). Ostatní hodnoty podle sekce model v base.yaml.
+# Spuštění: python main.py configs/experiment_sweep_s.yaml
+
+sweep:
+  parameter: s
+  start: 0.05
+  stop: 0.5

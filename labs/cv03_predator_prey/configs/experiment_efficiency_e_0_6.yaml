@@ -1,0 +1,6 @@
+# Experiment: trojdruhový model, dvojnásobná účinnost přeměny spasené trávy na nové ovce
+# e = 0,6 (zadání úkol 2 a: vliv e na konvergenci do ustáleného stavu).
+# Spuštění: python main.py configs/experiment_efficiency_e_0_6.yaml
+
+three_species:
+  e: 0.6              # účinnost přeměny spasené trávy na nové ovce [–]

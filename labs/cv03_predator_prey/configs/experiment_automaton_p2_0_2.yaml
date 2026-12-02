@@ -1,0 +1,8 @@
+# Experiment: populační automat s pravděpodobností úhynu vlka p2 = 0,2
+# (mbe_cv03_populacni_automat.m, ř. 11 a komentář ř. 13 „default [.5, .2, .2]“; skript ji
+# na ř. 15 přepisuje na 0,4, viz base.yaml). Vlci zpravidla přežijí a počty ovcí a vlků
+# kmitají.
+# Spuštění: python main.py configs/experiment_automaton_p2_0_2.yaml
+
+automaton:
+  p2: 0.2             # pravděpodobnost úhynu vlka bez ovce v okolí

@@ -1,0 +1,6 @@
+# Experiment: krok 0,01 roku (mbe_cv03_dravec_korist_parametry_2026.m: h = 0.01). Průběhy
+# Rungeových-Kuttových metod splývají, Eulerova metoda se odchyluje méně než s krokem 0,1.
+# Spuštění: python main.py configs/experiment_step_0_01.yaml
+
+solver:
+  h: 0.01             # krok [roky]

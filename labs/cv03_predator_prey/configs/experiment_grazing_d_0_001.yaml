@@ -1,0 +1,6 @@
+# Experiment: trojdruhový model, dvojnásobná rychlost spásání trávy d = 1e-3 (zadání úkol 2 a:
+# vliv d na konvergenci do ustáleného stavu).
+# Spuštění: python main.py configs/experiment_grazing_d_0_001.yaml
+
+three_species:
+  d: 1.0e-3           # rychlost spásání trávy ovcemi [roky^-1]

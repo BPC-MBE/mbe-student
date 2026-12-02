@@ -1,0 +1,6 @@
+# Experiment: krok 0,5 roku (notebook mbe_cv3.ipynb: deltaT = 0.5). Eulerova metoda se od
+# přesného řešení odchyluje víc než s výchozím krokem 0,1 roku; kořist v ní klesne pod nulu.
+# Spuštění: python main.py configs/experiment_step_0_5.yaml
+
+solver:
+  h: 0.5              # krok [roky]
