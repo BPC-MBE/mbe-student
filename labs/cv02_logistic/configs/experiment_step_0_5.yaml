@@ -1,0 +1,5 @@
+# Experiment: krok h = 0,5 roku jako notebook mbe_cv2.ipynb (zadání e).
+# Spuštění: python main.py configs/experiment_step_0_5.yaml
+
+solver:
+  h: 0.5              # krok [roky]

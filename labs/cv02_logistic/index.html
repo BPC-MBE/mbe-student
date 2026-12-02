@@ -1,0 +1,1516 @@
+
+<!doctype html>
+<html lang="cs" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://bpc-mbe.github.io/mbe-student/labs/cv02_logistic/">
+      
+      
+        <link rel="prev" href="../cv01_cooling/">
+      
+      
+        <link rel="next" href="../cv03_predator_prey/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Cvičení 2: Modely jednodruhových populací - BPC-MBE – Modely v biologii a epidemiologii</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#cviceni-2-modely-jednodruhovych-populaci" class="md-skip">
+          Přeskočit obsah
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Záhlaví">
+    <a href="../.." title="BPC-MBE – Modely v biologii a epidemiologii" class="md-header__button md-logo" aria-label="BPC-MBE – Modely v biologii a epidemiologii" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            BPC-MBE – Modely v biologii a epidemiologii
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Cvičení 2: Modely jednodruhových populací
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Hledat" placeholder="Hledat" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Vyhledávání">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Vyčistit" aria-label="Vyčistit" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializace vyhledávání
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/BPC-MBE/mbe-student" title="Přejít do repozitáře" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigace" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="BPC-MBE – Modely v biologii a epidemiologii" class="md-nav__button md-logo" aria-label="BPC-MBE – Modely v biologii a epidemiologii" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    BPC-MBE – Modely v biologii a epidemiologii
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/BPC-MBE/mbe-student" title="Přejít do repozitáře" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rozcestník
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Cvičení
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cv01_cooling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 1: Ochlazování tělesa
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 2: Modely jednodruhových populací
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 2: Modely jednodruhových populací
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Obsah">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Obsah
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#cile-cviceni" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cíle cvičení
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#teorie" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Teorie
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Teorie">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#opakovani" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Opakování
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#populacni-modely" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Populační modely
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#historie" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Historie
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#malthusuv-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Malthusův model
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Malthusův model">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#analyticke-reseni" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Analytické řešení
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rovnovazny-stav" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rovnovážný stav
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#logisticky-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Logistický model
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Logistický model">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#analyticke-reseni_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Analytické řešení
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rovnovazny-stav_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rovnovážný stav
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stabilita-systemu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stabilita systému
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Stabilita systému">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#stabilita-logistickeho-modelu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stabilita logistického modelu
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#numericke-metody" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Numerické metody
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spojita-simulace" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Spojitá simulace
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#struktura-cviceni" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Struktura cvičení
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ukoly" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Úkoly
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#spusteni" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Spuštění
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kontrola" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kontrola
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#zdroje" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Zdroje
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cv03_predator_prey/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 3: Modely vícedruhových populací
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Obsah">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Obsah
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#cile-cviceni" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cíle cvičení
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#teorie" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Teorie
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Teorie">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#opakovani" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Opakování
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#populacni-modely" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Populační modely
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#historie" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Historie
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#malthusuv-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Malthusův model
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Malthusův model">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#analyticke-reseni" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Analytické řešení
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rovnovazny-stav" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rovnovážný stav
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#logisticky-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Logistický model
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Logistický model">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#analyticke-reseni_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Analytické řešení
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rovnovazny-stav_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rovnovážný stav
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stabilita-systemu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stabilita systému
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Stabilita systému">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#stabilita-logistickeho-modelu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stabilita logistického modelu
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#numericke-metody" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Numerické metody
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spojita-simulace" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Spojitá simulace
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#struktura-cviceni" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Struktura cvičení
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ukoly" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Úkoly
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#spusteni" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Spuštění
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kontrola" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kontrola
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#zdroje" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Zdroje
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="cviceni-2-modely-jednodruhovych-populaci">Cvičení 2: Modely jednodruhových populací<a class="headerlink" href="#cviceni-2-modely-jednodruhovych-populaci" title="Permanent link">&para;</a></h1>
+<p>Cvičení se zabývá modely vývoje populace jednoho druhu: Malthusovým (exponenciálním)
+a logistickým modelem. Určí se rovnovážné stavy a jejich stabilita, analytické a symbolické
+řešení a numerické řešení Eulerovou metodou a Rungeovými-Kuttovými metodami 2. a 4. řádu.
+Model se nakonec rozšíří o kapacitu prostředí proměnnou v čase.</p>
+<h2 id="cile-cviceni">Cíle cvičení<a class="headerlink" href="#cile-cviceni" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Popsat vývoj populace Malthusovým a logistickým modelem a vysvětlit význam jejich parametrů.</li>
+<li>Najít rovnovážné stavy modelů a posoudit jejich stabilitu.</li>
+<li>Vyřešit logistickou rovnici analyticky a řešení ověřit symbolickým výpočtem.</li>
+<li>Doplnit kroky Rungeových-Kuttových metod 2. a 4. řádu do vlastního integrátoru
+  (soubor <code>integrators.py</code>), který se použije i v dalších cvičeních.</li>
+<li>Porovnat přesnost Eulerovy metody a Rungeových-Kuttových metod pro různé časové kroky.</li>
+<li>Rozšířit model o časově proměnnou kapacitu prostředí.</li>
+</ul>
+<h2 id="teorie">Teorie<a class="headerlink" href="#teorie" title="Permanent link">&para;</a></h2>
+<h3 id="opakovani">Opakování<a class="headerlink" href="#opakovani" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Matematický model jako nástroj k popsání reálného systému.</li>
+<li>Systémy diferenciálních nebo diferenčních rovnic.</li>
+<li>Analytické řešení, numerické metody (Eulerova metoda, Rungeovy-Kuttovy metody).</li>
+<li>Simulace jako nástroj k analýze modelu.</li>
+<li>Jednoduchý model: ochlazování tělesa (cvičení 1).</li>
+</ul>
+<h3 id="populacni-modely">Populační modely<a class="headerlink" href="#populacni-modely" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Snaha popsat vývoj populace určitého druhu na určitém místě v závislosti na prostředí,
+  ve kterém žije.</li>
+<li>Cílem je popsat vývoj počtu jedinců (nebo jejich hustoty) v čase.</li>
+<li>Díky simulacím lze modelovat dlouhodobý vývoj, vliv různých vlivů a katastrof.</li>
+<li>Rozlišují se spojité a diskrétní populační modely.</li>
+</ul>
+<h3 id="historie">Historie<a class="headerlink" href="#historie" title="Permanent link">&para;</a></h3>
+<p><strong>T. R. Malthus</strong> (1766–1834)</p>
+<ul>
+<li>anglický ekonom a demograf,</li>
+<li><em>An Essay on the Principle of Population</em> – 1798,</li>
+<li>názor: <em>Příčinou bídy jsou lidské pudy. Podmínky obživy rostou lineárně, ale populace
+  roste geometricky.</em></li>
+<li>exponenciální růst populací.</li>
+</ul>
+<p><strong>P. F. Verhulst</strong> (1804–1849)</p>
+<ul>
+<li>belgický matematik,</li>
+<li><em>Notice sur la loi que la population poursuit dans son accroissement</em> – 1838,</li>
+<li>zavádí kapacitu prostředí, která omezuje růst populace,</li>
+<li>v další práci <strong>logistická rovnice</strong> jako řešení předchozího modelu.</li>
+</ul>
+<h3 id="malthusuv-model">Malthusův model<a class="headerlink" href="#malthusuv-model" title="Permanent link">&para;</a></h3>
+<ul>
+<li>
+<p>Diferenciální rovnice 1. řádu, žádné omezení, řešením je rostoucí exponenciála:</p>
+<div class="arithmatex">\[\frac{dP(t)}{dt} = r \cdot P(t)\]</div>
+</li>
+<li>
+<p>Stavovou proměnnou je četnost populace <span class="arithmatex">\(P\)</span>.</p>
+</li>
+<li>Nezávislou proměnnou je čas <span class="arithmatex">\(t\)</span>.</li>
+<li>Rychlost růstu udává parametr <span class="arithmatex">\(r\)</span>.</li>
+<li>Počáteční podmínka: četnost populace <span class="arithmatex">\(P(0)\)</span>.</li>
+</ul>
+<h4 id="analyticke-reseni">Analytické řešení<a class="headerlink" href="#analyticke-reseni" title="Permanent link">&para;</a></h4>
+<p>Postup je stejný jako ve cvičení 1: rovnici lze přímo integrovat.</p>
+<div class="arithmatex">\[\frac{dP(t)}{dt} = r \cdot P(t)\]</div>
+<div class="arithmatex">\[\int \frac{dP(t)}{P(t)} = \int r \cdot dt\]</div>
+<div class="arithmatex">\[\ln(P(t)) = r \cdot t + \ln C\]</div>
+<div class="arithmatex">\[e^{\ln(P(t))} = e^{r \cdot t + \ln C}\]</div>
+<div class="arithmatex">\[P(t) = C \cdot e^{rt}\]</div>
+<p>Po dosazení počáteční podmínky <span class="arithmatex">\(P(t = 0) = P(0)\)</span>:</p>
+<div class="arithmatex">\[P(t) = P(0) \cdot e^{rt}\]</div>
+<h4 id="rovnovazny-stav">Rovnovážný stav<a class="headerlink" href="#rovnovazny-stav" title="Permanent link">&para;</a></h4>
+<p>Rovnice Malthusova modelu:</p>
+<div class="arithmatex">\[\frac{dP(t)}{dt} = r \cdot P(t)\]</div>
+<p>Požadavek pro rovnovážný stav: změna četnosti populace <span class="arithmatex">\(P\)</span> je nulová.</p>
+<div class="arithmatex">\[\frac{dP(t)}{dt} = 0 \Rightarrow r \cdot P(t) = 0\]</div>
+<p>Potom:</p>
+<ul>
+<li>a) stagnace, <span class="arithmatex">\(r = 0\)</span> (systém na mezi stability),</li>
+<li>b) žádná populace, <span class="arithmatex">\(P = 0\)</span> – rovnovážný stav pro každé <span class="arithmatex">\(r\)</span>; stabilní pro <span class="arithmatex">\(r &lt; 0\)</span>, nestabilní pro <span class="arithmatex">\(r &gt; 0\)</span>.</li>
+</ul>
+<h3 id="logisticky-model">Logistický model<a class="headerlink" href="#logisticky-model" title="Permanent link">&para;</a></h3>
+<ul>
+<li>
+<p>Exponenciální růst, ale omezený kapacitou prostředí:</p>
+<div class="arithmatex">\[\frac{dP(t)}{dt} = r \cdot P(t) \cdot \left(1 - \frac{P(t)}{K}\right)\]</div>
+</li>
+<li>
+<p>Stavovou proměnnou je četnost populace <span class="arithmatex">\(P\)</span>.</p>
+</li>
+<li>Nezávislou proměnnou je čas <span class="arithmatex">\(t\)</span>.</li>
+<li>Rychlost růstu udává parametr <span class="arithmatex">\(r\)</span>.</li>
+<li>Kapacita prostředí je dána jako parametr <span class="arithmatex">\(K\)</span>, ale může být i <span class="arithmatex">\(K(t)\)</span>.</li>
+<li>Počáteční podmínka: četnost populace <span class="arithmatex">\(P(0)\)</span>.</li>
+</ul>
+<p>Hodnoty ve cvičení (<code>configs/base.yaml</code>, podle skriptů MATLAB k zadání): <span class="arithmatex">\(P(0) = 0{,}1\)</span>,
+<span class="arithmatex">\(K = 1\)</span> (normalizované hodnoty <span class="arithmatex">\(P\)</span>), <span class="arithmatex">\(r = 1\)</span> rok⁻¹, simulace na intervalu 0 až 10 let.</p>
+<h4 id="analyticke-reseni_1">Analytické řešení<a class="headerlink" href="#analyticke-reseni_1" title="Permanent link">&para;</a></h4>
+<div class="arithmatex">\[\frac{dP(t)}{dt} = r \cdot P(t) \cdot \left(1 - \frac{P(t)}{K}\right)\]</div>
+<div class="arithmatex">\[\frac{dP(t)}{P(t) \cdot \left(1 - \frac{P(t)}{K}\right)} = r \cdot dt\]</div>
+<p>Na levé straně se provede rozklad na parciální zlomky:</p>
+<div class="arithmatex">\[\frac{1}{P \cdot \left(1 - \frac{P}{K}\right)} = \frac{K}{P \cdot (K - P)}
+= \frac{1}{P} - \frac{1}{P - K}\]</div>
+<p>Následuje integrace:</p>
+<div class="arithmatex">\[\int \frac{dP}{P} - \int \frac{dP}{P - K} = \int r \, dt\]</div>
+<div class="arithmatex">\[\ln P + B_1 - \ln(P - K) - B_2 = rt + A\]</div>
+<div class="arithmatex">\[\ln \frac{P}{P - K} = rt + A - B_1 + B_2\]</div>
+<p>Zavede se substituce <span class="arithmatex">\(A - B_1 + B_2 = \ln C\)</span> a výraz se odlogaritmuje:</p>
+<div class="arithmatex">\[e^{\ln\left(\frac{P}{P - K}\right)} = e^{rt + \ln C}\]</div>
+<div class="arithmatex">\[\frac{P}{P - K} = C \cdot e^{rt}\]</div>
+<div class="arithmatex">\[P = \frac{-K \cdot C \cdot e^{rt}}{1 - C \cdot e^{rt}}\]</div>
+<div class="arithmatex">\[P = \frac{-K}{C^{-1} e^{-rt} - 1}\]</div>
+<p>Dosazením počáteční podmínky <span class="arithmatex">\(P(t = 0) = P_0\)</span>: <span class="arithmatex">\(C^{-1} = 1 - \frac{K}{P_0}\)</span>, a analytické řešení
+je</p>
+<div class="arithmatex">\[P = \frac{K}{\left(\frac{K}{P_0} - 1\right) e^{-rt} + 1}.\]</div>
+<h4 id="rovnovazny-stav_1">Rovnovážný stav<a class="headerlink" href="#rovnovazny-stav_1" title="Permanent link">&para;</a></h4>
+<p>Rovnice logistického modelu:</p>
+<div class="arithmatex">\[\frac{dP(t)}{dt} = r \cdot P(t) \cdot \left(1 - \frac{P(t)}{K}\right)\]</div>
+<p>Požadavek pro rovnovážný stav: změna četnosti populace <span class="arithmatex">\(P\)</span> je nulová.</p>
+<div class="arithmatex">\[\frac{dP(t)}{dt} = 0 \Rightarrow r \cdot P(t) \cdot \left(1 - \frac{P(t)}{K}\right) = 0\]</div>
+<p>Potom:</p>
+<ul>
+<li>a) stagnace, <span class="arithmatex">\(r = 0\)</span> (systém na mezi stability),</li>
+<li>b) žádná populace, <span class="arithmatex">\(P = 0\)</span> (stabilní pro <span class="arithmatex">\(r &lt; 0\)</span>),</li>
+<li>c) dosažení kapacity prostředí, <span class="arithmatex">\(P = K\)</span> (stabilní pro <span class="arithmatex">\(r &gt; 0\)</span>).</li>
+</ul>
+<h3 id="stabilita-systemu">Stabilita systému<a class="headerlink" href="#stabilita-systemu" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Stabilita systému se posuzuje v reakci na změnu parametrů a týká se chování při dosažení
+  rovnovážných stavů.</li>
+<li>Obecně se rozlišují stavy stabilní, nestabilní, na mezi stability, oscilační, …</li>
+<li>U jednoduchých modelů lze využít limitu pro čas jdoucí k <span class="arithmatex">\(+\infty\)</span>.</li>
+</ul>
+<p>Postup pro stanovení:</p>
+<ol>
+<li>derivace rovnice modelu podle stavové proměnné,</li>
+<li>zjištění znaménka po dosazení stacionárního stavu do derivace z bodu 1,</li>
+<li>ověření znaménka výsledku tohoto dosazení:</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>znaménko</th>
+<th>stabilita</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(+\)</span></td>
+<td>nestabilní</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(-\)</span></td>
+<td>stabilní</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(0\)</span></td>
+<td>na mezi stability</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\in \mathbb{C}\)</span></td>
+<td>oscilace</td>
+</tr>
+</tbody>
+</table>
+<h4 id="stabilita-logistickeho-modelu">Stabilita logistického modelu<a class="headerlink" href="#stabilita-logistickeho-modelu" title="Permanent link">&para;</a></h4>
+<p>Rovnice logistického modelu:</p>
+<div class="arithmatex">\[\frac{dP(t)}{dt} = r \cdot P(t) \cdot \left(1 - \frac{P(t)}{K}\right)\]</div>
+<p>Krok 1: derivace podle stavové proměnné <span class="arithmatex">\(P(t)\)</span>:</p>
+<div class="arithmatex">\[S = \frac{d\left(\frac{dP(t)}{dt}\right)}{dP} = r - \frac{2rP(t)}{K}\]</div>
+<p>Kroky 2 a 3:</p>
+<ul>
+<li>a) stagnace: <span class="arithmatex">\(r = 0\)</span>, potom <span class="arithmatex">\(S = 0\)</span> (systém na mezi stability),</li>
+<li>b) žádná populace: <span class="arithmatex">\(P = 0\)</span>, potom <span class="arithmatex">\(S = r\)</span> (stabilní pro <span class="arithmatex">\(r &lt; 0\)</span>),</li>
+<li>c) dosažení kapacity prostředí: <span class="arithmatex">\(P = K\)</span>, potom <span class="arithmatex">\(S = -r\)</span> (stabilní pro <span class="arithmatex">\(r &gt; 0\)</span>).</li>
+</ul>
+<p>V Pythonu lze rovnovážné stavy a hodnotu <span class="arithmatex">\(S\)</span> určit symbolicky knihovnou <code>sympy</code>: rovnici
+<span class="arithmatex">\(f(P) = 0\)</span> řeší <code>sp.solve</code>, derivaci počítá <code>sp.diff</code> a dosazení metoda <code>subs</code>.</p>
+<h3 id="numericke-metody">Numerické metody<a class="headerlink" href="#numericke-metody" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Hledá se numerické řešení úlohy <span class="arithmatex">\(y' = f(x, y)\)</span> za předpokladu <span class="arithmatex">\(y(x_0) = y_0\)</span> (počáteční
+  odhad nebo podmínka).</li>
+<li>
+<p>Eulerova metoda:</p>
+<div class="arithmatex">\[y_{n+1} = y_n + \Delta t \cdot f(t_n, y_n), \qquad n = 0, 1, 2, \dots\]</div>
+</li>
+<li>
+<p>Rungeova-Kuttova metoda 2. řádu:</p>
+<div class="arithmatex">\[k_1 = \Delta t \cdot f(t_n, y_n)\]</div>
+<div class="arithmatex">\[k_2 = \Delta t \cdot f\left(t_n + \frac{\Delta t}{2}, y_n + \frac{k_1}{2}\right)\]</div>
+<div class="arithmatex">\[y_{n+1} = y_n + k_2\]</div>
+</li>
+<li>
+<p>Rungeova-Kuttova metoda 4. řádu:</p>
+<div class="arithmatex">\[k_1 = \Delta t \cdot f(t_n, y_n)\]</div>
+<div class="arithmatex">\[k_2 = \Delta t \cdot f\left(t_n + \frac{\Delta t}{2}, y_n + \frac{k_1}{2}\right)\]</div>
+<div class="arithmatex">\[k_3 = \Delta t \cdot f\left(t_n + \frac{\Delta t}{2}, y_n + \frac{k_2}{2}\right)\]</div>
+<div class="arithmatex">\[k_4 = \Delta t \cdot f(t_n + \Delta t, y_n + k_3)\]</div>
+<div class="arithmatex">\[y_{n+1} = y_n + \frac{k_1}{6} + \frac{k_2}{3} + \frac{k_3}{3} + \frac{k_4}{6}\]</div>
+</li>
+</ul>
+<p>Krok <span class="arithmatex">\(\Delta t\)</span> se v kódu značí <code>h</code>. Podrobněji viz přednáška 3 (Matematické a počítačové
+modely); populační modely viz přednáška 4 (Modely jednodruhových populací).</p>
+<h3 id="spojita-simulace">Spojitá simulace<a class="headerlink" href="#spojita-simulace" title="Permanent link">&para;</a></h3>
+<p>V originálním zadání se modely realizují v nástavbě Simulink (bloky viz cvičení 1). Model
+logistické rovnice v Simulinku:</p>
+<div class="highlight"><pre><span></span><code>  P(t) ──▶ Gain (r) ─────────────────────────────┐ r·P
+                                                 ▼
+  P(t) ──▶ Gain (1/K) ──▶ Sum (−P/K + 1) ──▶ Product ── dP/dt ──▶ Integrator (P(0)) ──▶ P(t) ──▶ Scope
+                              ▲                    │
+  Constant (1) ───────────────┘                    └──▶ Scope (průběh derivace dP/dt)
+</code></pre></div>
+<p>Výstup <span class="arithmatex">\(P(t)\)</span> bloku Integrator se vrací na vstupy obou bloků Gain (zpětná vazba). Počáteční
+podmínka bloku Integrator je vektor <span class="arithmatex">\([0{,}1;\ 0{,}3;\ 0{,}6;\ 1{,}6]\)</span>, model tak počítá čtyři
+průběhy najednou. Model s proměnnou kapacitou má místo bloku Gain (1/K) blok Divide
+(<span class="arithmatex">\(P / K(t)\)</span>), do kterého vstupuje <span class="arithmatex">\(K(t)\)</span> z bloku Sine Wave (amplituda 0,5, střední hodnota 1,
+úhlová frekvence <span class="arithmatex">\(2\pi \cdot 0{,}5\)</span> rad za rok); součin <span class="arithmatex">\(P \cdot (1 - P/K(t))\)</span> násobí blok
+Gain s hodnotou <span class="arithmatex">\(r = 1\)</span>.</p>
+<p>V tomto cvičení se Simulink nepoužívá. Roli blokového schématu plní pravá strana modelu
+<span class="arithmatex">\(f(t, P)\)</span> (funkce <code>logistic_rhs</code>, pro proměnnou kapacitu s hodnotou <span class="arithmatex">\(K(t)\)</span> z funkce
+<code>capacity</code>) a roli integrátoru s proměnným krokem funkce <code>solve_ivp</code> z knihovny SciPy
+(metoda RK45, obdoba funkce <code>ode45</code> v MATLABu). Model v Simulinku omezuje největší krok
+řešiče na 0,01; tomu odpovídá experiment <code>configs\experiment_simulink_solver.yaml</code>.</p>
+<p>Proměnná kapacita se v pravé straně vyhodnocuje v čase, ve kterém metoda pravou stranu
+potřebuje (<span class="arithmatex">\(t_n\)</span>, <span class="arithmatex">\(t_n + \Delta t/2\)</span>, <span class="arithmatex">\(t_n + \Delta t\)</span>), stejně jako ve spojitém modelu.</p>
+<h2 id="struktura-cviceni">Struktura cvičení<a class="headerlink" href="#struktura-cviceni" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Soubor</th>
+<th>Obsah</th>
+<th>Úkol</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>main.py</code></td>
+<td>vstupní skript: načte konfiguraci a spustí fáze cvičení</td>
+<td>–</td>
+</tr>
+<tr>
+<td><code>integrators.py</code></td>
+<td>vlastní integrátory s pevným krokem (Euler, RK2, RK4) a časová mřížka</td>
+<td><code>rk2_step</code>, <code>rk4_step</code> (a <code>euler_step</code> z cvičení 1)</td>
+</tr>
+<tr>
+<td><code>logistic/model.py</code></td>
+<td>pravá strana modelu, proměnná kapacita, analytické a symbolické řešení, rovnovážné stavy</td>
+<td><code>logistic_rhs</code>, <code>capacity</code>, <code>analytical_solution</code>, <code>symbolic_solution</code>, <code>equilibria</code></td>
+</tr>
+<tr>
+<td><code>logistic/solver.py</code></td>
+<td>simulace vlastním integrátorem a funkcí <code>solve_ivp</code></td>
+<td>–</td>
+</tr>
+<tr>
+<td><code>logistic/app.py</code></td>
+<td>fáze cvičení (výpisy, výpočty)</td>
+<td>–</td>
+</tr>
+<tr>
+<td><code>logistic/plotting.py</code></td>
+<td>grafy</td>
+<td>–</td>
+</tr>
+<tr>
+<td><code>logistic/config.py</code></td>
+<td>načtení a kontrola konfigurace</td>
+<td>–</td>
+</tr>
+<tr>
+<td><code>configs/base.yaml</code></td>
+<td>výchozí hodnoty podle zadání</td>
+<td>–</td>
+</tr>
+<tr>
+<td><code>configs/experiment_*.yaml</code></td>
+<td>experimenty: přepisují jen vybrané hodnoty</td>
+<td>–</td>
+</tr>
+<tr>
+<td><code>tests/</code></td>
+<td>testy (<code>python -m pytest</code>)</td>
+<td>–</td>
+</tr>
+</tbody>
+</table>
+<p>Soubor <code>integrators.py</code> je ve všech cvičeních stejný. Nejdřív ho nahraďte svým souborem
+<code>integrators.py</code> z cvičení 1 (zkopírujte celý soubor; obsahuje doplněnou funkci
+<code>euler_step</code>). V tomto cvičení se v něm doplňují funkce <code>rk2_step</code> a <code>rk4_step</code>; v dalších
+cvičeních se soubor opět nahradí vlastním souborem z předchozího cvičení. Časová mřížka
+začíná v čase 0 a postupuje krokem <code>h</code>; není-li konec simulace násobkem kroku, je poslední
+krok kratší a výsledek je k dispozici přesně v čase konce simulace.</p>
+<h2 id="ukoly">Úkoly<a class="headerlink" href="#ukoly" title="Permanent link">&para;</a></h2>
+<p>Zadání: Předpokládejte vývoj populace ryb, který se bez zásahů člověka řídí logistickou
+rovnicí.</p>
+<ol>
+<li><strong>Rovnovážné stavy a stabilita (a).</strong> Najděte rovnovážné stavy a ověřte stabilitu
+   Malthusova a logistického modelu (oddíly <em>Rovnovážný stav</em> a <em>Stabilita systému</em>).
+   Výsledek ověřte symbolickým výpočtem: doplňte funkci <code>equilibria</code> v <code>logistic/model.py</code>.
+   Fáze „Rovnovážné stavy a stabilita“ vypíše pro oba modely rovnovážné stavy, hodnotu <span class="arithmatex">\(S\)</span>
+   a stabilitu pro zadané <span class="arithmatex">\(r\)</span>.</li>
+<li><strong>Spojitá simulace (b).</strong> Modely realizujte jako pravou stranu diferenciální rovnice:
+   doplňte funkci <code>logistic_rhs</code> v <code>logistic/model.py</code> (oddíl <em>Spojitá simulace</em>). Simulaci
+   funkcí <code>solve_ivp</code> provádí fáze „Srovnání numerických metod“. Testujte různá nastavení
+   parametrů <span class="arithmatex">\(r\)</span> a <span class="arithmatex">\(P(0)\)</span> (experimenty v úkolu 6).</li>
+<li><strong>Diskrétní simulace Eulerovou metodou (c).</strong> Proveďte diskretizaci logistického modelu
+   (odvoďte diferenční rovnici pro <span class="arithmatex">\(P_{n+1}\)</span> jako ve cvičení 1). Výpočet provádí vlastní
+   integrátor: zkopírujte do cvičení svůj soubor <code>integrators.py</code> z cvičení 1 s doplněnou
+   funkcí <code>euler_step</code> a ověřte, že první řádky tabulky ve fázi „Srovnání numerických
+   metod“ odpovídají vaší diferenční rovnici.</li>
+<li><strong>Rungeovy-Kuttovy metody (d).</strong> Doplňte kroky Rungeovy-Kuttovy metody 2. řádu
+   (<code>rk2_step</code>) a 4. řádu (<code>rk4_step</code>) v <code>integrators.py</code> podle vzorců v oddílu
+   <em>Numerické metody</em>.</li>
+<li>
+<p><strong>Srovnání metod (e).</strong> Doplňte analytické řešení <code>analytical_solution</code> a symbolické
+   řešení <code>symbolic_solution</code> (<code>sympy.dsolve</code>) v <code>logistic/model.py</code>. Fáze „Symbolické
+   řešení“ vypíše výsledek a jeho největší rozdíl od analytického řešení; fáze „Srovnání
+   numerických metod“ vykreslí do jednoho obrázku Eulerovu metodu, RK2, RK4, analytické
+   řešení a řešení <code>solve_ivp</code> a vypíše tabulku hodnot a největší odchylky od analytického
+   řešení. Porovnejte výsledky pro různé hodnoty časového kroku <span class="arithmatex">\(\Delta t\)</span>:</p>
+<table>
+<thead>
+<tr>
+<th>Experiment</th>
+<th>Krok</th>
+<th>Co sledovat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(bez argumentu, <code>base.yaml</code>)</td>
+<td>0,1 roku</td>
+<td>výchozí nastavení</td>
+</tr>
+<tr>
+<td><code>configs\experiment_step_0_2.yaml</code></td>
+<td>0,2 roku</td>
+<td>jak se změní odchylky metod při dvojnásobném kroku</td>
+</tr>
+<tr>
+<td><code>configs\experiment_step_0_5.yaml</code></td>
+<td>0,5 roku</td>
+<td>Eulerova metoda se od analytického řešení zřetelně odchyluje</td>
+</tr>
+<tr>
+<td><code>configs\experiment_step_1.yaml</code></td>
+<td>1 rok</td>
+<td>rozdíl přesnosti metod 1., 2. a 4. řádu</td>
+</tr>
+<tr>
+<td><code>configs\experiment_step_2_5.yaml</code></td>
+<td>2,5 roku</td>
+<td>příliš velký krok (<span class="arithmatex">\(r \cdot \Delta t &gt; 2\)</span>): výsledek neodpovídá modelu (konec simulace 30 let)</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p><strong>Vliv parametrů <span class="arithmatex">\(r\)</span> a <span class="arithmatex">\(P(0)\)</span> (f).</strong> Pro hodnotu kapacity <span class="arithmatex">\(K = 1\)</span> (normalizované hodnoty
+   <span class="arithmatex">\(P\)</span>) testujte vliv nastavení parametrů <span class="arithmatex">\(r\)</span> a <span class="arithmatex">\(P(0)\)</span> i v diskrétní simulaci. Model
+   v Simulinku navíc obsahuje varianty kapacity <span class="arithmatex">\(K = 2\)</span> a <span class="arithmatex">\(K = 5\)</span>; ty jsou v tabulce
+   v posledním řádku jako doplňující experiment mimo bod f). Hodnoty všech experimentů
+   pocházejí z modelu v Simulinku:</p>
+<table>
+<thead>
+<tr>
+<th>Experiment</th>
+<th>Hodnota</th>
+<th>Co sledovat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>configs\experiment_rate_2.yaml</code>, <code>configs\experiment_rate_5.yaml</code></td>
+<td><span class="arithmatex">\(r = 2\)</span>, <span class="arithmatex">\(r = 5\)</span> rok⁻¹</td>
+<td>rychlost dosažení kapacity; přesnost metod při stejném kroku</td>
+</tr>
+<tr>
+<td><code>configs\experiment_rate_0.yaml</code></td>
+<td><span class="arithmatex">\(r = 0\)</span></td>
+<td>stagnace (systém na mezi stability)</td>
+</tr>
+<tr>
+<td><code>configs\experiment_rate_minus_1.yaml</code></td>
+<td><span class="arithmatex">\(r = -1\)</span> rok⁻¹</td>
+<td>úbytek populace; stabilní stav <span class="arithmatex">\(P = 0\)</span></td>
+</tr>
+<tr>
+<td><code>configs\experiment_initial_0_3.yaml</code>, <code>configs\experiment_initial_0_6.yaml</code></td>
+<td><span class="arithmatex">\(P(0) = 0{,}3\)</span>, <span class="arithmatex">\(P(0) = 0{,}6\)</span></td>
+<td>tvar průběhu pro různý počáteční stav</td>
+</tr>
+<tr>
+<td><code>configs\experiment_initial_1_6.yaml</code></td>
+<td><span class="arithmatex">\(P(0) = 1{,}6\)</span></td>
+<td>populace nad kapacitou prostředí klesá ke <span class="arithmatex">\(K\)</span></td>
+</tr>
+<tr>
+<td><code>configs\experiment_capacity_2.yaml</code>, <code>configs\experiment_capacity_5.yaml</code></td>
+<td><span class="arithmatex">\(K = 2\)</span>, <span class="arithmatex">\(K = 5\)</span></td>
+<td>doplňující experiment (mimo bod f): jiná kapacita prostředí, varianty modelu v Simulinku</td>
+</tr>
+</tbody>
+</table>
+<p>Další hodnoty lze nastavit vlastním souborem, který obsahuje jen přepisované klíče,
+například <code>configs\muj_experiment.yaml</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="nt">model</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">r</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3.0</span>
+<span class="w">  </span><span class="nt">P0</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.05</span>
+<span class="nt">solver</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">h</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.2</span>
+</code></pre></div>
+<p>Spuštění: <code>python main.py configs\muj_experiment.yaml</code>. Hodnoty, se kterými výpočet
+nefunguje (např. krok <span class="arithmatex">\(h \le 0\)</span>, <span class="arithmatex">\(P(0) \le 0\)</span> nebo <span class="arithmatex">\(K \le 0\)</span>), program odmítne hláškou
+<code>Chyba konfigurace</code>.</p>
+</li>
+<li>
+<p><strong>Proměnná kapacita prostředí (g).</strong> Model rozšiřte o časově proměnnou kapacitu prostředí
+   v podobě harmonického průběhu, který je zadán rovnicí
+   <span class="arithmatex">\(K(t) = 0{,}5 \cdot \sin(2\pi \cdot 0{,}5 \cdot t) + 1\)</span>: doplňte funkci <code>capacity</code>
+   v <code>logistic/model.py</code>. Fáze „Proměnná kapacita K(t)“ vykreslí průběh populace pro
+   jednotlivé metody, řešení <code>solve_ivp</code> a průběh kapacity a vypíše odchylky metod od
+   přesného řešení (model nemá analytické řešení, přesné řešení počítá <code>solve_ivp</code>
+   s tolerancí <code>rtol = 1e-10</code>). Sledujte:</p>
+<table>
+<thead>
+<tr>
+<th>Experiment</th>
+<th>Co sledovat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(bez argumentu, <code>base.yaml</code>)</td>
+<td>odchylky metod; <code>solve_ivp</code> s tolerancemi funkce <code>ode45</code> volí dlouhé kroky a průběh se od přesného řešení odchyluje</td>
+</tr>
+<tr>
+<td><code>configs\experiment_simulink_solver.yaml</code></td>
+<td><code>solve_ivp</code> s největším krokem 0,01 jako model v Simulinku</td>
+</tr>
+<tr>
+<td><code>configs\experiment_step_0_5.yaml</code>, <code>configs\experiment_step_1.yaml</code></td>
+<td>vliv kroku: krok srovnatelný s periodou <span class="arithmatex">\(K(t)\)</span> (2 roky)</td>
+</tr>
+</tbody>
+</table>
+</li>
+</ol>
+<h2 id="spusteni">Spuštění<a class="headerlink" href="#spusteni" title="Permanent link">&para;</a></h2>
+<p>Prostředí se vytvoří jednou v adresáři cvičení (Windows / PowerShell):</p>
+<div class="highlight"><pre><span></span><code><span class="n">py</span> <span class="p">-</span><span class="n">3</span><span class="p">.</span><span class="n">12</span> <span class="n">-m</span> <span class="n">venv</span> <span class="p">.</span><span class="n">venv</span>
+<span class="p">.</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span> <span class="n">-m</span> <span class="n">pip</span> <span class="n">install</span> <span class="n">-r</span> <span class="n">requirements</span><span class="p">.</span><span class="n">txt</span>
+</code></pre></div>
+<p>Spuštění cvičení a testů z adresáře cvičení:</p>
+<div class="highlight"><pre><span></span><code><span class="p">.</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span> <span class="n">main</span><span class="p">.</span><span class="n">py</span>
+<span class="p">.</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span> <span class="n">main</span><span class="p">.</span><span class="n">py</span> <span class="n">configs</span><span class="p">\</span><span class="n">experiment_step_0_2</span><span class="p">.</span><span class="n">yaml</span>
+<span class="p">.</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span> <span class="n">-m</span> <span class="n">pytest</span>
+</code></pre></div>
+<p>Grafy se zobrazí v okně. Pro uložení do adresáře <code>graphs/</code> nastavte v konfiguraci
+<code>plotting.save: true</code>.</p>
+<h2 id="kontrola">Kontrola<a class="headerlink" href="#kontrola" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Dokud úkol není doplněn, skript <code>main.py</code> vypíše hlášku začínající <code>Úkol:</code> a pokračuje
+  dalšími fázemi. Fáze srovnání metod vypíší hlášku u každé nedoplněné metody a vykreslí
+  metody, které už fungují.</li>
+<li><code>python -m pytest</code> označí testy nedoplněných úkolů jako <code>xfail</code> (očekávané selhání).
+  Doplněný a správný úkol se projeví jako <code>XPASS</code>; chybné řešení jako <code>FAILED</code> s popisem
+  rozdílu. Testy kroků RK2 a RK4 jsou v <code>tests/test_integrators.py</code>; testy, které vyžadují
+  integrátor i model, v <code>tests/test_logistic_gate.py</code>.</li>
+<li>Symbolické řešení, které obsahuje volnou konstantu <code>C1</code> (chybí počáteční podmínka), ohlásí
+  fáze „Symbolické řešení“ hláškou <code>Úkol:</code> s návodem.</li>
+<li>Správné výsledky pro výchozí nastavení (krok 0,1 roku, konstantní <span class="arithmatex">\(K = 1\)</span>):
+  <span class="arithmatex">\(P(10\ \text{let}) = 0{,}999694\)</span> (Euler), <span class="arithmatex">\(0{,}999587\)</span> (RK2) a <span class="arithmatex">\(0{,}999592\)</span> (RK4);
+  největší odchylka od analytického řešení přibližně <span class="arithmatex">\(1{,}3 \cdot 10^{-2}\)</span> (Euler),
+  <span class="arithmatex">\(1{,}7 \cdot 10^{-4}\)</span> (RK2) a <span class="arithmatex">\(1{,}2 \cdot 10^{-7}\)</span> (RK4). Rovnovážné stavy logistického
+  modelu jsou <span class="arithmatex">\(P = 0\)</span> (<span class="arithmatex">\(S = r\)</span>, pro <span class="arithmatex">\(r = 1\)</span> nestabilní) a <span class="arithmatex">\(P = K\)</span> (<span class="arithmatex">\(S = -r\)</span>, stabilní).</li>
+<li>Proměnná kapacita (krok 0,1 roku): největší odchylka od přesného řešení přibližně
+  <span class="arithmatex">\(2{,}9 \cdot 10^{-2}\)</span> (Euler), <span class="arithmatex">\(1{,}5 \cdot 10^{-3}\)</span> (RK2) a <span class="arithmatex">\(5{,}7 \cdot 10^{-6}\)</span> (RK4).</li>
+<li><code>solve_ivp</code> počítá ve výchozím nastavení s tolerancemi funkce <code>ode45</code> (<code>rtol = 1e-3</code>,
+  <code>atol = 1e-6</code>, <code>configs/base.yaml</code>). S konstantní kapacitou se od analytického řešení
+  liší nejvýše přibližně o <span class="arithmatex">\(3 \cdot 10^{-4}\)</span>; s proměnnou kapacitou o <span class="arithmatex">\(5 \cdot 10^{-2}\)</span>,
+  s největším krokem 0,01 (<code>experiment_simulink_solver.yaml</code>) o méně než <span class="arithmatex">\(10^{-9}\)</span>. Testy,
+  které porovnávají s přesným řešením, používají přísnější toleranci (<code>rtol = 1e-10</code>).</li>
+<li>Skript vypisuje čísla s desetinnou tečkou (formát Pythonu), grafy s desetinnou čárkou.</li>
+</ul>
+<h2 id="zdroje">Zdroje<a class="headerlink" href="#zdroje" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Prezentace cvičení 2 předmětu BPC-MBE (Modely jednodruhových populací).</li>
+<li>Přednáška 3 (Matematické a počítačové modely) a přednáška 4 (Modely jednodruhových
+  populací) předmětu BPC-MBE.</li>
+<li>T. R. Malthus: <em>An Essay on the Principle of Population</em>, 1798; P. F. Verhulst: <em>Notice
+  sur la loi que la population poursuit dans son accroissement</em>, 1838 (uvedeno
+  v prezentaci, s. 6).</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Zkop\u00edrov\u00e1no do schr\u00e1nky", "clipboard.copy": "Kop\u00edrovat do schr\u00e1nky", "search.result.more.one": "1 dal\u0161\u00ed na t\u00e9to str\u00e1nce", "search.result.more.other": "# v\u00edce na t\u00e9to str\u00e1nce", "search.result.none": "Nenalezeny \u017e\u00e1dn\u00e9 dokumenty", "search.result.one": "Nalezen\u00fd dokument: 1", "search.result.other": "Nalezen\u00e9 dokumenty: #", "search.result.placeholder": "Pi\u0161te co se m\u00e1 vyhledat", "search.result.term.missing": "Chyb\u011bj\u00edc\u00ed", "select.version": "Vyberte verzi"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

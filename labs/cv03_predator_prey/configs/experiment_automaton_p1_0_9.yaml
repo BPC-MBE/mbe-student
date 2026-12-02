@@ -1,0 +1,7 @@
+# Experiment: populační automat s pravděpodobností rozmnožení vlka p1 = 0,9
+# (mbe_cv03_populacni_automat.m, ř. 14: „vymrou vsichni – vlci pochytaji ovce a potom
+# umrou“). Ostatní pravděpodobnosti zůstávají výchozí (p2 = 0,4 jako ve skriptu).
+# Spuštění: python main.py configs/experiment_automaton_p1_0_9.yaml
+
+automaton:
+  p1: 0.9             # pravděpodobnost rozmnožení vlka po ulovení ovce

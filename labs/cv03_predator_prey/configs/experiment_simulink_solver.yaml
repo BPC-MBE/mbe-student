@@ -1,0 +1,8 @@
+# Experiment: řešič solve_ivp s největším krokem 0,01 roku jako model v Simulinku
+# (mbe_cv03_trojdruhovy_simulink_2025.slx: MaxStep 0,01, RelTol 1e-3; notebook mbe_cv3.ipynb
+# má u solve_ivp také max_step = 0.01). Bez omezení kroku volí řešič s tolerancí ode45
+# dlouhé kroky a fázová trajektorie modelu dravec–kořist se neuzavře.
+# Spuštění: python main.py configs/experiment_simulink_solver.yaml
+
+reference:
+  max_step: 0.01      # největší krok [roky] (Simulink MaxStep)

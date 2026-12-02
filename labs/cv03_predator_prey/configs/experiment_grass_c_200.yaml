@@ -1,0 +1,6 @@
+# Experiment: trojdruhový model, dvojnásobný přírůstek trávy c = 200 ve variantě b)
+# (s kapacitou prostředí). Mění se jen varianta b).
+# Spuštění: python main.py configs/experiment_grass_c_200.yaml
+
+variant_b:
+  c: 200.0            # přírůstek trávy [roky^-1]

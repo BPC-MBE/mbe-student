@@ -1,0 +1,6 @@
+# Experiment: úbytek populace, r = −1 rok^-1 (varianta v komentáři bloku Gain
+# v mbe_cv02_simulink_2025.slx: %[-1 0 1]). Stav P = 0 je pro r < 0 stabilní.
+# Spuštění: python main.py configs/experiment_rate_minus_1.yaml
+
+model:
+  r: -1.0             # rychlostní konstanta růstu [roky^-1]

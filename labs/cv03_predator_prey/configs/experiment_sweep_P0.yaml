@@ -1,0 +1,9 @@
+# Experiment: fázové diagramy pro 10 hodnot veličiny P0 od 50 do 500
+# (počáteční populace kořisti P(0); mbe_cv03_dravec_korist_parametry_2026.m: velicina = 'P0',
+# P0_vec = linspace(50, 500, 10)). Ostatní hodnoty podle sekce model v base.yaml.
+# Spuštění: python main.py configs/experiment_sweep_P0.yaml
+
+sweep:
+  parameter: P0
+  start: 50.0
+  stop: 500.0

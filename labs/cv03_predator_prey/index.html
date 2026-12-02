@@ -1,0 +1,1626 @@
+
+<!doctype html>
+<html lang="cs" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://bpc-mbe.github.io/mbe-student/labs/cv03_predator_prey/">
+      
+      
+        <link rel="prev" href="../cv02_logistic/">
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Cvičení 3: Modely vícedruhových populací - BPC-MBE – Modely v biologii a epidemiologii</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#cviceni-3-modely-vicedruhovych-populaci" class="md-skip">
+          Přeskočit obsah
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Záhlaví">
+    <a href="../.." title="BPC-MBE – Modely v biologii a epidemiologii" class="md-header__button md-logo" aria-label="BPC-MBE – Modely v biologii a epidemiologii" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            BPC-MBE – Modely v biologii a epidemiologii
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Cvičení 3: Modely vícedruhových populací
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Hledat" placeholder="Hledat" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Vyhledávání">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Vyčistit" aria-label="Vyčistit" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializace vyhledávání
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/BPC-MBE/mbe-student" title="Přejít do repozitáře" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigace" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="BPC-MBE – Modely v biologii a epidemiologii" class="md-nav__button md-logo" aria-label="BPC-MBE – Modely v biologii a epidemiologii" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    BPC-MBE – Modely v biologii a epidemiologii
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/BPC-MBE/mbe-student" title="Přejít do repozitáře" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rozcestník
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Cvičení
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cv01_cooling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 1: Ochlazování tělesa
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cv02_logistic/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 2: Modely jednodruhových populací
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 3: Modely vícedruhových populací
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 3: Modely vícedruhových populací
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Obsah">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Obsah
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#cile-cviceni" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cíle cvičení
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#teorie" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Teorie
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Teorie">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#opakovani" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Opakování
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#proc-vicedruhove-populace" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Proč vícedruhové populace?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#historie" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Historie
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#model-draveckorist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Model dravec–kořist
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rovnovazny-stav" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rovnovážný stav
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Rovnovážný stav">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#poznamka-o-stabilite-modelu-draveckorist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Poznámka o stabilitě modelu dravec–kořist
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#zobrazeni-stavovych-velicin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Zobrazení stavových veličin
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#diskretni-simulace" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diskrétní simulace
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rozsireni-na-trojdruhovy-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rozšíření na trojdruhový model
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Rozšíření na trojdruhový model">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#rovnovazne-stavy-trojdruhoveho-modelu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rovnovážné stavy trojdruhového modelu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spojita-simulace-trojdruhoveho-modelu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Spojitá simulace trojdruhového modelu
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#celularni-automaty" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Celulární automaty
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#struktura-cviceni" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Struktura cvičení
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ukoly" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Úkoly
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#spusteni" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Spuštění
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kontrola" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kontrola
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#zdroje" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Zdroje
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Obsah">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Obsah
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#cile-cviceni" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cíle cvičení
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#teorie" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Teorie
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Teorie">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#opakovani" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Opakování
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#proc-vicedruhove-populace" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Proč vícedruhové populace?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#historie" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Historie
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#model-draveckorist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Model dravec–kořist
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rovnovazny-stav" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rovnovážný stav
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Rovnovážný stav">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#poznamka-o-stabilite-modelu-draveckorist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Poznámka o stabilitě modelu dravec–kořist
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#zobrazeni-stavovych-velicin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Zobrazení stavových veličin
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#diskretni-simulace" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diskrétní simulace
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rozsireni-na-trojdruhovy-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rozšíření na trojdruhový model
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Rozšíření na trojdruhový model">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#rovnovazne-stavy-trojdruhoveho-modelu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rovnovážné stavy trojdruhového modelu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spojita-simulace-trojdruhoveho-modelu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Spojitá simulace trojdruhového modelu
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#celularni-automaty" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Celulární automaty
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#struktura-cviceni" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Struktura cvičení
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ukoly" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Úkoly
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#spusteni" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Spuštění
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kontrola" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kontrola
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#zdroje" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Zdroje
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="cviceni-3-modely-vicedruhovych-populaci">Cvičení 3: Modely vícedruhových populací<a class="headerlink" href="#cviceni-3-modely-vicedruhovych-populaci" title="Permanent link">&para;</a></h1>
+<p>Cvičení se zabývá modely, ve kterých na sebe působí populace více druhů: modelem
+dravec–kořist podle Lotky a Volterry, jeho rozšířením na trojdruhový model tráva–ovce–vlk
+a populačním celulárním automatem, který modeluje jednotlivé jedince v prostoru. Určí se
+rovnovážné stavy a jejich stabilita a modely se simulují vlastním integrátorem
+z předchozích cvičení.</p>
+<h2 id="cile-cviceni">Cíle cvičení<a class="headerlink" href="#cile-cviceni" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Popsat interakci dravce a kořisti soustavou diferenciálních rovnic a vysvětlit význam
+  parametrů modelu.</li>
+<li>Najít rovnovážné stavy modelu dravec–kořist a posoudit jejich stabilitu pomocí vlastních
+  čísel Jacobiho matice.</li>
+<li>Simulovat model Eulerovou metodou a Rungeovými-Kuttovými metodami (vlastní integrátor
+  <code>integrators.py</code> z cvičení 1 a 2) a posoudit vliv časového kroku.</li>
+<li>Zobrazit stavové veličiny ve fázovém diagramu a v Cobweb diagramu.</li>
+<li>Rozšířit model o potravu kořisti (trojdruhový model) a sledovat konvergenci do ustáleného
+  stavu.</li>
+<li>Modelovat dravce a kořist celulárním automatem.</li>
+</ul>
+<h2 id="teorie">Teorie<a class="headerlink" href="#teorie" title="Permanent link">&para;</a></h2>
+<h3 id="opakovani">Opakování<a class="headerlink" href="#opakovani" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Matematický model jako nástroj k popsání reálného systému.</li>
+<li>Systémy diferenciálních nebo diferenčních rovnic.</li>
+<li>Simulace jako nástroj k analýze modelu.</li>
+<li>Populační modely: snaha popsat časový vývoj populace určitého druhu.</li>
+<li>Modely: Malthusův (exponenciální růst), logistický (omezení dané kapacitou prostředí),
+  viz cvičení 2.</li>
+</ul>
+<h3 id="proc-vicedruhove-populace">Proč vícedruhové populace?<a class="headerlink" href="#proc-vicedruhove-populace" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Díky jednodruhovým populačním modelům lze modelovat dynamiku populace v závislosti na
+  okolním prostředí.</li>
+<li>Díky vícedruhovým populačním modelům lze modelovat dynamiku populací v závislosti na
+  interakcích s ostatními populacemi.</li>
+<li>Druhy interakcí:<ul>
+<li>konkurence,</li>
+<li>dravec–kořist,</li>
+<li>mutualismus,</li>
+<li>parazitismus.</li>
+</ul>
+</li>
+<li>Komplexnější modely vedou na systémy diferenciálních rovnic.</li>
+</ul>
+<h3 id="historie">Historie<a class="headerlink" href="#historie" title="Permanent link">&para;</a></h3>
+<p>Základní model dravec–kořist vyvinuli nezávisle na sobě:</p>
+<p><strong>Alfred J. Lotka</strong> (1880–1949)</p>
+<ul>
+<li>americký matematik, statistik a chemik,</li>
+<li>od roku 1910 zdokonaluje logistický model,</li>
+<li>své poznatky vydává souhrnně jako knihu <em>Elements of Physical Biology</em> – 1925
+  (<a href="https://archive.org/details/elementsofphysic017171mbp">odkaz</a>).</li>
+</ul>
+<p><strong>Vito Volterra</strong> (1860–1940)</p>
+<ul>
+<li>italský matematik a lékař,</li>
+<li>statistická analýza výlovu ryb v Jaderském moři,</li>
+<li><em>Variazioni e fluttuazioni del numero d'individui in specie animali conviventi</em> – 1926
+  (týž rok i v Nature).</li>
+</ul>
+<h3 id="model-draveckorist">Model dravec–kořist<a class="headerlink" href="#model-draveckorist" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Rovnice podle Lotky a Volterry.</li>
+<li>Jeden druh je predátorem druhého druhu (ovce a vlk, antilopa a lev, ryby a žralok).</li>
+<li>Model vychází z Malthusova modelu: kořist se množí podle tohoto modelu (exponenciální
+  nárůst), stejně tak vymírá dravec (exponenciální pokles).</li>
+<li>
+<p>Vzájemná interakce zahrnuje lov kořisti dravcem (úbytek kořisti) a množení dravce (jako
+  produkt této interakce):</p>
+<div class="arithmatex">\[\frac{dP(t)}{dt} = r \cdot P(t) - a \cdot P(t) \cdot Q(t)\]</div>
+<div class="arithmatex">\[\frac{dQ(t)}{dt} = a \cdot b \cdot P(t) \cdot Q(t) - s \cdot Q(t)\]</div>
+</li>
+<li>
+<p>Stavovými proměnnými jsou četnosti populace kořisti <span class="arithmatex">\(P\)</span> a dravce <span class="arithmatex">\(Q\)</span>.</p>
+</li>
+<li>Nezávislou proměnnou je čas <span class="arithmatex">\(t\)</span>.</li>
+<li>Parametry modelu, všechny se uvažují kladné:<ul>
+<li>rychlost růstu kořisti udává parametr <span class="arithmatex">\(r\)</span>,</li>
+<li>pravděpodobnost ulovení <span class="arithmatex">\(a\)</span>,</li>
+<li>účinnost přeměny úlovku na nové dravce <span class="arithmatex">\(b\)</span>,</li>
+<li>koeficient úbytku dravce <span class="arithmatex">\(s\)</span>.</li>
+</ul>
+</li>
+<li>Je nutné nastavit počáteční podmínky <span class="arithmatex">\(P(0)\)</span> a <span class="arithmatex">\(Q(0)\)</span>; uvažuje se <span class="arithmatex">\(a &gt; 0\)</span>, <span class="arithmatex">\(b &gt; 0\)</span>,
+  <span class="arithmatex">\(r &gt; 0\)</span> a <span class="arithmatex">\(s &gt; 0\)</span>.</li>
+</ul>
+<p>Hodnoty ve cvičení (<code>configs/base.yaml</code>, zadání úkolu 1): <span class="arithmatex">\(r = 0{,}4\)</span>, <span class="arithmatex">\(a = 0{,}03\)</span>,
+<span class="arithmatex">\(b = 0{,}1\)</span>, <span class="arithmatex">\(s = 0{,}1\)</span>, <span class="arithmatex">\(P(0) = 100\)</span>, <span class="arithmatex">\(Q(0) = 10\)</span>, simulace na intervalu 0 až 200 let.</p>
+<h3 id="rovnovazny-stav">Rovnovážný stav<a class="headerlink" href="#rovnovazny-stav" title="Permanent link">&para;</a></h3>
+<p>Obě rovnice se položí rovny nule:</p>
+<div class="arithmatex">\[\frac{dP(t)}{dt} = 0 \quad \wedge \quad \frac{dQ(t)}{dt} = 0\]</div>
+<div class="arithmatex">\[\left.\begin{aligned} r \cdot P(t) - a \cdot P(t) \cdot Q(t) &amp;= 0 \\
+a \cdot b \cdot P(t) \cdot Q(t) - s \cdot Q(t) &amp;= 0 \end{aligned}\right\}
+\Rightarrow \quad \begin{aligned} P \cdot (r - a \cdot Q) &amp;= 0 \\
+Q \cdot (a \cdot b \cdot P - s) &amp;= 0 \end{aligned}\]</div>
+<p>Potom:</p>
+<ul>
+<li>a) <span class="arithmatex">\(P = 0\)</span> a <span class="arithmatex">\(Q = 0\)</span>: <span class="arithmatex">\(P\)</span> je stabilní pro <span class="arithmatex">\(r &lt; 0\)</span> a <span class="arithmatex">\(Q\)</span> stabilní pro <span class="arithmatex">\(s &gt; 0\)</span>, tzn. <span class="arithmatex">\(P\)</span> je
+  v tomto případě nestabilní, <span class="arithmatex">\(Q\)</span> může být stabilní,</li>
+<li>b) <span class="arithmatex">\(P = s/(a \cdot b)\)</span> a <span class="arithmatex">\(Q = r/a\)</span>: komplexní vlastní čísla, oscilace (ve fázovém prostoru
+  rotace).</li>
+</ul>
+<p>Všechny rovnovážné stavy se ověří symbolickým výpočtem v knihovně <code>sympy</code>: soustavu rovnic
+<span class="arithmatex">\(f(P, Q) = 0\)</span> řeší <code>sp.solve</code>.</p>
+<h4 id="poznamka-o-stabilite-modelu-draveckorist">Poznámka o stabilitě modelu dravec–kořist<a class="headerlink" href="#poznamka-o-stabilite-modelu-draveckorist" title="Permanent link">&para;</a></h4>
+<p>U vícedruhových modelů se stabilita modelu ověřuje pomocí určení <strong>vlastních čísel
+Jacobiho matice</strong>, která je v obecné formě definována jako</p>
+<div class="arithmatex">\[J = \begin{pmatrix} \frac{\partial f_1}{\partial x_1} &amp; \frac{\partial f_1}{\partial x_2} \\
+\frac{\partial f_2}{\partial x_1} &amp; \frac{\partial f_2}{\partial x_2} \end{pmatrix}.\]</div>
+<p>Členy Jacobiho matice modelu dravec–kořist:</p>
+<div class="arithmatex">\[\frac{\partial}{\partial P}\left[\frac{dP(t)}{dt}\right] = r - aQ, \qquad
+\frac{\partial}{\partial Q}\left[\frac{dP(t)}{dt}\right] = -aP,\]</div>
+<div class="arithmatex">\[\frac{\partial}{\partial P}\left[\frac{dQ(t)}{dt}\right] = abQ, \qquad
+\frac{\partial}{\partial Q}\left[\frac{dQ(t)}{dt}\right] = abP - s.\]</div>
+<p>Po dosazení stacionárních stavů:</p>
+<ul>
+<li>a) <span class="arithmatex">\(P = 0\)</span> a <span class="arithmatex">\(Q = 0\)</span>: Jacobiho matice má vlastní čísla <span class="arithmatex">\(\lambda_1 = r\)</span> a <span class="arithmatex">\(\lambda_2 = -s\)</span>,
+  tzn. stav je stabilní pro <span class="arithmatex">\(r &lt; 0\)</span> a <span class="arithmatex">\(s &gt; 0\)</span>,</li>
+<li>b) <span class="arithmatex">\(P = s/(a \cdot b)\)</span> a <span class="arithmatex">\(Q = r/a\)</span>: Jacobiho matice má komplexní vlastní čísla
+  <span class="arithmatex">\(\lambda_{1,2} = \pm i\sqrt{rs}\)</span>, odpovídá oscilacím v časovém prostoru (rotace ve fázovém
+  prostoru).</li>
+</ul>
+<p>Podle přednášky 5 (Modely dvoudruhových populací) je rovnovážný stav stabilní, mají-li
+všechna vlastní čísla zápornou reálnou část, nestabilní, má-li některé vlastní číslo
+kladnou reálnou část, a neutrální, jsou-li vlastní čísla ryze imaginární.</p>
+<p>Rovnovážné stavy pro hodnoty ve cvičení (<span class="arithmatex">\(r = 0{,}4\)</span>, <span class="arithmatex">\(a = 0{,}03\)</span>, <span class="arithmatex">\(b = 0{,}1\)</span>, <span class="arithmatex">\(s = 0{,}1\)</span>):</p>
+<table>
+<thead>
+<tr>
+<th>Rovnovážný stav</th>
+<th><span class="arithmatex">\(P\)</span></th>
+<th><span class="arithmatex">\(Q\)</span></th>
+<th>Vlastní čísla <span class="arithmatex">\(J\)</span></th>
+<th>Stabilita</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a)</td>
+<td><span class="arithmatex">\(0\)</span></td>
+<td><span class="arithmatex">\(0\)</span></td>
+<td><span class="arithmatex">\(0{,}4\)</span>; <span class="arithmatex">\(-0{,}1\)</span></td>
+<td>nestabilní</td>
+</tr>
+<tr>
+<td>b)</td>
+<td><span class="arithmatex">\(s/(a \cdot b) = 33{,}33\)</span></td>
+<td><span class="arithmatex">\(r/a = 13{,}33\)</span></td>
+<td><span class="arithmatex">\(\pm 0{,}2i\)</span></td>
+<td>neutrální (oscilace)</td>
+</tr>
+</tbody>
+</table>
+<p>Rovnovážné stavy, vlastní čísla a stabilitu vypisuje fáze „Rovnovážné stavy a stabilita
+modelu dravec–kořist“ (<code>main.py</code>) pro hodnoty z konfigurace.</p>
+<h3 id="zobrazeni-stavovych-velicin">Zobrazení stavových veličin<a class="headerlink" href="#zobrazeni-stavovych-velicin" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Fázový diagram</strong> zobrazuje vzájemnou závislost zpravidla dvou (případně tří) stavových
+  veličin. Pro model dravec–kořist je na ose <span class="arithmatex">\(x\)</span> populace kořisti <span class="arithmatex">\(P\)</span>, na ose <span class="arithmatex">\(y\)</span> populace
+  dravce <span class="arithmatex">\(Q\)</span>.</li>
+<li><strong>Cobweb diagram</strong> zobrazuje vztah mezi po sobě jdoucími hodnotami jedné stavové
+  proměnné. Pro populaci dravce je na ose <span class="arithmatex">\(x\)</span> hodnota <span class="arithmatex">\(Q_n\)</span>, na ose <span class="arithmatex">\(y\)</span> hodnota <span class="arithmatex">\(Q_{n+1}\)</span>.</li>
+</ul>
+<h3 id="diskretni-simulace">Diskrétní simulace<a class="headerlink" href="#diskretni-simulace" title="Permanent link">&para;</a></h3>
+<p>Eulerova metoda a Rungeova-Kuttova metoda 2. řádu (cvičení 2) se na soustavu rovnic
+použijí po složkách: v každém kroku se nejdřív spočtou přírůstky obou proměnných a teprve
+potom se obě proměnné změní. Eulerova metoda pro model dravec–kořist:</p>
+<div class="arithmatex">\[P_{n+1} = P_n + \Delta t \cdot \left(r P_n - a P_n Q_n\right)\]</div>
+<div class="arithmatex">\[Q_{n+1} = Q_n + \Delta t \cdot \left(a b P_n Q_n - s Q_n\right)\]</div>
+<p>Rungeova-Kuttova metoda 2. řádu počítá dvojice <span class="arithmatex">\(k_{1P}, k_{1Q}\)</span> a <span class="arithmatex">\(k_{2P}, k_{2Q}\)</span> stejně
+jako ve cvičení 2; <span class="arithmatex">\(k_2\)</span> se počítá v bodě <span class="arithmatex">\(\left(P_n + \frac{k_{1P}}{2},
+Q_n + \frac{k_{1Q}}{2}\right)\)</span>. Vlastní integrátor <code>integrators.py</code> pracuje se stavem jako
+s vektorem <span class="arithmatex">\(y = [P, Q]\)</span>, a proto stačí zapsat pravou stranu modelu jako funkci, která vrátí
+vektor derivací <span class="arithmatex">\([dP/dt, dQ/dt]\)</span>. Krok <span class="arithmatex">\(\Delta t\)</span> se v kódu značí <code>h</code>.</p>
+<h3 id="rozsireni-na-trojdruhovy-model">Rozšíření na trojdruhový model<a class="headerlink" href="#rozsireni-na-trojdruhovy-model" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Model: tráva – ovce – vlk.</li>
+<li>Zavede se ještě potrava pro kořist <span class="arithmatex">\(T\)</span> (tráva), jejíž přírůstek může být:<ul>
+<li>a) absolutní <span class="arithmatex">\(R\)</span>,</li>
+<li>b) respektovat kapacitu prostředí <span class="arithmatex">\(K\)</span> (logistický model s absolutním přírůstkem).</li>
+</ul>
+</li>
+</ul>
+<p>Tráva, varianta a):</p>
+<div class="arithmatex">\[\frac{dT(t)}{dt} = R - d \cdot T(t) \cdot P(t)\]</div>
+<p>Tráva, varianta b):</p>
+<div class="arithmatex">\[\frac{dT(t)}{dt} = c \cdot \left(1 - \frac{T(t)}{K}\right) - d \cdot T(t) \cdot P(t)\]</div>
+<p>Kořist (ovce):</p>
+<div class="arithmatex">\[\frac{dP(t)}{dt} = d \cdot e \cdot T(t) \cdot P(t) - a \cdot P(t) \cdot Q(t)\]</div>
+<p>Dravec (vlk):</p>
+<div class="arithmatex">\[\frac{dQ(t)}{dt} = a \cdot b \cdot P(t) \cdot Q(t) - s \cdot Q(t)\]</div>
+<p>Hodnoty ve cvičení (<code>configs/base.yaml</code>, zadání úkolu 2): <span class="arithmatex">\(a = 0{,}005\)</span>, <span class="arithmatex">\(b = 0{,}2\)</span>,
+<span class="arithmatex">\(d = 5 \cdot 10^{-4}\)</span>, <span class="arithmatex">\(e = 0{,}3\)</span>, <span class="arithmatex">\(s = 0{,}1\)</span>, ve variantě a) <span class="arithmatex">\(R = 30\)</span>, ve variantě b)
+<span class="arithmatex">\(c = 100\)</span> a <span class="arithmatex">\(K = 1500\)</span>; počáteční podmínky <span class="arithmatex">\(T(0) = 1000\)</span>, <span class="arithmatex">\(P(0) = 100\)</span> a <span class="arithmatex">\(Q(0) = 10\)</span>;
+simulace na intervalu 0 až 500 let.</p>
+<h4 id="rovnovazne-stavy-trojdruhoveho-modelu">Rovnovážné stavy trojdruhového modelu<a class="headerlink" href="#rovnovazne-stavy-trojdruhoveho-modelu" title="Permanent link">&para;</a></h4>
+<p>Rovnovážné stavy se určí stejně jako u modelu dravec–kořist: všechny tři derivace se
+položí rovny nule a stabilita se posoudí podle vlastních čísel Jacobiho matice
+<span class="arithmatex">\(3 \times 3\)</span> (funkce <code>equilibria</code> a <code>jacobian</code>). Z rovnice pro dravce plyne <span class="arithmatex">\(P = s/(a \cdot b)\)</span>
+nebo <span class="arithmatex">\(Q = 0\)</span>, z rovnice pro kořist <span class="arithmatex">\(Q = d \cdot e \cdot T / a\)</span> nebo <span class="arithmatex">\(P = 0\)</span>.</p>
+<table>
+<thead>
+<tr>
+<th>Varianta</th>
+<th>Rovnovážný stav</th>
+<th><span class="arithmatex">\(T\)</span></th>
+<th><span class="arithmatex">\(P\)</span></th>
+<th><span class="arithmatex">\(Q\)</span></th>
+<th>Vlastní čísla <span class="arithmatex">\(J\)</span></th>
+<th>Stabilita</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a)</td>
+<td>koexistence</td>
+<td><span class="arithmatex">\(\frac{R a b}{d s} = 600\)</span></td>
+<td><span class="arithmatex">\(\frac{s}{a b} = 100\)</span></td>
+<td><span class="arithmatex">\(\frac{R b e}{s} = 18\)</span></td>
+<td><span class="arithmatex">\(-0{,}0077 \pm 0{,}1136i\)</span>; <span class="arithmatex">\(-0{,}0347\)</span></td>
+<td>stabilní</td>
+</tr>
+<tr>
+<td>b)</td>
+<td>bez ovcí a vlků</td>
+<td><span class="arithmatex">\(K = 1500\)</span></td>
+<td><span class="arithmatex">\(0\)</span></td>
+<td><span class="arithmatex">\(0\)</span></td>
+<td><span class="arithmatex">\(-0{,}0667\)</span>; <span class="arithmatex">\(0{,}225\)</span>; <span class="arithmatex">\(-0{,}1\)</span></td>
+<td>nestabilní</td>
+</tr>
+<tr>
+<td>b)</td>
+<td>koexistence</td>
+<td><span class="arithmatex">\(\frac{K a b c}{K d s + a b c} = 857{,}14\)</span></td>
+<td><span class="arithmatex">\(\frac{s}{a b} = 100\)</span></td>
+<td><span class="arithmatex">\(\frac{K b c d e}{K d s + a b c} = 25{,}71\)</span></td>
+<td><span class="arithmatex">\(-0{,}0138 \pm 0{,}1290i\)</span>; <span class="arithmatex">\(-0{,}0891\)</span></td>
+<td>stabilní</td>
+</tr>
+</tbody>
+</table>
+<p>Ve variantě a) existuje jediný rovnovážný stav (bez ovcí by tráva rostla neomezeně).
+Stabilní rovnovážný stav s komplexními vlastními čísly znamená tlumené kmity, kterými se
+model blíží k ustálenému stavu (úkol 2 a). Rovnovážné stavy pro hodnoty z konfigurace
+vypisuje fáze „Trojdruhový model“ (<code>main.py</code>).</p>
+<h4 id="spojita-simulace-trojdruhoveho-modelu">Spojitá simulace trojdruhového modelu<a class="headerlink" href="#spojita-simulace-trojdruhoveho-modelu" title="Permanent link">&para;</a></h4>
+<p>V originálním zadání se trojdruhový model realizuje v nástavbě Simulink. Model obsahuje obě
+varianty vedle sebe; varianta a) má tyto bloky a spoje:</p>
+<div class="highlight"><pre><span></span><code>  Constant (R) ─────────────────────────────────▶ (+) Sum ──▶ Integrator T (T(0)) ──▶ T
+  T, P ──▶ Product (T·P) ──▶ Gain (d) ──┬───────▶ (−) Sum
+                                        └──▶ Gain (e) ──▶ (+) Sum1 ──▶ Integrator P (P(0)) ──▶ P
+  P, Q ──▶ Product1 (P·Q) ──▶ Gain (a) ──┬──────────────▶ (−) Sum1
+                                         └──▶ Gain (b) ──▶ (+) Sum2 ──▶ Integrator Q (Q(0)) ──▶ Q
+  Q ──▶ Gain (s) ───────────────────────────────────────▶ (−) Sum2
+
+  T, P, Q ──▶ Scope, XY Graph
+</code></pre></div>
+<p>Výstupy bloků Integrator <span class="arithmatex">\(T\)</span>, <span class="arithmatex">\(P\)</span> a <span class="arithmatex">\(Q\)</span> se vracejí na vstupy bloků Product a Gain
+(zpětná vazba). Ve variantě b) nahrazuje blok Constant <span class="arithmatex">\((R)\)</span> zapojení</p>
+<div class="highlight"><pre><span></span><code>  Constant (1) ──▶ (+) Sum6 ──▶ Gain (c) ──▶ (+) Sum3   (Sum3 má roli bloku Sum varianty a)
+  T ──▶ Gain (1/K) ──▶ (−) Sum6
+</code></pre></div>
+<p>tedy přírůstek <span class="arithmatex">\(c \cdot (1 - T/K)\)</span>. Model v Simulinku má počáteční podmínky <span class="arithmatex">\(T(0) = 800\)</span>
+(varianta a) a <span class="arithmatex">\(T(0) = 200\)</span> (varianta b), zadání <span class="arithmatex">\(T(0) = 1000\)</span>; hodnoty ze Simulinku jsou
+v experimentu <code>configs\experiment_simulink_initial.yaml</code>. Řešič modelu má proměnný krok,
+relativní toleranci <span class="arithmatex">\(10^{-3}\)</span> a největší krok 0,01 roku.</p>
+<p>V tomto cvičení se Simulink nepoužívá. Roli blokového schématu plní pravá strana modelu
+(funkce <code>three_species_rhs</code>), roli integrátoru vlastní integrátor <code>integrators.py</code>
+(Rungeova-Kuttova metoda 4. řádu s krokem 0,01 roku) a pro srovnání funkce <code>solve_ivp</code>
+z knihovny SciPy (metoda RK45, obdoba funkce <code>ode45</code> v MATLABu).</p>
+<h3 id="celularni-automaty">Celulární automaty<a class="headerlink" href="#celularni-automaty" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Nástroj pro fyzikální modelování určitých problémů nejenom s ohledem na časovou distribuci
+  stavové veličiny, ale také na distribuci prostorovou.</li>
+<li>Nepracuje se s celou populací, ale s jednotlivými prvky.</li>
+<li>V modelování se dají použít na modely dravec–kořist, epidemiologické modely a další.</li>
+<li>Nejjednodušším příkladem je Hra života
+  (<a href="https://cs.wikipedia.org/wiki/Hra_%C5%BEivota">odkaz</a>).</li>
+<li>Pro model dravec–kořist se použije následující schéma:<ul>
+<li>je-li v okolí vlka (uvažuje se 4-okolí) ovce, dojde k zahubení ovce a vlk se může
+  s pravděpodobností <span class="arithmatex">\(p_1\)</span> rozmnožit (nahradí ovci),</li>
+<li>nenacházejí-li se v okolí vlka ovce, vlk umírá s pravděpodobností <span class="arithmatex">\(p_2\)</span>,</li>
+<li>je-li v okolí ovce prázdné políčko, může se na něj ovce rozmnožit s pravděpodobností
+  <span class="arithmatex">\(p_3\)</span>.</li>
+</ul>
+</li>
+</ul>
+<p>Automat ve cvičení (podle skriptu MATLAB k zadání): prostor <span class="arithmatex">\(40 \times 40\)</span> políček
+obklopený okrajem, na začátku 240 ovcí rozmístěných náhodně a 49 vlků ve čtverci
+<span class="arithmatex">\(7 \times 7\)</span> uprostřed, <span class="arithmatex">\(p_1 = 0{,}5\)</span>, <span class="arithmatex">\(p_2 = 0{,}4\)</span>, <span class="arithmatex">\(p_3 = 0{,}2\)</span>, 600 iterací. V každé
+iteraci se nejdřív postupně zpracují všichni vlci a potom všechny ovce, a to v pořadí po
+sloupcích (jako funkce <code>find</code> v MATLABu). Změna se projeví ihned (ulovenou ovci další vlk
+nevidí) a zvíře narozené v iteraci táhne až v další iteraci. Automat je náhodný; počáteční
+stav generátoru náhodných čísel (<code>automaton.seed</code>) je v konfiguraci, takže výsledek se dá
+zopakovat.</p>
+<h2 id="struktura-cviceni">Struktura cvičení<a class="headerlink" href="#struktura-cviceni" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Soubor</th>
+<th>Obsah</th>
+<th>Úkol</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>main.py</code></td>
+<td>vstupní skript: načte konfiguraci a spustí fáze cvičení</td>
+<td>–</td>
+</tr>
+<tr>
+<td><code>integrators.py</code></td>
+<td>vlastní integrátory s pevným krokem (Euler, RK2, RK4) a časová mřížka</td>
+<td>nahradit vlastním souborem z cvičení 2</td>
+</tr>
+<tr>
+<td><code>predator_prey/model.py</code></td>
+<td>pravé strany modelů, rovnovážné stavy, Jacobiho matice, stabilita</td>
+<td><code>lotka_volterra_rhs</code>, <code>equilibria</code>, <code>jacobian</code>, <code>three_species_rhs</code></td>
+</tr>
+<tr>
+<td><code>predator_prey/automaton.py</code></td>
+<td>populační celulární automat</td>
+<td><code>wolves_step</code>, <code>sheep_step</code></td>
+</tr>
+<tr>
+<td><code>predator_prey/solver.py</code></td>
+<td>simulace vlastním integrátorem a funkcí <code>solve_ivp</code></td>
+<td>–</td>
+</tr>
+<tr>
+<td><code>predator_prey/app.py</code></td>
+<td>fáze cvičení (výpisy, výpočty)</td>
+<td>–</td>
+</tr>
+<tr>
+<td><code>predator_prey/plotting.py</code></td>
+<td>grafy</td>
+<td>–</td>
+</tr>
+<tr>
+<td><code>predator_prey/config.py</code></td>
+<td>načtení a kontrola konfigurace</td>
+<td>–</td>
+</tr>
+<tr>
+<td><code>configs/base.yaml</code></td>
+<td>výchozí hodnoty podle zadání</td>
+<td>–</td>
+</tr>
+<tr>
+<td><code>configs/experiment_*.yaml</code></td>
+<td>experimenty: přepisují jen vybrané hodnoty</td>
+<td>–</td>
+</tr>
+<tr>
+<td><code>tests/</code></td>
+<td>testy (<code>python -m pytest</code>)</td>
+<td>–</td>
+</tr>
+</tbody>
+</table>
+<p>Soubor <code>integrators.py</code> je ve všech cvičeních stejný. Nejdřív ho nahraďte svým souborem
+<code>integrators.py</code> z cvičení 2 (zkopírujte celý soubor; obsahuje doplněné funkce
+<code>euler_step</code>, <code>rk2_step</code> a <code>rk4_step</code>). V tomto cvičení se v něm nic nedoplňuje; bez
+funkčního souboru skript u simulací vypíše hlášku <code>Úkol:</code>.</p>
+<h2 id="ukoly">Úkoly<a class="headerlink" href="#ukoly" title="Permanent link">&para;</a></h2>
+<p>Zadání úkolu 1: Proveďte diskrétní simulaci modelu dravec–kořist pomocí Eulerovy metody
+a Rungeovy-Kuttovy metody 2. řádu (viz cvičení 2). Parametry modelu volte následovně:
+<span class="arithmatex">\(r = 0{,}4\)</span>, <span class="arithmatex">\(a = 0{,}03\)</span>, <span class="arithmatex">\(b = 0{,}1\)</span>, <span class="arithmatex">\(s = 0{,}1\)</span>, <span class="arithmatex">\(P(0) = 100\)</span>, <span class="arithmatex">\(Q(0) = 10\)</span>.</p>
+<ol>
+<li><strong>Rovnovážné stavy a stabilita.</strong> Najděte rovnovážné stavy modelu dravec–kořist a určete
+   jejich stabilitu (oddíly <em>Rovnovážný stav</em> a <em>Poznámka o stabilitě</em>). Výsledek ověřte
+   symbolickým výpočtem: doplňte funkce <code>equilibria</code> (rovnovážné stavy, <code>sp.solve</code>)
+   a <code>jacobian</code> (Jacobiho matice) v <code>predator_prey/model.py</code>. Fáze „Rovnovážné stavy
+   a stabilita modelu dravec–kořist“ vypíše rovnovážné stavy, vlastní čísla Jacobiho
+   matice v nich a stabilitu pro zadané parametry.</li>
+<li><strong>Diskrétní simulace (úkol 1).</strong> Doplňte pravou stranu modelu <code>lotka_volterra_rhs</code>
+   v <code>predator_prey/model.py</code>. Fáze „Model dravec–kořist: srovnání numerických metod“
+   simuluje model Eulerovou metodou, RK2 a RK4 vlastním integrátorem a funkcí <code>solve_ivp</code>,
+   vypíše tabulku prvních hodnot, hodnoty v čase 200 let, největší odchylky od přesného
+   řešení a největší rozdíly mezi metodami a vykreslí časové průběhy.</li>
+<li>
+<p><strong>Vliv časového kroku (úkol 1 a).</strong> Pro jaké hodnoty časového kroku <span class="arithmatex">\(\Delta t\)</span> si budou
+   průběhy získané pomocí jednotlivých metod odpovídat?</p>
+<table>
+<thead>
+<tr>
+<th>Experiment</th>
+<th>Krok</th>
+<th>Co sledovat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(bez argumentu, <code>base.yaml</code>)</td>
+<td>0,1 roku</td>
+<td>výchozí nastavení; Eulerova metoda se od přesného řešení vzdaluje (spirála ve fázovém diagramu)</td>
+</tr>
+<tr>
+<td><code>configs\experiment_step_0_01.yaml</code></td>
+<td>0,01 roku</td>
+<td>RK2 a RK4 splývají, Eulerova metoda se odchyluje méně</td>
+</tr>
+<tr>
+<td><code>configs\experiment_step_0_5.yaml</code></td>
+<td>0,5 roku</td>
+<td>Eulerova metoda dává zápornou kořist</td>
+</tr>
+<tr>
+<td><code>configs\experiment_step_1.yaml</code></td>
+<td>1 rok</td>
+<td>Eulerova metoda je nestabilní, RK2 se odchyluje, RK4 stále odpovídá přesnému řešení</td>
+</tr>
+<tr>
+<td><code>configs\experiment_simulink_solver.yaml</code></td>
+<td>–</td>
+<td><code>solve_ivp</code> s největším krokem 0,01 roku (jako model v Simulinku); bez omezení kroku se fázová trajektorie řešení <code>solve_ivp</code> neuzavře</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p><strong>Vliv parametrů a počátečních podmínek (úkol 1 b).</strong> Diskutujte vliv změny hodnot
+   parametrů <span class="arithmatex">\(r\)</span> a <span class="arithmatex">\(s\)</span> a nastavení počátečních podmínek na chování modelu. Fáze „Vliv
+   veličiny“ simuluje model (RK2, krok 0,01 roku) pro 10 hodnot jedné veličiny, vykreslí
+   fázové diagramy do jednoho obrázku a vypíše rozsah hodnot <span class="arithmatex">\(P\)</span> a <span class="arithmatex">\(Q\)</span> a rovnovážný stav:</p>
+<table>
+<thead>
+<tr>
+<th>Experiment</th>
+<th>Veličina</th>
+<th>Hodnoty</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(bez argumentu, <code>base.yaml</code>)</td>
+<td><span class="arithmatex">\(r\)</span></td>
+<td>0,05 až 0,5</td>
+</tr>
+<tr>
+<td><code>configs\experiment_sweep_s.yaml</code></td>
+<td><span class="arithmatex">\(s\)</span></td>
+<td>0,05 až 0,5</td>
+</tr>
+<tr>
+<td><code>configs\experiment_sweep_P0.yaml</code></td>
+<td><span class="arithmatex">\(P(0)\)</span></td>
+<td>50 až 500</td>
+</tr>
+<tr>
+<td><code>configs\experiment_sweep_Q0.yaml</code></td>
+<td><span class="arithmatex">\(Q(0)\)</span></td>
+<td>10 až 100</td>
+</tr>
+<tr>
+<td><code>configs\experiment_sweep_a.yaml</code>, <code>configs\experiment_sweep_b.yaml</code></td>
+<td><span class="arithmatex">\(a\)</span>, <span class="arithmatex">\(b\)</span></td>
+<td>0,01 až 0,2; 0,05 až 0,5</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p><strong>Fázový a Cobweb diagram (úkol 1 c).</strong> Zobrazte fázový diagram a Cobweb diagram pro obě
+   metody. Fáze „Model dravec–kořist: srovnání numerických metod“ vykreslí fázový diagram
+   všech metod s rovnovážným stavem a Cobweb diagramy kořisti a dravce.</p>
+</li>
+<li>
+<p><strong>Trojdruhový model (úkol 2).</strong> Proveďte simulaci trojdruhového modelu ve zvolené
+   variantě: doplňte funkci <code>three_species_rhs</code> v <code>predator_prey/model.py</code> (obě varianty).
+   Parametry modelů: <span class="arithmatex">\(a = 0{,}005\)</span>, <span class="arithmatex">\(b = 0{,}2\)</span>, <span class="arithmatex">\(d = 5 \cdot 10^{-4}\)</span>, <span class="arithmatex">\(e = 0{,}3\)</span>,
+   <span class="arithmatex">\(s = 0{,}1\)</span>, <span class="arithmatex">\([c = 100, K = 1500]\)</span> nebo <span class="arithmatex">\([R = 30]\)</span>, počáteční podmínky <span class="arithmatex">\(T(0) = 1000\)</span>,
+   <span class="arithmatex">\(P(0) = 100\)</span> a <span class="arithmatex">\(Q(0) = 10\)</span>. Simulované varianty se volí v konfiguraci
+   (<code>three_species.variants</code>). Fáze „Trojdruhový model“ simuluje každou variantu, vypíše
+   stav v čase 500 let, rovnovážné stavy a jejich stabilitu a vykreslí časové průběhy
+   a všechny kombinace fázových diagramů (úkol 2 b).</p>
+<p>a) Diskutujte vliv změny hodnot parametrů <span class="arithmatex">\(c\)</span>, <span class="arithmatex">\(R\)</span>, <span class="arithmatex">\(d\)</span> a <span class="arithmatex">\(e\)</span> na konvergenci modelu do
+ustáleného stavu:</p>
+<table>
+<thead>
+<tr>
+<th>Experiment</th>
+<th>Hodnota</th>
+<th>Co sledovat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(bez argumentu, <code>base.yaml</code>)</td>
+<td>zadání</td>
+<td>tlumené kmity do rovnovážného stavu</td>
+</tr>
+<tr>
+<td><code>configs\experiment_grass_R_60.yaml</code></td>
+<td><span class="arithmatex">\(R = 60\)</span></td>
+<td>varianta a): poloha rovnovážného stavu a rychlost konvergence</td>
+</tr>
+<tr>
+<td><code>configs\experiment_grazing_d_0_001.yaml</code></td>
+<td><span class="arithmatex">\(d = 10^{-3}\)</span></td>
+<td>obě varianty</td>
+</tr>
+<tr>
+<td><code>configs\experiment_efficiency_e_0_6.yaml</code></td>
+<td><span class="arithmatex">\(e = 0{,}6\)</span></td>
+<td>obě varianty</td>
+</tr>
+<tr>
+<td><code>configs\experiment_grass_c_200.yaml</code></td>
+<td><span class="arithmatex">\(c = 200\)</span></td>
+<td>varianta b)</td>
+</tr>
+<tr>
+<td><code>configs\experiment_simulink_initial.yaml</code></td>
+<td><span class="arithmatex">\(T(0) = 800\)</span>, <span class="arithmatex">\(T(0) = 200\)</span></td>
+<td>počáteční podmínky z modelu v Simulinku</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p><strong>Populační automat.</strong> Doplňte tah vlků <code>wolves_step</code> a tah ovcí <code>sheep_step</code>
+   v <code>predator_prey/automaton.py</code> podle schématu v oddílu <em>Celulární automaty</em>. Pro
+   procházení zvířat použijte hotové funkce <code>cells_in_order</code> a <code>neighbours</code>. Fáze
+   „Populační automat“ vypíše počty ovcí a vlků v průběhu simulace a vykreslí počáteční
+   a koncový stav prostoru a časový průběh počtu ovcí a vlků:</p>
+<table>
+<thead>
+<tr>
+<th>Experiment</th>
+<th>Hodnota</th>
+<th>Co sledovat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(bez argumentu, <code>base.yaml</code>)</td>
+<td><span class="arithmatex">\(p_1 = 0{,}5\)</span>, <span class="arithmatex">\(p_2 = 0{,}4\)</span>, <span class="arithmatex">\(p_3 = 0{,}2\)</span></td>
+<td>vlci ve většině běhů vymřou a ovce zaplní prostor</td>
+</tr>
+<tr>
+<td><code>configs\experiment_automaton_seed_7.yaml</code></td>
+<td><code>seed: 7</code></td>
+<td>jiný průběh náhodného automatu se stejnými parametry; vybraný běh, ve kterém vlci přežijí (ze seedů 1–10 jen 7 a 9)</td>
+</tr>
+<tr>
+<td><code>configs\experiment_automaton_p2_0_2.yaml</code></td>
+<td><span class="arithmatex">\(p_2 = 0{,}2\)</span></td>
+<td>vlci zpravidla přežijí, počty ovcí a vlků kmitají, posunuté jako v modelu dravec–kořist</td>
+</tr>
+<tr>
+<td><code>configs\experiment_automaton_p1_0_9.yaml</code></td>
+<td><span class="arithmatex">\(p_1 = 0{,}9\)</span></td>
+<td>vlci pochytají ovce a potom vymřou</td>
+</tr>
+</tbody>
+</table>
+<p>Další hodnoty lze nastavit vlastním souborem, který obsahuje jen přepisované klíče,
+například <code>configs\muj_experiment.yaml</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="nt">automaton</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">p2</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.3</span>
+<span class="w">  </span><span class="nt">seed</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">5</span>
+<span class="nt">sweep</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">parameter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">s</span>
+<span class="w">  </span><span class="nt">start</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.05</span>
+<span class="w">  </span><span class="nt">stop</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.3</span>
+</code></pre></div>
+<p>Spuštění: <code>python main.py configs\muj_experiment.yaml</code>. Hodnoty, se kterými výpočet
+nefunguje (např. krok <span class="arithmatex">\(h \le 0\)</span>, záporná počáteční populace nebo pravděpodobnost mimo
+interval 0 až 1), program odmítne hláškou <code>Chyba konfigurace</code>. Nekladné parametry
+modelů výpočet nezastaví, program na ně upozorní.</p>
+</li>
+</ol>
+<h2 id="spusteni">Spuštění<a class="headerlink" href="#spusteni" title="Permanent link">&para;</a></h2>
+<p>Prostředí se vytvoří jednou v adresáři cvičení (Windows / PowerShell):</p>
+<div class="highlight"><pre><span></span><code><span class="n">py</span> <span class="p">-</span><span class="n">3</span><span class="p">.</span><span class="n">12</span> <span class="n">-m</span> <span class="n">venv</span> <span class="p">.</span><span class="n">venv</span>
+<span class="p">.</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span> <span class="n">-m</span> <span class="n">pip</span> <span class="n">install</span> <span class="n">-r</span> <span class="n">requirements</span><span class="p">.</span><span class="n">txt</span>
+</code></pre></div>
+<p>Spuštění cvičení a testů z adresáře cvičení:</p>
+<div class="highlight"><pre><span></span><code><span class="p">.</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span> <span class="n">main</span><span class="p">.</span><span class="n">py</span>
+<span class="p">.</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span> <span class="n">main</span><span class="p">.</span><span class="n">py</span> <span class="n">configs</span><span class="p">\</span><span class="n">experiment_step_0_5</span><span class="p">.</span><span class="n">yaml</span>
+<span class="p">.</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span> <span class="n">-m</span> <span class="n">pytest</span>
+</code></pre></div>
+<p>Grafy se zobrazí v okně. Pro uložení do adresáře <code>graphs/</code> nastavte v konfiguraci
+<code>plotting.save: true</code>.</p>
+<h2 id="kontrola">Kontrola<a class="headerlink" href="#kontrola" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Dokud úkol není doplněn, skript <code>main.py</code> vypíše hlášku začínající <code>Úkol:</code> a pokračuje
+  dalšími fázemi. Fáze srovnání metod vypíše hlášku u každé metody, kterou integrátor
+  ještě neumí, a vykreslí metody, které už fungují.</li>
+<li><code>python -m pytest</code> označí testy nedoplněných úkolů jako <code>xfail</code> (očekávané selhání).
+  Doplněný a správný úkol se projeví jako <code>XPASS</code>; chybné řešení jako <code>FAILED</code> s popisem
+  rozdílu. Testy, které vyžadují integrátor i model, jsou v
+  <code>tests/test_predator_prey_gate.py</code>; testy automatu v <code>tests/test_automaton.py</code>.</li>
+<li>Funkce <code>equilibria</code>, která vrací seznam n-tic místo seznamu slovníků (<code>sp.solve</code> bez
+  <code>dict=True</code>), a funkce automatu, které mřížku nevrátí, ohlásí fáze hláškou <code>Úkol:</code>
+  s návodem. Roste-li řešení <code>solve_ivp</code> nade všechny meze (typicky chybné znaménko
+  v pravé straně modelu), výpočet se zastaví s upozorněním a fáze pokračuje.</li>
+<li>Správné výsledky pro výchozí nastavení:<ul>
+<li>rovnovážné stavy modelu dravec–kořist <span class="arithmatex">\(P = 0\)</span>, <span class="arithmatex">\(Q = 0\)</span> (vlastní čísla <span class="arithmatex">\(0{,}4\)</span>
+  a <span class="arithmatex">\(-0{,}1\)</span>, nestabilní) a <span class="arithmatex">\(P = 33{,}33\)</span>, <span class="arithmatex">\(Q = 13{,}33\)</span> (vlastní čísla <span class="arithmatex">\(\pm 0{,}2i\)</span>,
+  neutrální),</li>
+<li>krok 0,1 roku, hodnoty v čase 200 let: <span class="arithmatex">\(P = 1{,}3253\)</span>, <span class="arithmatex">\(Q = 13{,}2231\)</span> (Euler),
+  <span class="arithmatex">\(P = 14{,}5597\)</span>, <span class="arithmatex">\(Q = 6{,}6200\)</span> (RK2) a <span class="arithmatex">\(P = 14{,}5262\)</span>, <span class="arithmatex">\(Q = 6{,}6232\)</span> (RK4);
+  největší odchylka od přesného řešení přibližně <span class="arithmatex">\(144\)</span> (Euler), <span class="arithmatex">\(0{,}19\)</span> (RK2)
+  a <span class="arithmatex">\(8{,}3 \cdot 10^{-6}\)</span> (RK4),</li>
+<li>trojdruhový model v čase 500 let: varianta a) <span class="arithmatex">\(T = 602{,}78\)</span>, <span class="arithmatex">\(P = 101{,}08\)</span>,
+  <span class="arithmatex">\(Q = 17{,}74\)</span> (rovnovážný stav <span class="arithmatex">\(600\)</span>, <span class="arithmatex">\(100\)</span>, <span class="arithmatex">\(18\)</span>, stabilní), varianta b)
+  <span class="arithmatex">\(T = 856{,}98\)</span>, <span class="arithmatex">\(P = 100{,}10\)</span>, <span class="arithmatex">\(Q = 25{,}71\)</span> (rovnovážný stav <span class="arithmatex">\(857{,}14\)</span>, <span class="arithmatex">\(100\)</span>,
+  <span class="arithmatex">\(25{,}71\)</span>, stabilní; stav <span class="arithmatex">\(T = K\)</span>, <span class="arithmatex">\(P = Q = 0\)</span> je nestabilní); RK4 s krokem 0,01 roku
+  se od přesného řešení liší nejvýše o <span class="arithmatex">\(6 \cdot 10^{-11}\)</span>,</li>
+<li>automat (<code>seed: 1</code>): vlci vymřou a ovce zaplní celý prostor po 27. iteraci
+  (<code>seed: 7</code>: po 600 iteracích 777 ovcí a 87 vlků). Výsledek automatu je náhodný;
+  s <span class="arithmatex">\(p_2 = 0{,}4\)</span> vlci do 600. iterace vymřou přibližně ve 2/3 běhů, s <span class="arithmatex">\(p_2 = 0{,}2\)</span>
+  přibližně v 10 % běhů.</li>
+</ul>
+</li>
+<li><code>solve_ivp</code> počítá ve výchozím nastavení s tolerancemi funkce <code>ode45</code> (<code>rtol = 1e-3</code>,
+  <code>atol = 1e-6</code>, <code>configs/base.yaml</code>). U modelu dravec–kořist se během 200 let odchýlí od
+  přesného řešení až o 40 jedinců (fázový posun; <code>ode45</code> se stejnými tolerancemi v Octave
+  až o 29 jedinců);
+  s největším krokem 0,01 (<code>experiment_simulink_solver.yaml</code>) o méně než <span class="arithmatex">\(10^{-6}\)</span>. Výpisy
+  odchylek počítají přesné řešení s tolerancí <code>rtol = 2.3e-14</code>, <code>atol = 1e-13</code>.</li>
+<li>Skript vypisuje čísla s desetinnou tečkou (formát Pythonu), grafy s desetinnou čárkou.</li>
+</ul>
+<h2 id="zdroje">Zdroje<a class="headerlink" href="#zdroje" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Prezentace cvičení 3 předmětu BPC-MBE (Modely vícedruhových populací).</li>
+<li>Přednáška 3 (Matematické a počítačové modely) a přednáška 5 (Modely dvoudruhových
+  populací) předmětu BPC-MBE.</li>
+<li>A. J. Lotka: <em>Elements of Physical Biology</em>, 1925
+  (<a href="https://archive.org/details/elementsofphysic017171mbp">archive.org</a>); V. Volterra:
+  <em>Variazioni e fluttuazioni del numero d'individui in specie animali conviventi</em>, 1926
+  (uvedeno v prezentaci, s. 6).</li>
+<li>Hra života (<a href="https://cs.wikipedia.org/wiki/Hra_%C5%BEivota">Wikipedie</a>; uvedeno
+  v prezentaci, s. 14).</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Zkop\u00edrov\u00e1no do schr\u00e1nky", "clipboard.copy": "Kop\u00edrovat do schr\u00e1nky", "search.result.more.one": "1 dal\u0161\u00ed na t\u00e9to str\u00e1nce", "search.result.more.other": "# v\u00edce na t\u00e9to str\u00e1nce", "search.result.none": "Nenalezeny \u017e\u00e1dn\u00e9 dokumenty", "search.result.one": "Nalezen\u00fd dokument: 1", "search.result.other": "Nalezen\u00e9 dokumenty: #", "search.result.placeholder": "Pi\u0161te co se m\u00e1 vyhledat", "search.result.term.missing": "Chyb\u011bj\u00edc\u00ed", "select.version": "Vyberte verzi"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

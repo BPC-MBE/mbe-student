@@ -1,0 +1,9 @@
+# Experiment: fázové diagramy pro 10 hodnot veličiny Q0 od 10 do 100
+# (počáteční populace dravce Q(0); mbe_cv03_dravec_korist_parametry_2026.m: velicina = 'Q0',
+# Q0_vec = linspace(10, 100, 10)). Ostatní hodnoty podle sekce model v base.yaml.
+# Spuštění: python main.py configs/experiment_sweep_Q0.yaml
+
+sweep:
+  parameter: Q0
+  start: 10.0
+  stop: 100.0

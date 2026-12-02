@@ -1,0 +1,67 @@
+"""Společné pomůcky testů: DummyIntegrator nezávislý na studentském integrátoru (D16).
+
+Soubor záměrně neimportuje ``integrators.py``: testy úloh cvičení se musí dát sebrat
+a spustit i tehdy, když studentův ``integrators.py`` chybí, není doplněný nebo nejde načíst.
+"""
+
+from __future__ import annotations
+
+import math
+from collections.abc import Callable
+from pathlib import Path
+
+import numpy as np
+import pytest
+from scipy.integrate import solve_ivp
+
+DATA = Path(__file__).resolve().parent / "data"
+GRID_RTOL = 1e-9  # stejná hodnota jako integrators.GRID_RTOL
+
+
+def reference_grid(t_span: tuple[float, float], h: float) -> np.ndarray:
+    """Vrátí mřížku t0, t0 + h, …, t0 + n·h, doplněnou o t_end, není-li délka násobkem h.
+
+    Vlastní kopie algoritmu ``integrators.time_grid`` (shodu ověřuje test integrátorů).
+    """
+    t0, t_end = (float(v) for v in t_span)
+    if not h > 0 or not t_end > t0:
+        raise ValueError("Musí platit h > 0 a t_end > t0.")
+    n = math.floor((t_end - t0) / h + GRID_RTOL)
+    t = t0 + h * np.arange(n + 1)
+    if t_end - t[-1] > GRID_RTOL * h:
+        t = np.append(t, t_end)
+    return t
+
+
+class DummyIntegrator:
+    """Referenční integrátor se stejným rozhraním jako ``FixedStepIntegrator``.
+
+    Řeší úlohu metodou DOP853 s malou tolerancí a vrací hodnoty na stejné mřížce,
+    jakou vytváří ``integrators.time_grid`` (včetně zkráceného posledního kroku).
+    """
+
+    def __init__(self, rtol: float = 1e-10, atol: float = 1e-12) -> None:
+        self.rtol, self.atol = rtol, atol
+
+    def solve(self, f: Callable[[float, np.ndarray], np.ndarray], t_span: tuple[float, float],
+              y0: np.ndarray, h: float) -> tuple[np.ndarray, np.ndarray]:
+        t = reference_grid(t_span, h)
+        y0 = np.atleast_1d(np.asarray(y0, dtype=float))
+        sol = solve_ivp(lambda tt, yy: np.asarray(f(tt, yy), dtype=float), (t[0], t[-1]), y0,
+                        method="DOP853", t_eval=t, rtol=self.rtol, atol=self.atol)
+        if not sol.success:
+            raise RuntimeError(sol.message)
+        return sol.t, sol.y.T
+
+
+@pytest.fixture
+def dummy_integrator() -> DummyIntegrator:
+    """Vrátí referenční integrátor (DOP853, rtol 1e-10, atol 1e-12) pro testy úloh cvičení."""
+    return DummyIntegrator()
+
+
+@pytest.fixture(scope="session")
+def octave_ref() -> dict[str, np.ndarray]:
+    """Reference z běhu ``mbe_cv01_symb_euler_2026.m`` v Octave (klíč ``source`` popisuje původ)."""
+    with np.load(DATA / "octave_cv01_symb_euler.npz") as data:
+        return {key: data[key] for key in data.files}
