@@ -1,0 +1,7 @@
+# Experiment: krok vlastního integrátoru 0,01 s (největší krok řešiče modelu v Simulinku,
+# MaxStep). RK4 se od analytického řešení odchýlí víc než s výchozím krokem 0,001 s, ale
+# v grafu je rozdíl nepatrný.
+# Spuštění: python main.py configs/experiment_step_0_01.yaml
+
+solver:
+  h: 0.01             # krok [s]

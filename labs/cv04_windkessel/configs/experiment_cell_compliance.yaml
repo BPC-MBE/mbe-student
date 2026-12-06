@@ -1,0 +1,8 @@
+# Experiment: větší část poddajnosti připadá na periferii (rozšiřující úkol 8, D75),
+# C1 : C2 = 0,3 : 0,7 místo 0,6 : 0,4 (ilustrativní hodnoty). Střední tlaky v aortě
+# i na periferii se nezmění (dané odpory a minutovým objemem), maximum tlaku na periferii
+# se ale zpozdí víc (RK4, h = 0,001 s: 58 ms místo 33 ms).
+# Spuštění: python main.py configs/experiment_cell_compliance.yaml
+
+cellular:
+  c1_fraction: 0.3    # podíl C1/C [-]

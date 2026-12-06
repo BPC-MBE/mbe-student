@@ -4,6 +4,8 @@ __pycache__/
 .pytest_cache/
 .venv/
 graphs/
+labs/*/output/*
+!labs/*/output/.gitkeep
 .ipynb_checkpoints/
 .vscode/
 .idea/

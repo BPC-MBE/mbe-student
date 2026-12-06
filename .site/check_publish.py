@@ -200,7 +200,22 @@ def load_fingerprints(labs_root: Path) -> set[str]:
     return prints
 
 
+# Výstupy běhu cvičení: z adresáře output/ se publikuje jen output/.gitkeep (D77).
+RUN_OUTPUT_DIR = "output"
+RUN_OUTPUT_KEEP = PurePosixPath(RUN_OUTPUT_DIR, ".gitkeep")
+
+
+def _keep_rules(where: str, path: PurePosixPath, data: bytes) -> list[str]:
+    """``output/.gitkeep`` musí být prázdný (0 B); jinak by nesl obsah mimo kontrolu
+    přípon (D77)."""
+    if path.parts[-2:] == RUN_OUTPUT_KEEP.parts and data:
+        return [f"{where}: {RUN_OUTPUT_KEEP} musí být prázdný (má {len(data)} B)"]
+    return []
+
+
 def _lab_file_ok(rest: PurePosixPath) -> bool:
+    if rest == RUN_OUTPUT_KEEP:
+        return True
     return _suffix(rest) in LAB_SUFFIXES or rest.name in LAB_NAMES
 
 
@@ -213,6 +228,9 @@ def _lab_rules(rel: PurePosixPath | str, lab: str, rest: PurePosixPath | None) -
         problems.append(f"{rel}: adresář cvičení neodpovídá cvNN_<slug>")
     if rest is None or not str(rest):
         problems.append(f"{rel}: soubor mimo adresář cvičení")
+    elif rest.parts[0] == RUN_OUTPUT_DIR and rest != RUN_OUTPUT_KEEP:
+        problems.append(f"{rel}: výstup běhu v {RUN_OUTPUT_DIR}/ se nepublikuje "
+                        f"(povolen jen {RUN_OUTPUT_KEEP})")
     elif not _lab_file_ok(rest):
         problems.append(f"{rel}: přípona není na seznamu povolených pro cvičení")
     return problems
@@ -273,7 +291,10 @@ def _name_rules(rel: PurePosixPath | str, parts: tuple[str, ...], kind: str) -> 
         if part.startswith("."):
             item = "/".join(parts[: i + 1])
             allowed = HIDDEN_OK.get(kind, ())
-            if not (item in allowed or (kind in ("main", "zip") and part == ".gitignore")):
+            keep = (kind in ("main", "zip") and is_last and i >= 1
+                    and PurePosixPath(parts[i - 1], part) == RUN_OUTPUT_KEEP)
+            if not (item in allowed or keep
+                    or (kind in ("main", "zip") and part == ".gitignore")):
                 problems.append(f"{rel}: skrytý soubor nebo adresář '{part}' se nepublikuje")
     name = parts[-1]
     if name.lower() in FORBIDDEN_NAMES:
@@ -371,6 +392,7 @@ def check_container(where: str, data: bytes, fingerprints: _Prints,
                 problems += _lab_rules(mwhere, lab, rest)
                 problems += _name_rules(mwhere, member.parts, "zip")
             content = zf.read(info)
+            problems += _keep_rules(mwhere, member, content)
             suf = _suffix(member)
             problems += _content_rules(mwhere, suf, member.name, content,
                                        lab is not None and _is_lab_text("zip", member),
@@ -407,6 +429,7 @@ def check_tree(kind: str, root: Path, fingerprints: set[str] | None = None) -> l
         problems += _whitelist(kind, rel)
         problems += _name_rules(rel, rel.parts, kind)
         data = p.read_bytes()
+        problems += _keep_rules(str(rel), rel, data)
         suf = _suffix(rel)
         problems += _content_rules(str(rel), suf, rel.name, data, _is_lab_text(kind, rel),
                                    prints)

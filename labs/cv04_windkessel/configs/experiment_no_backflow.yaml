@@ -1,0 +1,8 @@
+# Experiment: průtok bez zpětného toku (rozšiřující úkol 7). Fáze „Zpětný tok“ simuluje
+# jen tříprvkový a čtyřprvkový model s nezáporným průtokem jako model v Simulinku (blok
+# Saturation): tlak po konci systoly klesá, průběh má jen zlom, lokální minimum (zářez)
+# nevznikne.
+# Spuštění: python main.py configs/experiment_no_backflow.yaml
+
+backflow:
+  q_back: 0.0         # Qb [l/min]
