@@ -1,0 +1,10 @@
+# Experiment: jako experiment_extinction_import.yaml, ale zavlečení jednoho nakaženého
+# v den 90 roku. Přenos β(t) je v tu dobu větší a epidemie je vyšší (maximum 315,0 osoby
+# v 1. roce, 260,3 osoby od 2. roku); nákaza po sezóně opět vymře (den 299,5).
+# Spuštění: python main.py configs/experiment_extinction_import_day_90.yaml
+
+seasonal:
+  extinction_threshold: 1.0   # práh vymření [osoby]
+  extinction_start: 0.0       # [den]
+  import_day: 90.0            # den roku zavlečení [den]
+  import_count: 1.0           # počet zavlečených nakažených [osoby]

@@ -1,0 +1,7 @@
+# Experiment: model SIR s počtem náchylných pod prahovou hodnotou a/r = 201,83 osob
+# (S(0) = 153, ostatní osoby imunní, N = 763 jako v zadání). R_e(0) = r·S(0)/a < 1,
+# počet nakažených od začátku klesá a epidemie nenastane.
+# Spuštění: python main.py configs/experiment_subthreshold.yaml
+
+sir:
+  y0: [153.0, 1.0, 609.0]   # [S(0), I(0), R(0)] [osoby]

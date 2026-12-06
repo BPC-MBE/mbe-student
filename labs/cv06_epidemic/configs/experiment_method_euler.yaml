@@ -1,0 +1,6 @@
+# Experiment: Eulerova metoda místo RK4 se stejným krokem 0,1 dne. Odchylka od řešení
+# solve_ivp je o několik řádů větší než u RK4 (maximum nakažených, stav v t_end).
+# Spuštění: python main.py configs/experiment_method_euler.yaml
+
+solver:
+  method: euler

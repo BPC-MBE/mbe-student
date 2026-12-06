@@ -1,0 +1,7 @@
+# Experiment: buněčný automat s jiným seedem generátoru náhodných čísel (7 místo 1).
+# Rozmístění osob i průběh nákazy jsou jiné; statistika přes seedy 7 až 36 se od základní
+# (seedy 1 až 30) liší jen náhodně.
+# Spuštění: python main.py configs/experiment_automaton_seed_7.yaml
+
+automaton:
+  seed: 7

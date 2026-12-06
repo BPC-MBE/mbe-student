@@ -1,0 +1,126 @@
+# Konfigurace cvičení 6: epidemiologické modely (výchozí hodnoty podle zadání a modelů
+# v Simulinku).
+# Experimenty přepisují jen vybrané hodnoty: python main.py configs/experiment_<název>.yaml
+#
+# Jednotky: počty osob [osoby], čas [den]; koeficient přenosu r [osoba^-1·den^-1], ostatní
+# rychlosti [den^-1]. Doby (imunita, inkubační doba, infekčnost) se zadávají ve dnech,
+# rychlost je jejich převrácená hodnota (b = 1/B, g = 1/G, a = 1/doba infekčnosti).
+#
+# Modely v Simulinku (legacy/labs_matlab/cv06/, verze R2022b; verze .r2020a a _previous se
+# nepřebírají). Integrator = stav, Gain = zesílení, Product = součin S·I:
+#   mbe_cv06_SIRmodel.mdl: Integrator S (762), I (1), R (0); S, I → Product → Gain r
+#     (-0.00218) → S' a záporný vstup Sum (|--) → I'; I → Gain a (0.44) → R' a druhý
+#     záporný vstup Sum; tj. S' = −0,00218·S·I, I' = 0,00218·S·I − 0,44·I, R' = 0,44·I;
+#   mbe_cv06_SIRSmodel.mdl, větev „SIRS“: navíc R → Gain b (1/90) → Sum2 (|++) → S'
+#     a Sum1 (|+-) → R' = a·I − b·R;
+#   mbe_cv06_SIRSmodel.mdl, větev „SIRS – opakované“: místo Gain r blok Product3 se signálem
+#     Sine Wave1 (Amplitude 0.0028, Bias -0.00218, Frequency 2*pi*(1/365), Phase pi/2)
+#     → Saturation (horní mez 0, dolní −100) → Product3, tj. přenos
+#     β(t) = max(0; 0,00218 − 0,0028·sin(2πt/365 + π/2)); anotace „Nelze stoprocentně
+#     interpretovat – model počítá s neceločíselnými osobami“;
+#   mbe_cv06_SEIRmodel.slx: Integrator S (762), E (0), I (1), R (0), D (0); Gain r (0.00218),
+#     g (1/6), a (1/21), b (1/180), d, d1, d2, d3 (1/(83*365)): přirozená úmrtnost do D.
+#     Demografie (d, skupina D) se ve cvičení vypouští (D79), model je SEIRS s konstantním N.
+# Řešič všech modelů: VariableStepAuto (ode45), RelTol 1e-3, AbsTol auto, MaxStep 0,01 dne;
+# StopTime 30 (SIR), 3650 (SIRS) a 365 dní (SEIR). Spojitou simulaci zde provádí vlastní
+# integrátor a solve_ivp (reference).
+
+solver:               # vlastní integrátor (integrators.py, continuity gate)
+  method: rk4         # euler | rk2 | rk4 (docs/design/continuity_gate.md §3)
+  h: 0.1              # krok [den]; libovolný kladný
+
+reference:            # solve_ivp, obdoba řešiče modelů v Simulinku
+  method: RK45        # RK45 | RK23 | DOP853 | Radau | BDF | LSODA
+  rtol: 1.0e-3        # relativní tolerance (Simulink RelTol; výchozí hodnota ode45)
+  atol: 1.0e-6        # absolutní tolerance [osoby] (výchozí hodnota ode45 i solve_ivp)
+  max_step: 0.1       # největší krok [den]; Simulink má MaxStep 0,01 dne, výsledek je stejný
+                      # (rozdíl pod 0,1 osoby) a výpočet 10× pomalejší. Bez omezení kroku
+                      # (0) sezónní model diverguje (experiment_reference_no_max_step.yaml).
+
+sir:                  # model SIR; prezentace cvičení 6, s. 7; mbe_cv06_SIRmodel.mdl
+  r: 0.00218          # koeficient přenosu r [osoba^-1·den^-1] (Gain r: -0.00218)
+  a: 0.44             # rychlost uzdravení nebo úmrtí a [den^-1] (Gain a)
+  y0: [762.0, 1.0, 0.0]   # počáteční stav [S(0), I(0), R(0)] [osoby]
+  t_end: 30.0         # konec simulace [den] (Simulink StopTime)
+  phase_s0: [762.0, 600.0, 450.0, 300.0, 153.0]  # S(0) trajektorií ve fázové rovině S–I
+                      # [osoby]; I(0) a N jako v y0, R(0) = N − S(0) − I(0)
+
+sirs:                 # model SIRS; s. 9; mbe_cv06_SIRSmodel.mdl, větev „SIRS“
+  r: 0.00218          # [osoba^-1·den^-1]
+  a: 0.44             # [den^-1]
+  immunity_days: 90.0 # doba trvání imunity B [den]; b = 1/B = 1/90 den^-1 (Gain b: 1/90)
+  y0: [762.0, 1.0, 0.0]   # [S(0), I(0), R(0)] [osoby]
+  t_end: 3650.0       # konec simulace [den] (Simulink StopTime, 10 let)
+
+seasonal:             # model SIRS se sezónním přenosem; zadání úkolu 4;
+                      # mbe_cv06_SIRSmodel.mdl, větev „SIRS – opakované“
+  amplitude: 0.0028   # amplituda [osoba^-1·den^-1] (Sine Wave1 Amplitude)
+  bias: 0.00218       # posun [osoba^-1·den^-1] (Sine Wave1 Bias −0,00218: v Simulinku
+                      # vstupuje přenos se záporným znaménkem)
+  period: 365.0       # perioda [den] (Sine Wave1 Frequency 2*pi*(1/365))
+  phase: 1.5707963267948966  # fáze π/2 [rad] (Sine Wave1 Phase pi/2)
+  a: 0.44             # [den^-1] (Gain a1)
+  immunity_days: 90.0 # [den] (Gain b1: 1/90)
+  y0: [762.0, 1.0, 0.0]   # [S(0), I(0), R(0)] [osoby]
+  t_end: 3650.0       # [den]
+  extinction_threshold: 0.0  # práh vymření [osoby]: klesne-li I pod práh, zbylí nakažení
+                      # přejdou do R a I = 0 (doplněk modelu, není v Simulinku); 0 = bez prahu
+                      # (experiment_extinction_threshold.yaml,
+                      # experiment_extinction_import.yaml)
+  extinction_start: 0.0   # čas, od kterého práh platí [den]
+  import_day: -1.0    # den roku (t mod period), kdy se zavleče import_count nakažených
+                      # (přesun S → I, ne v t = 0); −1 = bez zavlečení
+                      # (experiment_extinction_import.yaml)
+  import_count: 1.0   # počet zavlečených nakažených za rok [osoby]
+
+seirs:                # model SEIRS bez demografie (D79); s. 10–11; mbe_cv06_SEIRmodel.slx;
+                      # parametry ze Simulinku jsou ILUSTRAČNÍ (jako v přednášce 8)
+  r: 0.00218          # [osoba^-1·den^-1] (Gain r)
+  incubation_days: 6.0    # inkubační doba G [den]; g = 1/G (Gain g: 1/6)
+  infectious_days: 21.0   # střední doba infekčnosti [den]; a = 1/21 den^-1 (Gain a: 1/21)
+  immunity_days: 180.0    # doba trvání imunity B [den]; b = 1/B (Gain b: 1/180)
+  y0: [762.0, 0.0, 1.0, 0.0]  # [S(0), E(0), I(0), R(0)] [osoby]
+  t_end: 365.0        # [den] (Simulink StopTime)
+
+automaton:            # buněčný automat šíření nákazy mezi městy (rozšiřující úkol, D79);
+                      # všechny hodnoty jsou ILUSTRAČNÍ (zvolené tak, aby byly jevy vidět)
+  rows: 40            # počet řádků mřížky
+  cols: 80            # počet sloupců mřížky
+  city_a: [8, 31, 2, 21]    # město A [řádek od, řádek do, sloupec od, sloupec do] (včetně)
+  city_b: [8, 31, 30, 49]   # město B
+  city_c: [8, 31, 58, 77]   # město C
+  road_width: 3       # šířka silnic A–B a B–C [buňky]; nádraží A a C jsou uprostřed měst
+  density_city: 0.85  # podíl obsazených buněk ve městech
+  density_rural: 0.08 # podíl obsazených buněk mimo města
+  start_cell: [10, 4] # [řádek, sloupec]: nákaza vypuštěna v rohu města A
+  initial_infected: 3 # počet nakažených na začátku (nejblíže start_cell)
+  p_infect: 0.3       # pravděpodobnost přenosu od jednoho nakaženého souseda za krok
+  train: true         # rychlovlak A–C jezdí
+  p_train: 0.05       # pravděpodobnost přenosu vlakem za krok a směr
+  infectious_steps: 5 # doba nemoci [kroky]
+  immunity_steps: 0   # doba imunity [kroky]; 0 = trvalá imunita
+  closure: false      # hlavní běh: uzavřít silnice a vlak (statistika ukazuje obě možnosti)
+  close_step: -1      # krok uzavření; −1 = při překročení prahu close_threshold
+  close_threshold: 0.1    # podíl nakažených v některém městě, při jehož překročení se
+                      # uzavře; 0 = bez prahu
+  cure: false         # hlavní běh: nasadit lék (statistika ukazuje obě možnosti)
+  cure_step: 60       # krok nasazení léku
+  cure_infectious_steps: 2  # doba nemoci po nasazení léku [kroky]
+  vaccination_rate: 0.05    # pravděpodobnost očkování náchylné osoby za krok po nasazení léku
+  steps: 250          # počet kroků
+  seed: 1             # seed generátoru náhodných čísel
+  snapshots: [0, 20, 40, 70, 100, 150]  # kroky, ve kterých se vykreslí mřížka
+  statistics_runs: 30 # počet běhů (seedy seed, seed + 1, …) pro statistiku
+
+plotting:
+  figsize: [9.0, 5.5] # velikost grafu [palce]
+  font_size: 12       # velikost písma popisků [pt]
+  colors:
+    S: tab:blue       # náchylní
+    E: tab:orange     # nakažení v inkubační době
+    I: tab:red        # nakažení
+    R: tab:green      # vyřazení (imunní)
+    beta: tab:purple  # sezónní přenos β(t)
+    threshold: gray   # prahová hodnota S = a/r, rovnovážný stav
+  save: true          # uložit grafy (PNG) a použitou konfiguraci do output/<experiment>/
+  dpi: 150            # rozlišení uložených grafů [bodů na palec]

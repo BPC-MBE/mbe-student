@@ -1,0 +1,15 @@
+# Experiment: práh vymření 1 osoba od začátku simulace a každoroční zavlečení jednoho
+# nakaženého zvenčí (přesun S → I) v den 60 roku (rozhodnutí vlastníka, D79). Počáteční
+# nakažený vymře hned v úseku β = 0 (t = 0,1 dne); každá epidemie pak vznikne jen
+# zavlečením a po sezóně nákaza vymře (každý rok v den 299,5). Den 60 je krátce po dni
+# 55,84, od kterého β(t)·S/a > 1 (zavlečený nakažený může epidemii rozběhnout): maximum
+# 169,6 osoby v 1. roce, 137,3 osoby od 2. roku. Pozdější zavlečení ukazuje
+# experiment_extinction_import_day_90.yaml, srovnání bez zavlečení
+# experiment_extinction_threshold.yaml.
+# Spuštění: python main.py configs/experiment_extinction_import.yaml
+
+seasonal:
+  extinction_threshold: 1.0   # práh vymření [osoby]
+  extinction_start: 0.0       # [den]
+  import_day: 60.0            # den roku zavlečení [den]
+  import_count: 1.0           # počet zavlečených nakažených [osoby]

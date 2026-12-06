@@ -1,0 +1,12 @@
+# Experiment: práh vymření v modelu SIRS se sezónním přenosem. Spojitý model počítá
+# s neceločíselnými osobami: mezi epidemiemi klesne počet nakažených až na 6e-21 osoby
+# a v další sezóně se epidemie znovu rozběhne. Zde platí po prvním vrcholu epidemie
+# (t = 97,4 dne) pravidlo: klesne-li počet nakažených pod 1 osobu, zbylí nakažení přejdou
+# do R (I = 0). Nákaza pak vymře (t ≈ 299,4 dne) a další epidemie už nepřijde.
+# Práh platí až od prvního vrcholu, protože už první epidemie vzniká ze zlomku osoby
+# (I(0) = 1 klesne v úseku β = 0 na 7e-10 osoby). Citlivost: zkuste práh 1e-10 nebo 1e-22.
+# Spuštění: python main.py configs/experiment_extinction_threshold.yaml
+
+seasonal:
+  extinction_threshold: 1.0   # práh vymření [osoby]
+  extinction_start: 97.4      # čas prvního vrcholu epidemie [den]
