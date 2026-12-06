@@ -1,4 +1,4 @@
-"""Buněčný automat šíření nákazy mezi třemi městy (rozšiřující úkol cvičení 6, D79).
+"""Celulární automat šíření nákazy mezi třemi městy (rozšiřující úkol cvičení 6, D79).
 
 Prostor je obdélníková mřížka. Každá buňka je prázdná, nebo je v ní jedna osoba ve
 stavu S (náchylná), I (nakažená) nebo R (imunní: uzdravená nebo očkovaná). Města A, B

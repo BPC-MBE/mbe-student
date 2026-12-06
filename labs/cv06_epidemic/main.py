@@ -7,7 +7,7 @@ Autoři  : tým předmětu BPC-MBE, ÚBMI FEKT VUT v Brně
 Popis:
     Vstupní skript cvičení 6 (epidemiologické modely): načte konfiguraci a spustí fáze
     cvičení (model SIR, rovnovážné stavy a reprodukční čísla, model SIRS, model SIRS se
-    sezónním přenosem, model SEIRS; rozšiřující úkol: buněčný automat šíření nákazy mezi
+    sezónním přenosem, model SEIRS; rozšiřující úkol: celulární automat šíření nákazy mezi
     městy).
 
     Spuštění z adresáře cvičení:

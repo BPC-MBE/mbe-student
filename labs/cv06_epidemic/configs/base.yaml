@@ -82,7 +82,7 @@ seirs:                # model SEIRS bez demografie (D79); s. 10–11; mbe_cv06_S
   y0: [762.0, 0.0, 1.0, 0.0]  # [S(0), E(0), I(0), R(0)] [osoby]
   t_end: 365.0        # [den] (Simulink StopTime)
 
-automaton:            # buněčný automat šíření nákazy mezi městy (rozšiřující úkol, D79);
+automaton:            # celulární automat šíření nákazy mezi městy (rozšiřující úkol, D79);
                       # všechny hodnoty jsou ILUSTRAČNÍ (zvolené tak, aby byly jevy vidět)
   rows: 40            # počet řádků mřížky
   cols: 80            # počet sloupců mřížky

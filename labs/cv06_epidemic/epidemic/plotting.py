@@ -345,7 +345,7 @@ def plot_automaton_snapshots(plot_cfg: PlotConfig, out_dir: Path, layout: Layout
                for v, label in ((EMPTY, "prázdná buňka"), (SUSCEPTIBLE, "S (náchylná osoba)"),
                                 (INFECTED, "I (nakažená)"), (RECOVERED, "R (imunní)"))]
     fig.legend(handles=handles, loc="lower center", ncol=4, fontsize=plot_cfg.font_size - 3)
-    fig.suptitle("Buněčný automat: šíření nákazy mezi městy A, B, C "
+    fig.suptitle("Celulární automat: šíření nákazy mezi městy A, B, C "
                  "(rámečky: města a nádraží, tečkovaně: rychlovlak)",
                  fontsize=plot_cfg.font_size - 1)
     fig.tight_layout(rect=(0, 0.06, 1, 1))

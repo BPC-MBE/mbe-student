@@ -528,11 +528,11 @@ def describe_run(run: AutomatonRun) -> str:
 
 
 def phase_automaton(cfg: AppConfig, out_dir: Path) -> None:
-    """Fáze 6: rozšiřující úkol, buněčný automat šíření nákazy mezi městy A, B, C (D79)."""
+    """Fáze 6: rozšiřující úkol, celulární automat šíření nákazy mezi městy A, B, C (D79)."""
     au = cfg.automaton
     layout = make_layout(au.rows, au.cols, {"A": tuple(au.city_a), "B": tuple(au.city_b),
                                             "C": tuple(au.city_c)}, au.road_width)
-    print("\n== Buněčný automat: šíření nákazy mezi městy (rozšiřující úkol) ==")
+    print("\n== Celulární automat: šíření nákazy mezi městy (rozšiřující úkol) ==")
     print(f"Mřížka {au.rows} × {au.cols} buněk; hustota osob ve městech {au.density_city:g}, "
           f"mimo města {au.density_rural:g}; silnice A–B a B–C šířky {au.road_width}; "
           f"rychlovlak A–C: {'ano, p_vlak = ' + format(au.p_train, 'g') if au.train else 'ne'}")

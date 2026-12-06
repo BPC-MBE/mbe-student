@@ -4,7 +4,7 @@ Cvičení se zabývá kompartmentovými modely šíření infekčního onemocně
 SIR, jeho rozšířením o ztrátu imunity (model SIRS), modelem SIRS se sezónně proměnným
 přenosem nákazy a modelem SEIRS s inkubační dobou. Určí se rovnovážné stavy, prahová
 hodnota a reprodukční čísla. Rozšiřující (nepovinný) úkol modeluje šíření nákazy mezi
-třemi městy buněčným automatem. Modely se simulují vlastním integrátorem z předchozích
+třemi městy celulárním automatem. Modely se simulují vlastním integrátorem z předchozích
 cvičení.
 
 ## Cíle cvičení
@@ -19,7 +19,7 @@ cvičení.
 - Sestavit model SEIRS s inkubační dobou.
 - Posoudit výsledek numerického řešení (stav výpočtu, nezápornost, citlivost na krok
   a toleranci) u modelu, ve kterém počet nakažených klesá řádově pod jednu osobu.
-- Rozšiřující úkol: doplnit pravidla buněčného automatu šíření nákazy mezi městy a posoudit
+- Rozšiřující úkol: doplnit pravidla celulárního automatu šíření nákazy mezi městy a posoudit
   vliv epidemiologických opatření.
 
 ## Teorie
@@ -206,7 +206,7 @@ má jako funkce `ode45` čtyři body na každý krok řešiče (hustý výstup, 
 | `main.py` | vstupní skript: načte konfiguraci a spustí fáze cvičení | – |
 | `integrators.py` | vlastní integrátory s pevným krokem (Euler, RK2, RK4) a časová mřížka | nahradit vlastním souborem z předchozího cvičení |
 | `epidemic/model.py` | pravé strany modelů, rovnovážné stavy, reprodukční čísla, sezónní přenos; hotové: první integrál, endemické rovnovážné stavy, vlastní čísla | `sir_rhs`, `infection_equilibria`, `reproduction_numbers`, `sirs_rhs`, `seasonal_transmission`, `seirs_rhs` |
-| `epidemic/automaton.py` | buněčný automat šíření nákazy mezi městy | rozšiřující: `infect`, `recover` |
+| `epidemic/automaton.py` | celulární automat šíření nákazy mezi městy | rozšiřující: `infect`, `recover` |
 | `epidemic/solver.py` | popis modelů, simulace vlastním integrátorem a funkcí `solve_ivp`, práh vymření a zavlečení | – |
 | `epidemic/app.py` | fáze cvičení (výpisy, výpočty) | – |
 | `epidemic/plotting.py` | grafy | – |
@@ -343,7 +343,7 @@ nakažených výpočet nezastaví, program na něj upozorní.
     |---|---|---|
     | (bez argumentu, `base.yaml`) | $G = 6$ dní, $1/a = 21$ dní, $B = 180$ dní | $R_0 = 34{,}9$; maximum 445 osob 25. den, rovnováha $I^* = 75{,}2$ osoby |
 
-7. **Rozšiřující úkol (nepovinný): buněčný automat šíření nákazy mezi městy.** Prostor je
+7. **Rozšiřující úkol (nepovinný): celulární automat šíření nákazy mezi městy.** Prostor je
    mřížka 40 × 80 buněk. V buňce je nejvýše jedna osoba ve stavu S, I nebo R. Města A, B
    a C jsou husté shluky osob, okolí měst je řídce osídlené. Města A–B a B–C spojují
    silnice (úzké pásy buněk obsazené osobami), kterými se nákaza šíří jen mezi sousedními
@@ -365,7 +365,7 @@ nakažených výpočet nezastaví, program na něj upozorní.
 
     Opatření (hotový kód): uzavření silnic a vlaku po překročení 10 % nakažených
     v některém městě a lék od kroku 60 (kratší doba nemoci a očkování náchylných). Fáze
-    „Buněčný automat“ simuluje hlavní běh, vykreslí snímky mřížky a počty S, I, R po
+    „Celulární automat“ simuluje hlavní běh, vykreslí snímky mřížky a počty S, I, R po
     městech a pro 30 běhů s různým seedem porovná scénáře bez opatření, s uzavřením a
     s lékem (počet běhů, ve kterých nákaza zasáhla města B a C, medián kroku zasažení
     města C, průměrný podíl nakažených). Posuďte, které opatření a v jakém okamžiku

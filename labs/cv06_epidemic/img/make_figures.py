@@ -7,7 +7,7 @@ jako diagramy TikZ, případně v originálu nejsou:
 - ``sirs_schema.png``   schéma modelu SIRS (s. 9): navíc návrat R → S rychlostí b,
 - ``seirs_schema.png``  schéma modelu SEIRS bez demografie (s. 10; v prezentaci navíc skupina
   D a přirozená úmrtnost d, které se ve cvičení vypouštějí, D79),
-- ``automaton_layout.png`` rozmístění měst A, B, C, silnic a rychlovlaku buněčného automatu
+- ``automaton_layout.png`` rozmístění měst A, B, C, silnic a rychlovlaku celulárního automatu
   (rozšiřující úkol, D79; v originálu není). Rozměry odpovídají ``configs/base.yaml``
   (mřížka 40 × 80, města 24 × 20 buněk, silnice šířky 3, nádraží 3 × 3 uprostřed A a C).
 

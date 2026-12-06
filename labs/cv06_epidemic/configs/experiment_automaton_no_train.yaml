@@ -1,4 +1,4 @@
-# Experiment: buněčný automat bez rychlovlaku A–C. Nákaza se do města C dostane jen po
+# Experiment: celulární automat bez rychlovlaku A–C. Nákaza se do města C dostane jen po
 # silnicích přes město B, tedy později (statistika přes seedy: krok zasažení města C).
 # Spuštění: python main.py configs/experiment_automaton_no_train.yaml
 

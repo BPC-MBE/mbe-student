@@ -5,7 +5,7 @@ Soubor  : tests/test_automaton.py
 Autoři  : tým předmětu BPC-MBE, ÚBMI FEKT VUT v Brně
 
 Popis:
-    Testy buněčného automatu šíření nákazy mezi městy (rozšiřující úkol, D79): pravidla
+    Testy celulárního automatu šíření nákazy mezi městy (rozšiřující úkol, D79): pravidla
     nákazy a uzdravení (úkoly), rozmístění měst, silnic a nádraží, přenos vlakem, očkování,
     opatření a determinismus pro daný seed (np.random.Generator, pevné pořadí losování).
     Kontrolní čísla běhu se seedem 1 jsou z řešení (docs/wp_log/WP-3.6/verify_cv06.py).

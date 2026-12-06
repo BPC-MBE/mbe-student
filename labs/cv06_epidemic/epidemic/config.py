@@ -88,7 +88,7 @@ class SeirsConfig:
 
 @dataclass(frozen=True)
 class AutomatonConfig:
-    """Buněčný automat šíření nákazy mezi třemi městy (rozšiřující úkol)."""
+    """Celulární automat šíření nákazy mezi třemi městy (rozšiřující úkol)."""
 
     rows: int                 # počet řádků mřížky
     cols: int                 # počet sloupců mřížky
