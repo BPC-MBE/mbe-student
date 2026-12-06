@@ -1,0 +1,9 @@
+# Experiment: fázové diagramy pro 10 hodnot veličiny a od 0,01 do 0,2
+# (pravděpodobnost ulovení a; mbe_cv03_dravec_korist_parametry_2026.m: velicina = 'a',
+# a_vec = linspace(0.01, 0.2, 10)). Ostatní hodnoty podle sekce model v base.yaml.
+# Spuštění: python main.py configs/experiment_sweep_a.yaml
+
+sweep:
+  parameter: a
+  start: 0.01
+  stop: 0.2

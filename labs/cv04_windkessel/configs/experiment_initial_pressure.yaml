@@ -1,0 +1,14 @@
+# Experiment: nenulové počáteční podmínky. Přechodový děj na začátku simulace souvisí
+# s nabíjením kondenzátoru a s fyziologií srdečního cyklu nemá nic společného; odstraní
+# ho počáteční podmínka rovná hodnotě ustáleného periodického průběhu na začátku systoly
+# (poznámka v modelu v Simulinku). Hodnoty jsou zaokrouhlené z analytického řešení
+# (2WK 73,49 mmHg; 3WK 77,55 mmHg; 4WK 81,86 mmHg a 0,225 l/min).
+# Spuštění: python main.py configs/experiment_initial_pressure.yaml
+
+wk2:
+  P0: 73.5            # P(0) [mmHg]
+wk3:
+  P0: 77.5            # P2(0) [mmHg]
+wk4:
+  P0: 81.9            # P2(0) [mmHg]
+  QL0: 0.23           # QL(0) [l/min]

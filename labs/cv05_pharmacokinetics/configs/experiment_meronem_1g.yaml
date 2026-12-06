@@ -1,0 +1,29 @@
+# Experiment: Meronem 1 g á 8 h (meropenem; parametry modelu v Simulinku, zadání 3–5).
+# Anotace modelu mbe_cv5_jednokompartment_reseni.slx: „V_d = 0.25 l/kg (80 kg --- 20 l),
+# CL = 205 ml/min (= 12.3 l/h), k_e = CL/V_d = 0.615 h^(-1), t_inf = 0.5 hod á 8 hod“;
+# Pulse Generator: Amplitude 2000/20 = D/(Vd·t_inf), Period 8, PulseWidth 0,5 h; StopTime 56.
+# SPC Meronem 1 g (SÚKL 0225457, revize 5. 11. 2026), bod 5.2: clearance 205 ml/min platí
+# pro dávku 2 g (287 ml/min při 250 mg); bod 4.2 a 5.2: výpadek ledvin (sekce renal).
+# Spuštění: python main.py configs/experiment_meronem_1g.yaml
+
+infusion:
+  name: Meronem 1 g
+  weight: 80.0          # hmotnost [kg] (anotace modelu)
+  volume_per_kg: 0.25   # distribuční objem [l/kg] (anotace; SPC 5.2: přibližně 0,25 l/kg)
+  clearance: 205.0      # clearance [ml/min] (anotace; SPC 5.2: 205 ml/min při dávce 2 g)
+  ke: null              # počítá se z clearance (úkol 3)
+  dose: 1000.0          # dávka [mg]
+  infusion_time: 0.5    # doba infúze [h] (SPC 5.2: infuze po dobu 30 minut)
+  interval: 8.0         # dávkovací interval [h] (SPC 4.2: každých 8 hodin)
+  t_end: 56.0           # konec simulace [h] (Simulink StopTime 56)
+
+renal:                  # SPC Meronem 5.2: AUC 2,4× (CrCl 33–74 ml/min), 5× (4–23 ml/min),
+                        # 10× (hemodialýza, CrCl < 2 ml/min); úprava dávkování podle tabulky
+                        # 4.2: 26–50 ml/min jedna jednotková dávka á 12 h, 10–25 ml/min
+                        # polovina á 12 h, < 10 ml/min polovina á 24 h (pásma CrCl v 4.2
+                        # a 5.2 se nekryjí, přiřazení je přibližné)
+  enabled: true
+  auc_factors: [2.4, 5.0, 10.0]
+  dose_fractions: [1.0, 0.5, 0.5]
+  intervals: [12.0, 12.0, 24.0]
+  t_end: 96.0

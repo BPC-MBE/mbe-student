@@ -1,0 +1,121 @@
+# Konfigurace cvičení 4: modely kardiovaskulárního systému (výchozí hodnoty podle zadání).
+# Experimenty přepisují jen vybrané hodnoty: python main.py configs/experiment_<název>.yaml
+#
+# Jednotky: parametry modelů jako v zadání (odpor mmHg·min/l, poddajnost l/mmHg, průtok
+# l/min, tepová frekvence min^-1); čas simulace v sekundách. Převod na sekundy (R·60,
+# Qm/60, TF/60, L·3600) dělá windkessel/solver.py (model_params) stejně jako zesílení
+# v modelu v Simulinku (např. Gain -1/(0.001*15*60)).
+#
+# Model v Simulinku mbe_cv4_kardiovaskularnisystemy_reseni.mdl (formát Simulink 10.1,
+# naposledy uložen 11. 4. 2023) obsahuje čtyři části vedle sebe; Integrator má vždy
+# počáteční podmínku 0, Sine Wave fázi 0 a posun 0:
+#   bod 2, 3 (2WK): Sine Wave „Puvodni sin“ (amplituda 20/60, frekvence 2*pi*72/60)
+#     → Saturation „orezani“ (0 až 100) = Q; Q → Gain „1/C“ (1/0.001) → Sum (|++)
+#     → Integrator = P; P → Gain „-1/(R*C)“ (-1/(0.001*15*60)) → Sum; P → Scope „Vystup P“
+#     a Mux; Q → Scope „Vstup systemu“ a Integrator1 (objem) → Display „Objem“ a Scope
+#     „Stanoveni tepoveho/minutoveho objemu“;
+#   bod 4 (zvýšení TF): totéž se Sine Wave3 (25/60, 2*pi*100/60), Saturation3 (0 až 1000),
+#     Gain „1/C3“, „-1/(R*C3)“ (-1/(0.001*12*60)), Integrator3, Integrator2 (objem,
+#     Display „Objem1“); Mux (P bodu 2 a bodu 4) → Scope „Vystup bod 4.2“;
+#   bod 5 (3WK): Sine Wave4 (18/60, 2*pi*72/60) → Saturation4 (0 až 1000) = Q;
+#     Q → Gain „1/C4“ → Sum4 (|++) → Integrator4 = P2 → Gain „-1/(R*C)4“
+#     (-1/(0.001*17*60)) → Sum4; Q → Gain „R1“ (0.75*60) → Sum5 (++|) ← P2; Sum5 = P
+#     → Scope „3WKS - při detailním pohledu náznak dikrotického zářezu“;
+#   čtyřprvkový model: Sine Wave1 (19/60, 2*pi*72/60) → Saturation1 (0 až 1000) = Q;
+#     Q → Gain „1/C1“ (1/0.001) → Sum6 (|+-) → Integrator5 = P2 → Gain „1/RC“
+#     (1/(0.001*60*17)) → záporný vstup Sum6; Q → Gain „R1/L“ → Sum7 (|+-)
+#     → Integrator6 = QL → Gain „R1/L1“ → záporný vstup Sum7;
+#     Q, QL → Sum1 (|+-) → Gain „R1.1“ (0.75*60) → Sum2 (|++) ← P2; Sum2 = P → Scope
+#     „4WKS - dikrotický zářez je již jasně viditelný“.
+# Řešič modelu: ode45 (proměnný krok), RelTol 1e-3, AbsTol auto, MaxStep 0,01 s, StopTime
+# 10 s, Refine 1. Spojitou simulaci zde provádí vlastní integrátor a solve_ivp (reference).
+
+time:
+  t_end: 10.0         # konec simulace [s] (Simulink StopTime)
+
+solver:               # vlastní integrátor (integrators.py, continuity gate)
+  method: rk4         # euler | rk2 | rk4 (docs/design/continuity_gate.md §3)
+  h: 0.001            # krok [s]; libovolný kladný
+
+reference:            # solve_ivp, obdoba řešiče ode45 modelu v Simulinku
+  method: RK45        # RK45 | RK23 | DOP853 | Radau | BDF | LSODA
+  rtol: 1.0e-3        # relativní tolerance (výchozí hodnota ode45 i solve_ivp; Simulink RelTol)
+  atol: 1.0e-6        # absolutní tolerance [mmHg] (výchozí hodnota ode45 i solve_ivp;
+                      # Simulink AbsTol auto)
+  max_step: 0.01      # největší krok [s] (Simulink MaxStep); nutný kvůli zlomům průtoku
+                      # Q(t) na začátku a konci systoly; 0 = bez omezení (jen ukázka
+                      # v experiment_reference_no_max_step.yaml)
+
+wk2:                  # dvouprvkový model; prezentace cvičení 4, s. 10 (zadání úkolu 1 b)
+  R: 15.0             # periferní odpor [mmHg·min/l] (Gain -1/(R*C): 15)
+  C: 0.001            # poddajnost [l/mmHg] (Gain 1/C)
+  q_max: 20.0         # amplituda průtoku Qm [l/min] (Sine Wave „Puvodni sin“: 20/60 l/s)
+  heart_rate: 72.0    # tepová frekvence TF [min^-1] (Sine Wave: 2*pi*72/60 rad/s)
+  P0: 0.0             # počáteční tlak P(0) [mmHg] (Integrator: 0)
+
+wk3:                  # tříprvkový model; prezentace s. 11 (zadání úkolu 1 e; Simulink bod 5)
+  R: 17.0             # periferní odpor [mmHg·min/l]
+  C: 0.001            # poddajnost [l/mmHg]
+  R1: 0.75            # odpor R1 [mmHg·min/l] (Gain R1: 0.75*60)
+  q_max: 18.0         # amplituda průtoku Qm [l/min] (Sine Wave4: 18/60)
+  heart_rate: 72.0    # tepová frekvence TF [min^-1]
+  P0: 0.0             # počáteční tlak na kondenzátoru P2(0) [mmHg] (Integrator4: 0)
+
+wk4:                  # čtyřprvkový model (D47; jen v Simulinku, „Čtyřprvkový model“)
+  R: 17.0             # periferní odpor [mmHg·min/l] (Gain 1/RC: 1/(0.001*60*17))
+  C: 0.001            # poddajnost [l/mmHg] (Gain 1/C1)
+  R1: 0.75            # odpor R1 [mmHg·min/l] (Gain R1.1: 0.75*60)
+  L: 0.001388888888888889  # inertance [mmHg·min²/l] = 1/720: L = 0,005 mmHg·s²/ml
+                      # (Maksuti et al. 2016, PLOS ONE 11(6): e0157493,
+                      # doi:10.1371/journal.pone.0157493; parametry modelu pro zdravého
+                      # dospělého ve věku 20 let), převod 0,005·1000/3600 mmHg·min²/l;
+                      # gainy „R1/L“, „R1/L1“ = R1/L
+  q_max: 19.0         # amplituda průtoku Qm [l/min] (Sine Wave1: 19/60)
+  heart_rate: 72.0    # tepová frekvence TF [min^-1]
+  P0: 0.0             # počáteční tlak na kondenzátoru P2(0) [mmHg] (Integrator5: 0)
+  QL0: 0.0            # počáteční průtok inertancí QL(0) [l/min] (Integrator6: 0)
+
+volumes:              # tepový a minutový objem (zadání úkolu 1 c; s. 12: MO = ∫ Q dt, 0 až 60 s)
+  t_end: 60.0         # délka integrace průtoku [s]; minutový objem = V(t_end)·60/t_end
+
+vasodilation:         # vazodilatace a regulace, 2WK (zadání úkolu 1 d; Simulink bod 4)
+  R: 12.0             # snížený periferní odpor [mmHg·min/l] (Gain -1/(R*C3): 12)
+  heart_rate: 100.0   # zvýšená tepová frekvence TF' [min^-1] (Sine Wave3: 2*pi*100/60)
+                      # Amplituda Qm' se nezadává: program ji dopočte funkcí
+                      # regulated_amplitude (úkol 4) tak, aby se tepový objem nezměnil
+                      # (D74); výsledek viz README, oddíl Kontrola. Model v Simulinku má
+                      # amplitudu 25 l/min zvolenou empiricky (Scope u objemu: „Potreba mit
+                      # stejny TO jako v predchozich bodech - neda se moc dobře spočítat,
+                      # nutno empiricky.“); s ní se tepový objem nezachová (README, úkol 4).
+
+backflow:             # zpětný tok při uzavírání chlopně, 3WK a 4WK (rozšiřující úkol 7, D72);
+                      # hodnoty jsou ILUSTRATIVNÍ (zvolené tak, aby byl dikrotický zářez
+                      # v grafu zřetelný), ne naměřené (výsledky viz README, oddíl Kontrola)
+  q_back: 5.0         # amplituda zpětného toku Qb [l/min] (průtok je záporný)
+  duration: 0.04      # trvání zpětného toku d [s] (záporná půlvlna sinusovky)
+
+cellular:             # dvoubuněčný (celulární) model, rozšiřující úkol 8 (D75). Parametry
+                      # se odvozují ze 4WK (sekce wk4): C1 + C2 = C, R12 = R1, Rp = R − R1,
+                      # stejná inertance L a průtok Q(t).
+  c1_fraction: 0.6    # podíl C1/C; ILUSTRATIVNÍ hodnota (ne z literatury): větší část
+                      # poddajnosti připadá na aortu a velké tepny (buňka 1), C1 : C2 = 0,6 : 0,4
+
+plotting:
+  figsize: [9.0, 5.5] # velikost grafu [palce]
+  font_size: 12       # velikost písma popisků [pt]
+  colors:
+    flow: black       # průtok Q(t)
+    pressure: blue    # tlak v aortě P(t) (vlastní integrátor)
+    pressure2: green  # tlak na kondenzátoru P2(t)
+    reference: red    # solve_ivp
+    volume: purple    # objem V(t)
+    vasodilation: orange
+    backflow: brown   # tlak se zpětným tokem (rozšiřující úkol 7)
+    aorta: blue       # tlak P1 v buňce 1 (rozšiřující úkol 8)
+    periphery: green  # tlak P2 v buňce 2 (rozšiřující úkol 8)
+    regulation: red
+    wk2: black
+    wk3: blue
+    wk4: red
+  save: true          # uložit grafy (PNG) a použitou konfiguraci do output/<experiment>/
+  dpi: 150            # rozlišení uložených grafů [bodů na palec]

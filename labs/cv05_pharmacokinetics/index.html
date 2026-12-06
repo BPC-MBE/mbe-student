@@ -1,0 +1,1996 @@
+
+<!doctype html>
+<html lang="cs" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://bpc-mbe.github.io/mbe-student/labs/cv05_pharmacokinetics/">
+      
+      
+        <link rel="prev" href="../cv04_windkessel/">
+      
+      
+        <link rel="next" href="../cv06_epidemic/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Cvičení 5: Farmakokinetické modely - BPC-MBE – Modely v biologii a epidemiologii</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#cviceni-5-farmakokineticke-modely" class="md-skip">
+          Přeskočit obsah
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Záhlaví">
+    <a href="../.." title="BPC-MBE – Modely v biologii a epidemiologii" class="md-header__button md-logo" aria-label="BPC-MBE – Modely v biologii a epidemiologii" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            BPC-MBE – Modely v biologii a epidemiologii
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Cvičení 5: Farmakokinetické modely
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Hledat" placeholder="Hledat" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Vyhledávání">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Vyčistit" aria-label="Vyčistit" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializace vyhledávání
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/BPC-MBE/mbe-student" title="Přejít do repozitáře" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigace" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="BPC-MBE – Modely v biologii a epidemiologii" class="md-nav__button md-logo" aria-label="BPC-MBE – Modely v biologii a epidemiologii" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    BPC-MBE – Modely v biologii a epidemiologii
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/BPC-MBE/mbe-student" title="Přejít do repozitáře" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rozcestník
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Cvičení
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cv01_cooling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 1: Ochlazování tělesa
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cv02_logistic/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 2: Modely jednodruhových populací
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cv03_predator_prey/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 3: Modely vícedruhových populací
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cv04_windkessel/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 4: Modely kardiovaskulárního systému
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 5: Farmakokinetické modely
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 5: Farmakokinetické modely
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Obsah">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Obsah
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#cile-cviceni" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cíle cvičení
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#teorie" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Teorie
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Teorie">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#opakovani" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Opakování
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#farmakokinetika" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Farmakokinetika
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#farmakokineticke-parametry" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Farmakokinetické parametry
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#distribucni-objem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Distribuční objem
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#celkova-clearance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Celková clearance
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dalsi-farmakokineticke-parametry" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Další farmakokinetické parametry
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kompartmentove-modely" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kompartmentové modely
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#jednokompartmentovy-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Jednokompartmentový model
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#opakovana-infuze" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Opakovaná infúze
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dvoukompartmentovy-model-nitrosvaloveho-podani" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dvoukompartmentový model nitrosvalového podání
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analyticka-reseni" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Analytická řešení
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#penicilin-g" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Penicilin G
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#leciva-v-experimentech" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Léčiva v experimentech
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spojita-simulace-v-simulinku" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Spojitá simulace v Simulinku
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#struktura-cviceni" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Struktura cvičení
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ukoly" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Úkoly
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#spusteni" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Spuštění
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kontrola" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kontrola
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#zdroje" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Zdroje
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cv06_epidemic/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 6: Epidemiologické modely
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Obsah">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Obsah
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#cile-cviceni" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cíle cvičení
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#teorie" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Teorie
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Teorie">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#opakovani" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Opakování
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#farmakokinetika" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Farmakokinetika
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#farmakokineticke-parametry" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Farmakokinetické parametry
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#distribucni-objem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Distribuční objem
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#celkova-clearance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Celková clearance
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dalsi-farmakokineticke-parametry" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Další farmakokinetické parametry
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kompartmentove-modely" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kompartmentové modely
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#jednokompartmentovy-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Jednokompartmentový model
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#opakovana-infuze" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Opakovaná infúze
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dvoukompartmentovy-model-nitrosvaloveho-podani" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dvoukompartmentový model nitrosvalového podání
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analyticka-reseni" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Analytická řešení
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#penicilin-g" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Penicilin G
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#leciva-v-experimentech" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Léčiva v experimentech
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spojita-simulace-v-simulinku" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Spojitá simulace v Simulinku
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#struktura-cviceni" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Struktura cvičení
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ukoly" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Úkoly
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#spusteni" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Spuštění
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kontrola" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kontrola
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#zdroje" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Zdroje
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="cviceni-5-farmakokineticke-modely">Cvičení 5: Farmakokinetické modely<a class="headerlink" href="#cviceni-5-farmakokineticke-modely" title="Permanent link">&para;</a></h1>
+<p>Cvičení se zabývá kompartmentovými modely, které popisují časový průběh koncentrace léčiva
+v krevní plazmě: jednokompartmentovým modelem nitrožilního podání (injekce, infúze
+a opakovaná infúze) a dvoukompartmentovým modelem nitrosvalového podání (sval → plazma).
+Parametry modelů se určují z farmakokinetických údajů léčiv v souhrnu údajů o přípravku
+(SPC) na stránkách Státního ústavu pro kontrolu léčiv (SÚKL). Modely se simulují vlastním
+integrátorem z předchozích cvičení.</p>
+<h2 id="cile-cviceni">Cíle cvičení<a class="headerlink" href="#cile-cviceni" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Seznámit se s farmakokinetickými parametry (distribuční objem, clearance, biologický
+  poločas eliminace, plocha pod křivkou) a s kompartmentovými modely.</li>
+<li>Zapsat jednokompartmentový model jako pravou stranu diferenciální rovnice, simulovat
+  nitrožilní injekci (bolus) a infúzi vlastním integrátorem a porovnat výsledek
+  s analytickým řešením a s funkcí <code>solve_ivp</code>.</li>
+<li>Sestavit model opakované infúze léčiva Meronem z údajů SPC, stanovit plochu pod křivkou
+  po dávkovacích intervalech a modelovat výpadek funkce ledvin.</li>
+<li>Realizovat dvoukompartmentový model nitrosvalového podání Penicilinu G a nalézt
+  rychlostní konstanty, které odpovídají tabulce koncentrací.</li>
+<li>Rozšiřující úkol: odhadnout parametry Batemanovy rovnice z naměřených koncentrací.</li>
+</ul>
+<h2 id="teorie">Teorie<a class="headerlink" href="#teorie" title="Permanent link">&para;</a></h2>
+<p>Výklad navazuje na přednášku 7 (Farmakokinetické modely) předmětu BPC-MBE.</p>
+<h3 id="opakovani">Opakování<a class="headerlink" href="#opakovani" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Matematický model jako nástroj k popsání reálného systému.</li>
+<li>Systémy diferenciálních nebo diferenčních rovnic; simulace jako nástroj k analýze modelu.</li>
+<li>Populační modely popisují časový vývoj populace: jednodruhové (Malthusův, logistický)
+  a vícedruhové (dravec a kořist).</li>
+</ul>
+<h3 id="farmakokinetika">Farmakokinetika<a class="headerlink" href="#farmakokinetika" title="Permanent link">&para;</a></h3>
+<p>Farmakokinetika se zabývá studiem procesů resorpce, distribuce, metabolismu a exkrece
+léčiv v organismu a vztahem těchto procesů k farmakologickým účinkům léčiv („co organismus
+dělá s léčivem“). Pomocí farmakokinetických parametrů popisuje časový průběh koncentrace
+léčiva (nebo léčivé látky) v jednotlivých částech těla (žaludek, plazma aj.).
+Farmakokinetika a farmakodynamika („jakým způsobem léčivo působí na organismus“) jsou
+části farmakologie.</p>
+<p><img alt="Zjednodušené schéma farmakokinetiky: cesty podání, absorpce a distribuce přes krevní plazmu a cesty eliminace" src="img/pk_schema.png" /></p>
+<p>Schéma: cesty podání léčiva (perorální nebo rektální, transdermální, nitrožilní i.v.,
+nitrosvalové i.m., inhalační), absorpce a distribuce přes krevní plazmu a eliminace
+(játra, ledviny, plíce). Zjednodušené schéma vytvořené skriptem <code>img/make_figures.py</code>
+podle schématu prezentace cvičení.</p>
+<h3 id="farmakokineticke-parametry">Farmakokinetické parametry<a class="headerlink" href="#farmakokineticke-parametry" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Primární:</strong> distribuční objem <span class="arithmatex">\(V_d\)</span> a clearance <span class="arithmatex">\(CL\)</span>.</li>
+<li><strong>Sekundární (odvozené):</strong> biologický poločas eliminace <span class="arithmatex">\(t_{1/2}\)</span>, plocha pod křivkou
+  <span class="arithmatex">\(AUC\)</span>, relativní biologická dostupnost <span class="arithmatex">\(F\)</span> a další.</li>
+</ul>
+<h3 id="distribucni-objem">Distribuční objem<a class="headerlink" href="#distribucni-objem" title="Permanent link">&para;</a></h3>
+<div class="arithmatex">\[V_d = \frac{M}{c_p}\]</div>
+<p>Distribuční objem je hypotetický objem, ve kterém by byla koncentrace léčiva stejná jako
+v krevní plazmě. Popisuje vztah mezi množstvím léčiva v organismu <span class="arithmatex">\(M\)</span> [mg] a jeho
+koncentrací v krevní plazmě <span class="arithmatex">\(c_p\)</span> [mg·l⁻¹]; jednotkou <span class="arithmatex">\(V_d\)</span> je l nebo l·kg⁻¹.</p>
+<p>Distribuční objem je typická veličina jednotlivých léčiv a uvádí se v informacích
+o léčivu:</p>
+<ul>
+<li><strong>Malý</strong> distribuční objem: léčivo je hlavně v krvi (plazmě); na začátku podávání je
+  nutná titrace, tj. postupné zvyšování dávek. Příkladem je heparin (0,05 l·kg⁻¹).</li>
+<li><strong>Velký</strong> distribuční objem: léčivo je v krvi (plazmě), ale proniká také mimo cévní
+  řečiště; na začátku podávání je nutná nárazová (úvodní) dávka <span class="arithmatex">\(M_D = V_d \cdot c_p\)</span>.
+  Příkladem je barvivo chinakrin, metotrexát nebo erytromycinová antibiotika
+  (&gt; 0,6 l·kg⁻¹).</li>
+</ul>
+<h3 id="celkova-clearance">Celková clearance<a class="headerlink" href="#celkova-clearance" title="Permanent link">&para;</a></h3>
+<div class="arithmatex">\[CL = \frac{v_e}{c_p} = k_e \cdot V_d\]</div>
+<p>Clearance popisuje rychlost eliminace léčiva z organismu: udává objem plazmy, který se
+od léčiva očistí za jednotku času. Zahrnuje metabolismus látky i exkreci léčiva
+z organismu (zpravidla játry a ledvinami). Je typická pro jednotlivá léčiva a závisí také
+na vlastnostech organismu (věk, funkce ledvin a jater, další onemocnění). <span class="arithmatex">\(v_e\)</span> je
+rychlost eliminace léčiva z organismu [mg·min⁻¹] nebo [mg·min⁻¹·kg⁻¹]; jednotkou <span class="arithmatex">\(CL\)</span> je
+ml·min⁻¹ nebo ml·min⁻¹·kg⁻¹. V SPC se clearance obvykle uvádí v ml·min⁻¹, rychlostní
+konstanta eliminace <span class="arithmatex">\(k_e\)</span> v h⁻¹; před výpočtem <span class="arithmatex">\(k_e = CL/V_d\)</span> je proto nutné převést
+clearance na l·h⁻¹ (<span class="arithmatex">\(1\)</span> ml·min⁻¹ <span class="arithmatex">\(= 60/1000\)</span> l·h⁻¹).</p>
+<h3 id="dalsi-farmakokineticke-parametry">Další farmakokinetické parametry<a class="headerlink" href="#dalsi-farmakokineticke-parametry" title="Permanent link">&para;</a></h3>
+<ul>
+<li>
+<p><strong>Biologický poločas eliminace</strong> je čas, za který koncentrace léčiva klesne na
+  polovinu. Při kinetice prvního řádu (exponenciální pokles koncentrace) platí</p>
+<div class="arithmatex">\[t_{1/2} = \frac{\ln 2}{k_e} = \frac{\ln 2 \cdot V_d}{CL}, \qquad \ln 2 \doteq 0{,}693.\]</div>
+</li>
+<li>
+<p><strong>Biologická dostupnost</strong> <span class="arithmatex">\(F\)</span> udává, jaká část podaného léčiva se dostane do krevního
+  oběhu (plazmy); uvádí se v procentech.</p>
+</li>
+<li><strong>Plocha pod křivkou</strong> <span class="arithmatex">\(AUC\)</span> je integrál koncentrace léčivé látky v čase; slouží
+  k určení biologické dostupnosti. Po jedné nitrožilní dávce <span class="arithmatex">\(D\)</span> platí
+  <span class="arithmatex">\(AUC_{0-\infty} = D/CL\)</span>. Při opakovaném podávání se <span class="arithmatex">\(AUC\)</span> počítá po dávkovacích
+  intervalech <span class="arithmatex">\([k\tau;\ (k+1)\tau]\)</span> (přednáška 7); v ustáleném stavu se <span class="arithmatex">\(AUC\)</span> jednoho
+  intervalu rovná <span class="arithmatex">\(AUC_{0-\infty}\)</span> jedné dávky.</li>
+</ul>
+<h3 id="kompartmentove-modely">Kompartmentové modely<a class="headerlink" href="#kompartmentove-modely" title="Permanent link">&para;</a></h3>
+<p>Kompartment je idealizovaný blok, který modeluje určitý systém (např. krevní oběh, části
+trávicího systému). Kompartment má vstup a výstup ve formě rychlostních konstant. Stavová
+(sledovaná) veličina je v celém kompartmentu rozložena homogenně (zjednodušení). Stavovou
+veličinou farmakokinetických modelů je hmotnost léčiva, resp. jeho koncentrace. Model se
+popisuje diferenciálními rovnicemi.</p>
+<h3 id="jednokompartmentovy-model">Jednokompartmentový model<a class="headerlink" href="#jednokompartmentovy-model" title="Permanent link">&para;</a></h3>
+<p>Jednokompartmentový model popisuje nitrožilní podání: nitrožilní injekci (bolus) nebo
+infúzi. Řídí se kinetikou 1. řádu (monoexponenciální charakter křivek).</p>
+<ul>
+<li><strong>Infúze:</strong> do organismu se za jednotku času dodává konstantní množství léčiva;
+  koncentrace exponenciálně konverguje ke konstantní hodnotě.</li>
+<li><strong>Nitrožilní injekce (bolus):</strong> jednorázová aplikace léčiva do organismu v krátkém
+  čase; eliminace léčiva je exponenciální.</li>
+<li><strong>Opakovaná injekce nebo infúze:</strong> pravidelné dávkování léčiva; vstupem do systému je
+  časový průběh přívodu.</li>
+</ul>
+<p><img alt="Jednokompartmentový model: přívod k0, kompartment s množstvím M, eliminace ke·M" src="img/one_compartment.png" /></p>
+<div class="arithmatex">\[\frac{dM(t)}{dt} = k_0 - k_e \cdot M(t)\]</div>
+<ul>
+<li>nitrožilní injekce (bolus): <span class="arithmatex">\(k_0 = 0\)</span>, <span class="arithmatex">\(M(0) = M_0\)</span>,</li>
+<li>infúze: <span class="arithmatex">\(k_0 = \text{konst.}\)</span>, <span class="arithmatex">\(M(0) = 0\)</span>,</li>
+<li>opakovaná infúze: <span class="arithmatex">\(k_0 = f(t)\)</span>, <span class="arithmatex">\(M(0) = 0\)</span>.</li>
+</ul>
+<p>Vydělením distribučním objemem <span class="arithmatex">\(V_d\)</span> vznikne rovnice pro koncentraci:</p>
+<div class="arithmatex">\[\frac{dc(t)}{dt} = \frac{k_0}{V_d} - k_e \cdot c(t)\]</div>
+<p>Z jednotek je zřejmé, že rychlost přívodu <span class="arithmatex">\(k_0\)</span> určuje přírůstek stavové proměnné za čas
+(mg·h⁻¹, popř. jiná jednotka hmotnosti) a <span class="arithmatex">\(k_e\)</span> má jednotku h⁻¹. V programu se přívod
+značí <span class="arithmatex">\(u = k_0/V_d\)</span> [mg·l⁻¹·h⁻¹].</p>
+<h3 id="opakovana-infuze">Opakovaná infúze<a class="headerlink" href="#opakovana-infuze" title="Permanent link">&para;</a></h3>
+<p>Při opakované infúzi se dávka <span class="arithmatex">\(D\)</span> podává infúzí po dobu <span class="arithmatex">\(t_{inf}\)</span> každých <span class="arithmatex">\(\tau\)</span> hodin
+(dávkovací interval). Přívod je obdélníkový pulz (v Simulinku blok Pulse Generator):</p>
+<div class="arithmatex">\[u(t) = \begin{cases} \dfrac{D}{V_d \cdot t_{inf}}, &amp; (t \bmod \tau) &lt; t_{inf}, \\[1ex] 0, &amp; \text{jinak}. \end{cases}\]</div>
+<p>Během infúze se koncentrace řídí rovnicí infúze, mezi infúzemi rovnicí bolusu
+(s počáteční hodnotou z konce infúze). Není-li léčivo do další dávky eliminováno,
+koncentrace se zvyšuje (kumuluje), až dosáhne ustáleného stavu, v němž kmitá mezi
+hodnotami</p>
+<div class="arithmatex">\[c_{max,ss} = \frac{u}{k_e} \cdot \frac{1 - e^{-k_e t_{inf}}}{1 - e^{-k_e \tau}}, \qquad
+c_{min,ss} = c_{max,ss} \cdot e^{-k_e (\tau - t_{inf})}.\]</div>
+<p>Kumulační faktor <span class="arithmatex">\(R = 1/(1 - e^{-k_e \tau})\)</span> udává, kolikrát je maximum v ustáleném
+stavu vyšší než maximum po první dávce.</p>
+<p>Přívod <span class="arithmatex">\(u(t)\)</span> je po částech konstantní a v okamžicích začátku a konce infúze se mění
+skokem. Integrátor s pevným krokem, jehož krok skok přívodu přechází, ztrácí řád
+přesnosti (mezivýpočty jednoho kroku používají různé hodnoty přívodu). Program proto integruje
+po úsecích mezi hranami dávkování: v každém úseku je přívod konstantní a pravá strana
+hladká (nastavení <code>solver.split</code> a <code>reference.split</code>).</p>
+<h3 id="dvoukompartmentovy-model-nitrosvaloveho-podani">Dvoukompartmentový model nitrosvalového podání<a class="headerlink" href="#dvoukompartmentovy-model-nitrosvaloveho-podani" title="Permanent link">&para;</a></h3>
+<p>Dvoukompartmentový model slouží k modelování složitějších jevů, např. perorálního nebo
+nitrosvalového (intramuskulárního) podání. Model tvoří soustava dvou diferenciálních
+rovnic a výsledný průběh je dán součtem dvou exponenciál. Nitrosvalová injekce se
+modeluje nenulovou počáteční podmínkou svalového kompartmentu. Model má dvě rychlostní
+konstanty: přestup látky ze svalu do plazmy <span class="arithmatex">\(k_{12}\)</span> a eliminaci z plazmy (ledvinami)
+<span class="arithmatex">\(k_e\)</span>. Výpočet konstant není jednoduchý: výsledná křivka závisí nejen na jejich
+hodnotách, ale také na jejich poměru.</p>
+<p><img alt="Model sval → plazma: přestup k12·Msv ze svalu do plazmy, eliminace ke·Mpl" src="img/im_model.png" /></p>
+<div class="arithmatex">\[\frac{dM_{sv}(t)}{dt} = -k_{12} \cdot M_{sv}(t)\]</div>
+<div class="arithmatex">\[\frac{dM_{pl}(t)}{dt} = k_{12} \cdot M_{sv}(t) - k_e \cdot M_{pl}(t)\]</div>
+<p>Počáteční podmínka je <span class="arithmatex">\(M_{sv}(0) = M\)</span> (dávka do svalu), <span class="arithmatex">\(M_{pl}(0) = 0\)</span>. Vydělením obou
+rovnic distribučním objemem <span class="arithmatex">\(V_d\)</span> vzniknou rovnice pro koncentrace
+<span class="arithmatex">\(c_{sv} = M_{sv}/V_d\)</span> a <span class="arithmatex">\(c_{pl} = M_{pl}/V_d\)</span> se stejnými konstantami. Obě rychlostní
+konstanty mají jednotku h⁻¹. Model v Simulinku i program počítají s koncentracemi;
+<span class="arithmatex">\(c_{sv}\)</span> je množství léčiva ve svalu vztažené k distribučnímu objemu.</p>
+<h3 id="analyticka-reseni">Analytická řešení<a class="headerlink" href="#analyticka-reseni" title="Permanent link">&para;</a></h3>
+<ul>
+<li>
+<p>Jednokompartmentový model, nitrožilní injekce (bolus):</p>
+<div class="arithmatex">\[c_b(t) = c_0 \cdot e^{-k_e t} = \frac{M_0}{V_d} \cdot e^{-k_e t}\]</div>
+</li>
+<li>
+<p>infúze:</p>
+<div class="arithmatex">\[c_i(t) = \frac{k_0}{k_e \cdot V_d} \left(1 - e^{-k_e t}\right)\]</div>
+</li>
+<li>
+<p>opakovaná infúze se řídí předchozími rovnicemi: během aplikace léčiva jako infúze, bez
+  aplikace léčiva jako bolus (oddíl <em>Opakovaná infúze</em>).</p>
+</li>
+<li>
+<p>Řešením dvoukompartmentového modelu je tzv. Batemanova rovnice
+  (<a href="https://en.wikipedia.org/wiki/Bateman_equation">odkaz</a>):</p>
+<div class="arithmatex">\[c_{pl}(t) = \frac{k_{12}}{k_e - k_{12}} \cdot \frac{M_{sv}(0)}{V_d} \left(e^{-k_{12} t} - e^{-k_e t}\right)\]</div>
+<p>Pro <span class="arithmatex">\(k_{12} = k_e = k\)</span> má rovnice ve zlomku nulu ve jmenovateli; limitní tvar je
+<span class="arithmatex">\(c_{pl}(t) = c_0 \cdot k t \cdot e^{-k t}\)</span>, kde <span class="arithmatex">\(c_0 = M_{sv}(0)/V_d\)</span>. Koncentrace
+v plazmě dosáhne maxima v čase <span class="arithmatex">\(t_{max} = \ln(k_{12}/k_e)/(k_{12} - k_e)\)</span>
+(pro <span class="arithmatex">\(k_{12} = k_e = k\)</span> je <span class="arithmatex">\(t_{max} = 1/k\)</span>).</p>
+<p>Batemanova rovnice je symetrická: záměna <span class="arithmatex">\(k_{12} \leftrightarrow k_e\)</span> spolu se
+změnou distribučního objemu na <span class="arithmatex">\(V_d \cdot k_e/k_{12}\)</span> dá tutéž křivku (tzv.
+flip-flop). Z koncentrací v plazmě proto nelze rozhodnout, která konstanta patří
+absorpci a která eliminaci; jednoznačně určená je jen clearance
+<span class="arithmatex">\(CL = k_e \cdot V_d = D/AUC\)</span>.</p>
+</li>
+</ul>
+<h3 id="penicilin-g">Penicilin G<a class="headerlink" href="#penicilin-g" title="Permanent link">&para;</a></h3>
+<p>Údaje k zadání 6 (prezentace cvičení, s. 17):</p>
+<ul>
+<li>nitrosvalové podání,</li>
+<li>distribuční objem 0,3–0,4 l·kg⁻¹ (model v Simulinku: 0,35 l·kg⁻¹, hmotnost 80 kg),</li>
+<li>maximální koncentrace v plazmě nastává v čase 15–30 minut po aplikaci,</li>
+<li>biologický poločas eliminace 0,70–0,85 h (upraveno, viz níže; v originálu
+  0,45–0,65 h),</li>
+<li>dávka <span class="arithmatex">\(1 \cdot 10^6\)</span> m.j. (milion mezinárodních jednotek; odpovídá přibližně 0,6 g
+  benzylpenicilinu, resp. jeho soli, viz níže),</li>
+<li>konstanty <span class="arithmatex">\(k_{12}\)</span> a <span class="arithmatex">\(k_e\)</span> se volí experimentálně tak, aby průběh koncentrace v plazmě
+  odpovídal uvedeným časům a koncentracím v tabulce.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Dávka</th>
+<th>0,5 h</th>
+<th>1 h</th>
+<th>4 h</th>
+<th>6 h</th>
+<th>8 h</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(1 \cdot 10^6\)</span> m.j.</td>
+<td>20–28</td>
+<td>18–24</td>
+<td>1,5–3</td>
+<td>0,2–0,6</td>
+<td>0,05–0,07</td>
+</tr>
+</tbody>
+</table>
+<p>Koncentrace v plazmě jsou v m.j.·ml⁻¹.</p>
+<p>Úpravy zadání (rozhodnutí vyučujícího D80):</p>
+<ul>
+<li><strong>Koncentrace v 8 h</strong> je upravena z 0,08–0,11 na 0,05–0,07 m.j.·ml⁻¹ a <strong>poločas
+  eliminace</strong> z 0,45–0,65 h na 0,70–0,85 h. S původními hodnotami nemá zadání řešení:
+  při distribučním objemu 28 l splní tabulku jen konstanty s poločasem eliminace
+  <span class="arithmatex">\(\ln 2/k_e \ge 0{,}85\)</span> h, tedy mimo původní rozmezí. SPC přípravku Penicilin G draselná
+  sůl BBP (bod 5.2) uvádí „Biologický poločas v plazmě je přibližně 0,4 - 0,65 h“, ale
+  koncentrace po nitrožilní injekci 3000 mg ze stejného bodu (400, 273, 45 a 3,0 μg/ml
+  za 5 min, 10 min, 1 h a 4 h) odpovídají terminálnímu poločasu přibližně 0,77 h.</li>
+<li><strong>Převod jednotek:</strong> podle prezentace odpovídá <span class="arithmatex">\(10^6\)</span> m.j. 1 g Penicilinu. SPC uvádějí
+  „Jedna injekční lahvička obsahuje 1 MIU draselné soli benzylpenicilinu, ekvivalentní
+  0,561 g benzylpenicilinu ve formě 627 mg draselné soli benzylpenicilinu“ (Penicilin G
+  draselná sůl BBP, bod 2) a „1 milion IU (1 MIU) benzylpenicilinu odpovídá 598,9 mg
+  sodné soli benzylpenicilinu“ (Benzylpenicillin sodium Kabi, bod 4.2). Model počítá
+  přímo v m.j., převod na gramy výsledek neovlivní.</li>
+</ul>
+<h3 id="leciva-v-experimentech">Léčiva v experimentech<a class="headerlink" href="#leciva-v-experimentech" title="Permanent link">&para;</a></h3>
+<p>Experimenty cvičení používají údaje ze SPC léčiv registrovaných v ČR. Odkazy vedou na
+detail přípravku v databázi SÚKL a na plný text SPC (PDF), kde lze dohledat i další
+údaje (léčivá látka, indikace, dávkování, nežádoucí účinky). SPC se reviduje; údaje
+v cvičení odpovídají stavu k uvedenému datu revize.</p>
+<table>
+<thead>
+<tr>
+<th>Přípravek (léčivá látka)</th>
+<th>Držitel rozhodnutí o registraci</th>
+<th>Reg. č.</th>
+<th>Revize SPC</th>
+<th>Detail</th>
+<th>SPC</th>
+<th>Použité údaje</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Meronem 1 g (meropenem)</td>
+<td>Pfizer, spol. s r.o.</td>
+<td>15/770/95-B/C</td>
+<td>5. 11. 2026</td>
+<td><a href="https://prehledy.sukl.cz/prehled_leciv.html#/leciva/0225457">SÚKL 0225457</a></td>
+<td><a href="https://prehledy.sukl.cz/dlp/v1/dokumenty/0225457/spc">PDF</a></td>
+<td>4.2, 5.2</td>
+</tr>
+<tr>
+<td>Penicilin G draselná sůl BBP 1 MIU (benzylpenicilin)</td>
+<td>BB Pharma a.s.</td>
+<td>15/156/69-A/C</td>
+<td>18. 8. 2023</td>
+<td><a href="https://prehledy.sukl.cz/prehled_leciv.html#/leciva/0245196">SÚKL 0245196</a></td>
+<td><a href="https://prehledy.sukl.cz/dlp/v1/dokumenty/0245196/spc">PDF</a></td>
+<td>2, 5.2</td>
+</tr>
+<tr>
+<td>Benzylpenicillin sodium Kabi 1 MIU (benzylpenicilin)</td>
+<td>Fresenius Kabi s.r.o.</td>
+<td>15/350/22-C</td>
+<td>16. 9. 2025</td>
+<td><a href="https://prehledy.sukl.cz/prehled_leciv.html#/leciva/0269709">SÚKL 0269709</a></td>
+<td><a href="https://prehledy.sukl.cz/dlp/v1/dokumenty/0269709/spc">PDF</a></td>
+<td>4.2</td>
+</tr>
+<tr>
+<td>Vulmizolin 1,0 g (cefazolin)</td>
+<td>BB Pharma a.s.</td>
+<td>15/034/85-S/C</td>
+<td>9. 6. 2026</td>
+<td><a href="https://prehledy.sukl.cz/prehled_leciv.html#/leciva/0201969">SÚKL 0201969</a></td>
+<td><a href="https://prehledy.sukl.cz/dlp/v1/dokumenty/0201969/spc">PDF</a></td>
+<td>5.2</td>
+</tr>
+<tr>
+<td>Syntophyllin 24 mg/ml (aminofylin)</td>
+<td>BB Pharma a.s.</td>
+<td>14/770/92-S/C</td>
+<td>17. 9. 2021</td>
+<td><a href="https://prehledy.sukl.cz/prehled_leciv.html#/leciva/0000610">SÚKL 0000610</a></td>
+<td><a href="https://prehledy.sukl.cz/dlp/v1/dokumenty/0000610/spc">PDF</a></td>
+<td>2, 4.2, 5.2</td>
+</tr>
+<tr>
+<td>Euphyllin CR N 200 mg (teofylin)</td>
+<td>pharmaand GmbH</td>
+<td>14/079/99-C</td>
+<td>13. 8. 2025</td>
+<td><a href="https://prehledy.sukl.cz/prehled_leciv.html#/leciva/0253478">SÚKL 0253478</a></td>
+<td><a href="https://prehledy.sukl.cz/dlp/v1/dokumenty/0253478/spc">PDF</a></td>
+<td>5.2</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Meronem (meropenem), SPC bod 5.2:</strong> „Průměrný plazmatický poločas u zdravých jedinců
+je přibližně 1 hodina, průměrný distribuční objem je přibližně 0,25 l/kg (11-27 l)
+a průměrná clearance je 287 ml/min při dávce 250 mg a klesá na 205 ml/min při dávce 2 g.
+Po podání dávek 500, 1000 a 2000 mg jako infuze po dobu 30 minut jsou průměrné hodnoty
+Cmax asi 23, 49 a 115 μg/ml, odpovídající hodnoty AUC jsou 39,3; 62,3 a 153 μg.h/ml.“
+A dále: „U pacientů se středně těžkou poruchou se AUC zvyšuje 2,4x (CrCl 33-74 ml/min),
+5x u těžké poruchy funkce (CrCL 4-23 ml/min) a 10x u hemodialyzovaných pacientů
+(CrCL &lt; 2 ml/min) ve srovnání se zdravými jedinci (CrCL &gt; 80 ml/min).“</p>
+<p><strong>Meronem, SPC bod 4.2:</strong> dávka podaná každých 8 hodin je 500 mg nebo 1 g podle typu
+infekce, u bronchopulmonální infekce u cystické fibrózy a akutní bakteriální meningitidy
+2 g; „Meronem se obvykle podává jako intravenózní infuze po dobu asi 15 až 30 minut“.
+Úprava dávkování při poruše funkce ledvin (tabulka bodu 4.2, dávka na základě jednotkové
+dávky 500 mg nebo 1 g nebo 2 g):</p>
+<table>
+<thead>
+<tr>
+<th>Clearance kreatininu (ml/min)</th>
+<th>Dávka</th>
+<th>Frekvence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>26–50</td>
+<td>jedna jednotková dávka</td>
+<td>každých 12 hodin</td>
+</tr>
+<tr>
+<td>10–25</td>
+<td>polovina jednotkové dávky</td>
+<td>každých 12 hodin</td>
+</tr>
+<tr>
+<td>&lt; 10</td>
+<td>polovina jednotkové dávky</td>
+<td>každých 24 hodin</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Vulmizolin (cefazolin), SPC bod 5.2:</strong> „Maximální sérové koncentrace jsou dosaženy asi
+za hodinu po intramuskulárním podání.“ Koncentrace v séru (μg/ml) po nitrosvalovém podání
+1 g: 60,1 (0,5 h), 63,8 (1 h), 54,3 (2 h), 29,3 (4 h), 13,2 (6 h) a 7,1 (8 h); „biologický
+poločas je zhruba 1,5 hodiny po i.v. podání, 2 hodiny po i.m. podání“; „Distribuční objem
+je 10-12 l.“</p>
+<p><strong>Syntophyllin (aminofylin), SPC:</strong> „1 ampule (10 ml) obsahuje aminophyllinum 240 mg
+(tj. theophyllinum 205,7 mg …)“ (bod 2; podíl teofylinu <span class="arithmatex">\(S = 205{,}7/240 = 0{,}857\)</span>);
+„Úvodní dávka je 6 mg/ kg tělesné hmotnosti přípravku Syntophyllin, pomalou intravenózní
+injekcí“ a tabulka „Udržovací dávka aminofylinu mg/kg tělesné hmotnosti“: dospělí
+nekuřáci 0,7 (1–12 h) a 0,5 (&gt; 12 h), dospělí kuřáci 1 a 0,8 (bod 4.2); „Distribuční
+objem theofylinu je průměrně 0,45 l/kg.“ a terapeutické koncentrace „hladiny theofylinu
+10-20 mg/l“ (bod 5.2). Záhlaví tabulky udržovacích dávek neuvádí jednotku času; cvičení
+hodnoty vykládá jako rychlost infúze v mg·kg⁻¹·h⁻¹ (stejně jako „1 až 1,5 mg/kg/h“
+u novorozenců v témže bodu).</p>
+<p><strong>Euphyllin CR N (teofylin), SPC bod 5.2:</strong> „Poločas rozpadu theophyllinu značně kolísá:
+7 - 9 hod u dospělých astmatiků nekuřáků bez přítomnosti současného onemocnění, 4 - 5 hod
+u kuřáků“. Cvičení používá střední hodnoty 8 h a 4,5 h.</p>
+<h3 id="spojita-simulace-v-simulinku">Spojitá simulace v Simulinku<a class="headerlink" href="#spojita-simulace-v-simulinku" title="Permanent link">&para;</a></h3>
+<p>V originálním zadání se modely realizují v nástavbě Simulink. Model jednokompartmentového
+podání obsahuje tři části (zesílení jsou v jednotkách h, mg, l):</p>
+<div class="highlight"><pre><span></span><code>  Infuse:            Constant (1) ──▶ (+) Sum ──▶ Integrator (0) ──┬──▶ c(t)
+                                      (−) Sum ◀── Gain (1) ◀───────┘
+  Bolus:             Constant1 (0) ──▶ (+) Sum1 ──▶ Integrator1 (1) ──┬──▶ c(t)
+                                       (−) Sum1 ◀── Gain1 (1) ◀───────┘
+  Opakovaná infuse:  Pulse Generator ──▶ (+) Sum2 ──▶ Integrator2 (0) ──┬──▶ c(t) ──▶ Integrator3 ──▶ Display
+                                         (−) Sum2 ◀── Gain2 (0,615) ◀───┘
+</code></pre></div>
+<p>Blok Pulse Generator má amplitudu <span class="arithmatex">\(2000/20 = 100\)</span> mg·l⁻¹·h⁻¹, periodu 8 h a šířku
+pulzu <span class="arithmatex">\((0{,}5/8) \cdot 100\)</span> % periody, tj. 0,5 h. Poznámka v modelu uvádí
+<span class="arithmatex">\(V_d = 0{,}25\)</span> l·kg⁻¹ (80 kg, 20 l), <span class="arithmatex">\(CL = 205\)</span> ml·min⁻¹ <span class="arithmatex">\(= 12{,}3\)</span> l·h⁻¹,
+<span class="arithmatex">\(k_e = CL/V_d = 0{,}615\)</span> h⁻¹ a infúzi 0,5 h á 8 h. Integrator3 integruje koncentraci;
+blok Display s popisem „Integrace po jednu periodu (t=8 hod)“ zobrazí na konci simulace
+(56 h) plochu pod křivkou za celou simulaci 0–56 h. Řešič má proměnný krok
+(VariableStepAuto), relativní toleranci <span class="arithmatex">\(10^{-3}\)</span>, největší krok 0,01 h a konec
+simulace 56 h.</p>
+<p>Model nitrosvalového podání obsahuje dva integrátory (koncentrace ve svalu s počáteční
+podmínkou <span class="arithmatex">\(10^6/(0{,}35 \cdot 80 \cdot 1000) = 35{,}71\)</span> m.j.·ml⁻¹ a koncentrace
+v plazmě s počáteční podmínkou 0) a zesílení <span class="arithmatex">\(-k_{12} = -3{,}776\)</span> a <span class="arithmatex">\(-k_e = -0{,}76\)</span> h⁻¹.
+Podle poznámky v modelu jsou parametry „stanoveny empiricky“ (komentáře u bloků Gain
+uvádějí rozsahy, ve kterých se hodnoty zkoušely). Řešič je
+ode45 s relativní tolerancí <span class="arithmatex">\(10^{-3}\)</span>, největším krokem 0,01 h a koncem simulace 8 h.</p>
+<p>V tomto cvičení se Simulink nepoužívá. Roli blokového schématu plní pravá strana modelu,
+roli integrátoru vlastní integrátor <code>integrators.py</code> (Rungeova-Kuttova metoda 4. řádu
+s krokem 0,01 h) a pro srovnání funkce <code>solve_ivp</code> z knihovny SciPy (metoda RK45, obdoba
+funkce <code>ode45</code>, s největším krokem 0,01 h jako model v Simulinku). Omezení největšího
+kroku je nutné: mezi dávkami koncentrace klesá pomalu a řešič s proměnným krokem by bez
+omezení volil dlouhé kroky a krátké infúze přeskočil
+(experiment <code>configs\experiment_reference_no_max_step.yaml</code>).</p>
+<h2 id="struktura-cviceni">Struktura cvičení<a class="headerlink" href="#struktura-cviceni" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Soubor</th>
+<th>Obsah</th>
+<th>Úkol</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>main.py</code></td>
+<td>vstupní skript: načte konfiguraci a spustí fáze cvičení</td>
+<td>–</td>
+</tr>
+<tr>
+<td><code>integrators.py</code></td>
+<td>vlastní integrátory s pevným krokem (Euler, RK2, RK4) a časová mřížka</td>
+<td>nahradit vlastním souborem z cvičení 4</td>
+</tr>
+<tr>
+<td><code>pharmacokinetics/model.py</code></td>
+<td>pravé strany modelů, analytická řešení, převod clearance, poločas, přívod opakované infúze, AUC, Batemanova rovnice</td>
+<td><code>one_compartment_rhs</code>, <code>bolus_concentration</code>, <code>infusion_concentration</code>, <code>elimination_constant</code>, <code>half_life</code>, <code>dosing_rate</code>, <code>auc_intervals</code>, <code>im_rhs</code>, <code>bateman_concentration</code>, <code>peak_time</code>; rozšiřující: <code>fit_parameters</code></td>
+</tr>
+<tr>
+<td><code>pharmacokinetics/solver.py</code></td>
+<td>simulace vlastním integrátorem a funkcí <code>solve_ivp</code> po úsecích mezi hranami dávkování, přesné řešení po úsecích</td>
+<td>–</td>
+</tr>
+<tr>
+<td><code>pharmacokinetics/app.py</code></td>
+<td>fáze cvičení (výpisy, výpočty)</td>
+<td>–</td>
+</tr>
+<tr>
+<td><code>pharmacokinetics/plotting.py</code></td>
+<td>grafy</td>
+<td>–</td>
+</tr>
+<tr>
+<td><code>pharmacokinetics/output.py</code></td>
+<td>výstupy běhu: adresář <code>output/&lt;experiment&gt;/</code> a uložení konfigurace</td>
+<td>–</td>
+</tr>
+<tr>
+<td><code>pharmacokinetics/config.py</code></td>
+<td>načtení a kontrola konfigurace</td>
+<td>–</td>
+</tr>
+<tr>
+<td><code>configs/base.yaml</code></td>
+<td>výchozí hodnoty (normované hodnoty modelu v Simulinku, Penicilin G)</td>
+<td>–</td>
+</tr>
+<tr>
+<td><code>configs/experiment_*.yaml</code></td>
+<td>experimenty: konkrétní léčiva a nastavení výpočtu; přepisují jen vybrané hodnoty</td>
+<td>–</td>
+</tr>
+<tr>
+<td><code>img/</code></td>
+<td>obrázky README a skript <code>make_figures.py</code>, který je vytvořil</td>
+<td>–</td>
+</tr>
+<tr>
+<td><code>tests/</code></td>
+<td>testy (<code>python -m pytest</code>)</td>
+<td>–</td>
+</tr>
+<tr>
+<td><code>output/</code></td>
+<td>grafy a konfigurace posledního běhu každého experimentu (vytváří <code>main.py</code>)</td>
+<td>–</td>
+</tr>
+</tbody>
+</table>
+<p>Soubor <code>integrators.py</code> je ve všech cvičeních stejný. Nejdřív ho nahraďte svým souborem
+<code>integrators.py</code> z cvičení 4 (zkopírujte celý soubor; obsahuje doplněné funkce
+<code>euler_step</code>, <code>rk2_step</code> a <code>rk4_step</code>). V tomto cvičení se v něm nic nedoplňuje; bez
+funkčního souboru skript u simulací vypíše hlášku <code>Úkol:</code>.</p>
+<p>Základní konfigurace <code>configs/base.yaml</code> má normované hodnoty modelu v Simulinku
+(<span class="arithmatex">\(k_e = 1\)</span> h⁻¹, <span class="arithmatex">\(c(0) = 1\)</span> mg·l⁻¹, <span class="arithmatex">\(k_0/V_d = 1\)</span> mg·l⁻¹·h⁻¹), které ukazují základní
+průběhy. Konkrétní léčiva jsou experimenty (soubory <code>configs\experiment_&lt;léčivo&gt;.yaml</code>).</p>
+<h2 id="ukoly">Úkoly<a class="headerlink" href="#ukoly" title="Permanent link">&para;</a></h2>
+<p>Úkoly 1–7 jsou povinné. Úkol 8 je <strong>rozšiřující (nepovinný)</strong>: dokud není doplněný, skript
+u něj vypíše hlášku <code>Úkol:</code> a povinné fáze proběhnou beze změny; jeho testy <code>pytest</code>
+označí jako <code>xfail</code>.</p>
+<p>U úkolů jsou tabulky experimentů (soubory <code>configs\experiment_*.yaml</code>). Experimenty lze
+kombinovat (např. <code>python main.py configs\experiment_meronem_1g.yaml configs\experiment_no_split.yaml</code>;
+pozdější soubor přepíše dřívější). Další hodnoty lze nastavit vlastním souborem, který
+obsahuje jen přepisované klíče, například <code>configs\muj_experiment.yaml</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="nt">intramuscular</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">k12</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3.0</span>
+<span class="w">  </span><span class="nt">ke</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.9</span>
+</code></pre></div>
+<p>Spuštění: <code>python main.py configs\muj_experiment.yaml</code>. Název souboru bez přípony je
+zároveň názvem adresáře výstupů v <code>output/</code>, smí proto obsahovat jen písmena bez
+diakritiky, číslice a znaky <code>_</code>, <code>-</code>, <code>.</code> a nesmí začínat tečkou. Jiný název souboru
+a hodnoty, se kterými výpočet nefunguje (např. krok <span class="arithmatex">\(h \le 0\)</span>, nekladná dávka, rychlostní
+konstanta nebo distribuční objem, doba infúze delší než dávkovací interval, zadaná
+clearance i rychlostní konstanta eliminace zároveň), program odmítne hláškou
+<code>Chyba konfigurace</code>. Na hodnoty, se kterými výpočet funguje, ale které se pravděpodobně
+liší od záměru (např. <span class="arithmatex">\(k_{12} = k_e\)</span>, krok, který nedělí hrany dávkování při integraci
+bez dělení na úseky), program upozorní.</p>
+<p>Zadání 1: Seznamte se s farmakokinetickými modely.</p>
+<ol>
+<li>
+<p><strong>Jednokompartmentový model (zadání 1, 2).</strong> Doplňte pravou stranu
+   jednokompartmentového modelu <code>one_compartment_rhs</code> v <code>pharmacokinetics/model.py</code>
+   (oddíl <em>Jednokompartmentový model</em>; přívod <span class="arithmatex">\(u = k_0/V_d\)</span> dostává funkce parametrem).
+   Fáze „Jednokompartmentový model: nitrožilní injekce (bolus) a infúze“ simuluje obě
+   varianty vlastním integrátorem a funkcí <code>solve_ivp</code>, vypíše největší odchylku od
+   přesného řešení a vykreslí průběhy koncentrace:</p>
+<table>
+<thead>
+<tr>
+<th>Experiment</th>
+<th>Nastavení</th>
+<th>Co sledovat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(bez argumentu, <code>base.yaml</code>)</td>
+<td>normované hodnoty, RK4, krok 0,01 h</td>
+<td>bolus: exponenciální pokles; infúze: exponenciální přiblížení k ustálené hodnotě <span class="arithmatex">\(u/k_e\)</span></td>
+</tr>
+<tr>
+<td><code>configs\experiment_method_euler.yaml</code></td>
+<td>Euler, krok 0,01 h</td>
+<td>odchylka od přesného řešení o několik řádů větší než u RK4</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p><strong>Analytická řešení (zadání 2).</strong> Doplňte analytické řešení po nitrožilní injekci
+   <code>bolus_concentration</code> a při konstantní infúzi <code>infusion_concentration</code>
+   v <code>pharmacokinetics/model.py</code> (oddíl <em>Analytická řešení</em>). Fáze vykreslí analytické
+   řešení do grafu simulace a vypíše <span class="arithmatex">\(c(1\ \text{h})\)</span>. Z analytického řešení odvoďte,
+   za jakou dobu dosáhne infúze 95 % ustálené hodnoty; fáze tento čas vypíše z doplněné
+   funkce <code>infusion_concentration</code> pro porovnání.</p>
+<p>Kombinací nitrožilní injekce a infúze lze dosáhnout terapeutické koncentrace téměř
+okamžitě: úvodní (nárazová) dávka nastaví koncentraci, udržovací infúze ji udrží
+(oddíl <em>Distribuční objem</em>). Fáze „Úvodní dávka a udržovací infúze“ to ukazuje na
+teofylinu podávaném nitrožilně jako aminofylin (Syntophyllin; oddíl <em>Léčiva
+v experimentech</em>): úvodní dávka 6 mg·kg⁻¹ v čase 0, udržovací infúze 0,7 mg·kg⁻¹·h⁻¹
+do 12 h a 0,5 mg·kg⁻¹·h⁻¹ dále (nekuřák). Koncentrace po úvodní dávce je
+<span class="arithmatex">\(c(0) = S \cdot D/V_d\)</span>, přívod <span class="arithmatex">\(u = S \cdot r/V_d\)</span>, kde <span class="arithmatex">\(S = 0{,}857\)</span> je podíl teofylinu
+v aminofylinu a <span class="arithmatex">\(r\)</span> rychlost infúze. Fáze vypíše koncentrace v časech 1, 12, 24, 48
+a 72 h a podíl času v terapeutickém rozmezí 10–20 mg·l⁻¹. Porovnejte nekuřáka
+a kuřáka a vysvětlete, proč kuřák potřebuje vyšší udržovací dávku:</p>
+<table>
+<thead>
+<tr>
+<th>Experiment</th>
+<th>Nastavení</th>
+<th>Co sledovat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>configs\experiment_theophylline.yaml</code></td>
+<td>dospělý nekuřák, <span class="arithmatex">\(t_{1/2} = 8\)</span> h</td>
+<td>koncentrace leží po celou dobu v terapeutickém rozmezí</td>
+</tr>
+<tr>
+<td><code>configs\experiment_theophylline_smoker.yaml</code></td>
+<td>dospělý kuřák, <span class="arithmatex">\(t_{1/2} = 4{,}5\)</span> h, infúze 1 a 0,8 mg·kg⁻¹·h⁻¹</td>
+<td>po snížení infúze ve 12 h koncentrace klesá a v čase 31,9 h klesne pod dolní mez rozmezí (ustálená hodnota <span class="arithmatex">\(u/k_e = 9{,}89\)</span> mg·l⁻¹)</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p><strong>Parametry léčiva Meronem (zadání 3).</strong> V databázi léčiv SÚKL (oddíl <em>Léčiva
+   v experimentech</em>) najděte farmakokinetické parametry léčiva Meronem v SPC (bod 5.2).
+   Doplňte funkci <code>elimination_constant</code>, která převede clearance z ml·min⁻¹ na l·h⁻¹
+   a vrátí <span class="arithmatex">\(k_e = CL/V_d\)</span> [h⁻¹], a funkci <code>half_life</code> (<span class="arithmatex">\(t_{1/2} = \ln 2/k_e\)</span>)
+   v <code>pharmacokinetics/model.py</code>. Fáze „Opakovaná infúze“ vypíše <span class="arithmatex">\(V_d\)</span>, <span class="arithmatex">\(k_e\)</span> a <span class="arithmatex">\(t_{1/2}\)</span>.
+   Porovnejte poločas modelu s hodnotou v SPC.</p>
+<p>Model v Simulinku má clearance 205 ml·min⁻¹. Podle SPC (bod 5.2) jde o průměrnou
+clearance při dávce 2 g; při dávce 250 mg je 287 ml·min⁻¹. Model proto pro dávku 1 g
+clearance podhodnocuje: poločas modelu je 1,13 h (SPC: přibližně 1 hodina) a <span class="arithmatex">\(AUC\)</span>
+jedné dávky <span class="arithmatex">\(81{,}3\)</span> mg·h·l⁻¹ (SPC: 62,3 μg·h·ml⁻¹ po 1000 mg).</p>
+</li>
+<li>
+<p><strong>Opakovaná infúze (zadání 4).</strong> Podle SPC sestavte model chování léčiva Meronem
+   v organismu: dávka 1 g infúzí po dobu 30 min každých 8 h (SPC bod 4.2). Doplňte funkci
+   <code>dosing_rate</code> v <code>pharmacokinetics/model.py</code>: rychlost přívodu <span class="arithmatex">\(u(t)\)</span> při opakované
+   infúzi (oddíl <em>Opakovaná infúze</em>; obdoba bloku Pulse Generator). Fáze „Opakovaná
+   infúze“ simuluje model vlastním integrátorem a funkcí <code>solve_ivp</code> (obojí po úsecích mezi
+   hranami dávkování), vypíše maximum po první dávce, koncentraci před druhou dávkou,
+   ustálený stav a kumulační faktor a vykreslí koncentraci a přívod. Simulací ověřte
+   správnost modelu: porovnejte maximum koncentrace s hodnotou <span class="arithmatex">\(C_{max}\)</span> v SPC a ověřte
+   tvrzení SPC „Při podávání opakovaných dávek po 8 hodinách nedochází u jedinců
+   s normální funkcí ledvin ke kumulaci meropenemu.“:</p>
+<table>
+<thead>
+<tr>
+<th>Experiment</th>
+<th>Nastavení</th>
+<th>Co sledovat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(bez argumentu, <code>base.yaml</code>)</td>
+<td>normované hodnoty: přívod 1 mg·l⁻¹·h⁻¹ po dobu 0,5 h á 8 h</td>
+<td>léčivo se do další dávky téměř úplně eliminuje</td>
+</tr>
+<tr>
+<td><code>configs\experiment_meronem_1g.yaml</code></td>
+<td>Meronem 1 g á 8 h (parametry modelu v Simulinku)</td>
+<td><span class="arithmatex">\(c_{max} = 43{,}0\)</span> mg·l⁻¹ (SPC: 49 μg/ml); kumulační faktor <span class="arithmatex">\(R \doteq 1{,}007\)</span></td>
+</tr>
+<tr>
+<td><code>configs\experiment_meronem_2g.yaml</code></td>
+<td>Meronem 2 g á 8 h (SPC bod 4.2: meningitida, cystická fibróza)</td>
+<td>dvojnásobné koncentrace (model je lineární); <span class="arithmatex">\(c_{max} = 86{,}1\)</span> mg·l⁻¹ (SPC: 115 μg/ml)</td>
+</tr>
+<tr>
+<td><code>configs\experiment_short_interval.yaml</code></td>
+<td>normované hodnoty, dávkovací interval 1 h</td>
+<td>kumulace: <span class="arithmatex">\(R = 1{,}58\)</span>, koncentrace v ustáleném stavu kmitá mezi 0,38 a 0,62 mg·l⁻¹</td>
+</tr>
+<tr>
+<td><code>configs\experiment_no_split.yaml</code></td>
+<td>integrace bez dělení na úseky</td>
+<td>vlastní integrátor i <code>solve_ivp</code> přes skok přívodu ztrácejí přesnost (s léčivem Meronem odchylka <span class="arithmatex">\(0{,}17\)</span> mg·l⁻¹ místo <span class="arithmatex">\(4 \cdot 10^{-10}\)</span> mg·l⁻¹)</td>
+</tr>
+<tr>
+<td><code>configs\experiment_reference_no_max_step.yaml</code></td>
+<td><code>solve_ivp</code> bez omezení kroku a bez dělení (ukázka, proč je omezení nutné)</td>
+<td>s léčivem Meronem řešič přeskočí infúze, odchylka až <span class="arithmatex">\(41{,}5\)</span> mg·l⁻¹</td>
+</tr>
+</tbody>
+</table>
+<p>Poslední dva experimenty spusťte i v kombinaci s experimentem
+<code>configs\experiment_meronem_1g.yaml</code> (uveden jako první).</p>
+</li>
+<li>
+<p><strong>Plocha pod křivkou a výpadek funkce ledvin (zadání 4, 5).</strong> Doplňte funkci
+   <code>auc_intervals</code> v <code>pharmacokinetics/model.py</code>: plochu pod křivkou lichoběžníkovou
+   metodou zvlášť pro každý celý dávkovací interval. Fáze „Opakovaná infúze“ vypíše <span class="arithmatex">\(AUC\)</span>
+   po intervalech, celkem a přesné hodnoty z bilance látky (integrál přívodu minus změna
+   koncentrace, dělený <span class="arithmatex">\(k_e\)</span>). Porovnejte <span class="arithmatex">\(AUC\)</span> intervalu v ustáleném stavu s <span class="arithmatex">\(AUC\)</span> jedné
+   dávky <span class="arithmatex">\(D/(V_d \cdot k_e)\)</span> a s hodnotou, kterou zobrazí blok Display modelu v Simulinku.</p>
+<p>Modelujte výpadek funkce ledvin (snížení renální clearance). Podle SPC (bod 5.2) se
+<span class="arithmatex">\(AUC\)</span> u středně těžké poruchy zvýší 2,4×, u těžké poruchy 5× a u hemodialyzovaných
+pacientů 10×. Při stejné dávce a stejném distribučním objemu to odpovídá clearance
+<span class="arithmatex">\(CL/2{,}4\)</span>, <span class="arithmatex">\(CL/5\)</span> a <span class="arithmatex">\(CL/10\)</span> (předpoklad modelu: <span class="arithmatex">\(V_d\)</span> se nemění). Fáze „Výpadek
+funkce ledvin“ (zapíná ji experiment s léčivem Meronem) vypíše pro každý stupeň
+poločas, ustálené koncentrace a <span class="arithmatex">\(AUC\)</span> za 24 h bez úpravy dávkování a s úpravou podle
+tabulky SPC (bod 4.2) a vykreslí oba případy. Pásma clearance kreatininu v bodech 4.2
+a 5.2 se nekryjí, přiřazení stupňů k řádkům tabulky je přibližné (stupeň 2,4× k řádku
+26–50 ml/min, 5× k řádku 10–25 ml/min, 10× k řádku &lt; 10 ml/min). Posuďte, zda
+úprava dávkování vrátí <span class="arithmatex">\(AUC\)</span> a koncentrace k hodnotám při normální funkci ledvin:</p>
+<table>
+<thead>
+<tr>
+<th>Experiment</th>
+<th>Nastavení</th>
+<th>Co sledovat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>configs\experiment_meronem_1g.yaml</code></td>
+<td>Meronem 1 g á 8 h; clearance <span class="arithmatex">\(CL/2{,}4\)</span>, <span class="arithmatex">\(CL/5\)</span>, <span class="arithmatex">\(CL/10\)</span></td>
+<td>bez úpravy dávkování <span class="arithmatex">\(AUC\)</span> za 24 h vzroste 2,4×, 5× a 10×, minimální koncentrace výrazně; s úpravou zůstane <span class="arithmatex">\(AUC\)</span> 1,6× až 1,7× vyšší</td>
+</tr>
+<tr>
+<td><code>configs\experiment_meronem_2g.yaml</code></td>
+<td>Meronem 2 g á 8 h</td>
+<td>stejné poměry, dvojnásobné koncentrace</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p><strong>Model sval → plazma (zadání 6).</strong> Realizujte dvoukompartmentový model nitrosvalového
+   podání Penicilinu G (oddíl <em>Penicilin G</em>). Doplňte pravou stranu modelu <code>im_rhs</code>
+   v <code>pharmacokinetics/model.py</code> (oddíl <em>Dvoukompartmentový model nitrosvalového podání</em>;
+   stav jsou koncentrace ve svalu a v plazmě). Fáze „Nitrosvalová injekce, model sval →
+   plazma“ simuluje model vlastním integrátorem a funkcí <code>solve_ivp</code>, porovná koncentraci
+   v plazmě v časech tabulky s rozmezím zadání (OK / MIMO), vypíše čas a hodnotu maxima,
+   poločas eliminace a <span class="arithmatex">\(AUC\)</span> a vykreslí koncentraci v plazmě (i detail od 3 h
+   v logaritmické ose) a ve svalu.
+   Výchozí hodnoty <span class="arithmatex">\(k_{12} = 2\)</span> h⁻¹ a <span class="arithmatex">\(k_e = 1\)</span> h⁻¹ v <code>configs/base.yaml</code> jsou jen
+   výchozí odhad. Vlastním souborem konfigurace (viz výše) zkusmo nalezněte konstanty
+   <span class="arithmatex">\(k_{12}\)</span> a <span class="arithmatex">\(k_e\)</span>, se kterými průběh splní tabulku, čas maxima i poločas eliminace.
+   Sledujte, jak která konstanta ovlivní čas maxima, výšku maxima a pokles koncentrace:</p>
+<table>
+<thead>
+<tr>
+<th>Experiment</th>
+<th>Nastavení</th>
+<th>Co sledovat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(bez argumentu, <code>base.yaml</code>)</td>
+<td>výchozí odhad <span class="arithmatex">\(k_{12} = 2\)</span>, <span class="arithmatex">\(k_e = 1\)</span> h⁻¹</td>
+<td>žádná hodnota tabulky není v rozmezí</td>
+</tr>
+<tr>
+<td><code>configs\experiment_penicillin_simulink.yaml</code></td>
+<td>hodnoty modelu v Simulinku <span class="arithmatex">\(k_{12} = 3{,}776\)</span>, <span class="arithmatex">\(k_e = 0{,}76\)</span> h⁻¹</td>
+<td>tabulka do 6 h vyhovuje; hodnota v 8 h, čas maxima (31,9 min) a poločas eliminace (<span class="arithmatex">\(0{,}91\)</span> h) ne</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p><strong>Batemanova rovnice a čas maxima.</strong> Doplňte funkce <code>bateman_concentration</code>
+   (koncentrace v plazmě podle Batemanovy rovnice včetně limitního tvaru pro
+   <span class="arithmatex">\(k_{12} = k_e\)</span>) a <code>peak_time</code> (čas maxima koncentrace) v <code>pharmacokinetics/model.py</code>
+   (oddíl <em>Analytická řešení</em>). Fáze nitrosvalové injekce porovná simulaci s Batemanovou
+   rovnicí a hodnoty v časech tabulky počítá z ní. Porovnejte model s naměřenými
+   koncentracemi cefazolinu po nitrosvalové injekci 1 g (Vulmizolin, SPC bod 5.2; tabulka
+   SPC má jednotlivé hodnoty, fáze proto vypíše relativní odchylku). Parametry experimentu
+   jsou odhad Batemanovy rovnice z hodnot tabulky SPC po dávce 1 g (úkol 8):</p>
+<table>
+<thead>
+<tr>
+<th>Experiment</th>
+<th>Nastavení</th>
+<th>Co sledovat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>configs\experiment_cefazolin_im.yaml</code></td>
+<td>cefazolin 1 g i.m.: <span class="arithmatex">\(V/F = 10{,}715\)</span> l, <span class="arithmatex">\(k_{12} = 2{,}3668\)</span>, <span class="arithmatex">\(k_e = 0{,}34331\)</span> h⁻¹</td>
+<td>maximum za 57,2 min (SPC: asi za hodinu), poločas eliminace 2,02 h (SPC: zhruba 2 hodiny), distribuční objem (SPC: 10–12 l)</td>
+</tr>
+</tbody>
+</table>
+<p>Objem <span class="arithmatex">\(V/F\)</span> je zdánlivý: z koncentrací v plazmě lze určit jen poměr distribučního
+objemu a biologické dostupnosti <span class="arithmatex">\(F\)</span>.</p>
+</li>
+<li>
+<p><strong>Rozšiřující úkol (nepovinný): odhad parametrů.</strong> Doplňte funkci <code>fit_parameters</code>
+   v <code>pharmacokinetics/model.py</code>: odhad parametrů <span class="arithmatex">\(c_0\)</span>, <span class="arithmatex">\(k_{12}\)</span> a <span class="arithmatex">\(k_e\)</span> Batemanovy
+   rovnice metodou nejmenších čtverců (funkce <code>scipy.optimize.least_squares</code>) s kritériem
+   <span class="arithmatex">\(\sum_i (\ln c_{model}(t_i) - \ln c_i)^2\)</span>. Logaritmické kritérium dává stejnou váhu
+   relativním odchylkám, a proto i malým koncentracím na konci průběhu. Fáze „Odhad
+   parametrů Batemanovy rovnice“ odhadne parametry ze středů rozmezí tabulky, vypíše obě
+   větve řešení (nalezenou a zaměněnou <span class="arithmatex">\(k_{12} \leftrightarrow k_e\)</span>, oddíl <em>Analytická
+   řešení</em>) s distribučním objemem a clearance a porovná odhadnutý model s tabulkou.
+   Vysvětlete, proč obě větve dávají stejnou křivku, která z nich je fyziologicky
+   věrohodná (distribuční objem Penicilinu G 0,3–0,4 l·kg⁻¹) a proč čas maxima odhadnutého
+   modelu nesplní zadání 15–30 min:</p>
+<table>
+<thead>
+<tr>
+<th>Experiment</th>
+<th>Nastavení</th>
+<th>Co sledovat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(bez argumentu, <code>base.yaml</code>)</td>
+<td>Penicilin G, středy rozmezí tabulky</td>
+<td>odhadnutý model splní všech pět hodnot tabulky i poločas eliminace; větve 0,27 a 0,12 l·kg⁻¹</td>
+</tr>
+<tr>
+<td><code>configs\experiment_cefazolin_im.yaml</code></td>
+<td>cefazolin, hodnoty SPC po dávce 1 g</td>
+<td>odhad vrátí parametry experimentu (úkol 7); větev s pomalou eliminací odpovídá distribučnímu objemu ze SPC (10,7 l)</td>
+</tr>
+</tbody>
+</table>
+<p>Funkce <code>fit_parameters</code> musí vrátit parametry v pořadí <span class="arithmatex">\(c_0\)</span>, <span class="arithmatex">\(k_{12}\)</span>, <span class="arithmatex">\(k_e\)</span>;
+s kladnými parametry počítá optimalizace nejsnáze v logaritmech parametrů.</p>
+</li>
+</ol>
+<h2 id="spusteni">Spuštění<a class="headerlink" href="#spusteni" title="Permanent link">&para;</a></h2>
+<p>Prostředí se vytvoří jednou v adresáři cvičení (Windows / PowerShell):</p>
+<div class="highlight"><pre><span></span><code><span class="n">py</span> <span class="p">-</span><span class="n">3</span><span class="p">.</span><span class="n">12</span> <span class="n">-m</span> <span class="n">venv</span> <span class="p">.</span><span class="n">venv</span>
+<span class="p">.</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span> <span class="n">-m</span> <span class="n">pip</span> <span class="n">install</span> <span class="n">-r</span> <span class="n">requirements</span><span class="p">.</span><span class="n">txt</span>
+</code></pre></div>
+<p>Spuštění cvičení a testů z adresáře cvičení:</p>
+<div class="highlight"><pre><span></span><code><span class="p">.</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span> <span class="n">main</span><span class="p">.</span><span class="n">py</span>
+<span class="p">.</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span> <span class="n">main</span><span class="p">.</span><span class="n">py</span> <span class="n">configs</span><span class="p">\</span><span class="n">experiment_meronem_1g</span><span class="p">.</span><span class="n">yaml</span>
+<span class="p">.</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span> <span class="n">-m</span> <span class="n">pytest</span>
+</code></pre></div>
+<p>Grafy se zobrazí v okně a uloží se jako PNG do adresáře <code>output/&lt;experiment&gt;/</code>: bez
+argumentu do <code>output/base/</code>, s experimentem <code>configs\experiment_meronem_1g.yaml</code> do
+<code>output/experiment_meronem_1g/</code> (název souboru bez přípony; při více souborech názvy
+spojené znakem <code>+</code>). Do téhož adresáře se uloží i <code>config.yaml</code>, tj. konfigurace, se
+kterou běh proběhl (základ sloučený s experimenty). Každý běh grafy a konfiguraci přepíše.
+Ukládání vypíná <code>plotting.save: false</code>.</p>
+<p>Meze os se určují z vykreslených průběhů. Výjimkou je průběh vlastního integrátoru, který
+diverguje: má neplatné hodnoty nebo překročí rozsah přesného řešení (analytického řešení
+nebo <code>solve_ivp</code> s omezeným krokem) o více než jeho šířku. Nastává to při nestabilním
+kroku (např. Eulerova metoda s krokem <span class="arithmatex">\(h = 2{,}5\)</span> h, kdy <span class="arithmatex">\(|1 - k_e h| &gt; 1\)</span>). Takový průběh
+meze neurčuje, v grafu je oříznutý a v legendě má poznámku „(mimo rozsah)“.</p>
+<h2 id="kontrola">Kontrola<a class="headerlink" href="#kontrola" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Dokud úkol není doplněn, skript <code>main.py</code> vypíše hlášku začínající <code>Úkol:</code> a pokračuje
+  dalšími fázemi. Bez funkčního <code>integrators.py</code> fáze simulací vypíšou hlášku jednou
+  a vykreslí řešení <code>solve_ivp</code> (fáze výpadku ledvin přesné řešení).</li>
+<li><code>python -m pytest</code> označí testy nedoplněných úkolů jako <code>xfail</code> (očekávané selhání).
+  Doplněný a správný úkol se projeví jako <code>XPASS</code>; chybné řešení jako <code>FAILED</code> s popisem
+  rozdílu. Testy, které vyžadují integrátor i model, jsou
+  v <code>tests/test_pharmacokinetics_gate.py</code>. Referencí je analytické řešení modelů
+  (<code>tests/data/reference_cv05.npz</code>).</li>
+<li>Roste-li řešení <code>solve_ivp</code> nade všechny meze (typicky chybné znaménko v pravé straně
+  modelu), výpočet se zastaví s upozorněním a fáze pokračuje.</li>
+<li>Správné výsledky pro výchozí nastavení (<code>base.yaml</code>, RK4 s krokem 0,01 h):<ul>
+<li>bolus: <span class="arithmatex">\(c(1\ \text{h}) = 0{,}367879\)</span> mg·l⁻¹, poločas eliminace <span class="arithmatex">\(0{,}6931\)</span> h,
+  <span class="arithmatex">\(AUC_{0-\infty} = 1\)</span> mg·h·l⁻¹; infúze: <span class="arithmatex">\(c(1\ \text{h}) = 0{,}632121\)</span> mg·l⁻¹,
+  95 % ustálené hodnoty v čase <span class="arithmatex">\(2{,}9957\)</span> h; RK4 se od přesného řešení
+  liší nejvýše o <span class="arithmatex">\(3 \cdot 10^{-11}\)</span> mg·l⁻¹,</li>
+<li>opakovaná infúze (normované hodnoty): <span class="arithmatex">\(AUC\)</span> po intervalech <span class="arithmatex">\(0{,}4998\)</span>; <span class="arithmatex">\(0{,}5000\)</span>;
+  <span class="arithmatex">\(0{,}5000\)</span> mg·h·l⁻¹, celkem <span class="arithmatex">\(1{,}4998\)</span> mg·h·l⁻¹,</li>
+<li>Penicilin G s výchozím odhadem <span class="arithmatex">\(k_{12} = 2\)</span>, <span class="arithmatex">\(k_e = 1\)</span> h⁻¹: maximum za 41,59 min,
+  žádná hodnota tabulky není v rozmezí,</li>
+<li>odhad parametrů (úkol 8): <span class="arithmatex">\(c_0 = 45{,}94\)</span> m.j.·ml⁻¹, <span class="arithmatex">\(k_{12} = 2{,}023\)</span> h⁻¹,
+  <span class="arithmatex">\(k_e = 0{,}8985\)</span> h⁻¹ (<span class="arithmatex">\(t_{1/2} = 0{,}7715\)</span> h, <span class="arithmatex">\(V = 21{,}77\)</span> l <span class="arithmatex">\(= 0{,}272\)</span> l·kg⁻¹,
+  <span class="arithmatex">\(CL = 19{,}56\)</span> l·h⁻¹); zaměněná větev <span class="arithmatex">\(k_{12} = 0{,}8985\)</span>, <span class="arithmatex">\(k_e = 2{,}023\)</span> h⁻¹,
+  <span class="arithmatex">\(V = 9{,}67\)</span> l <span class="arithmatex">\(= 0{,}121\)</span> l·kg⁻¹; čas maxima 43,31 min.</li>
+</ul>
+</li>
+<li>
+<p>Meronem 1 g á 8 h (<code>experiment_meronem_1g.yaml</code>): <span class="arithmatex">\(V_d = 20\)</span> l, <span class="arithmatex">\(k_e = 0{,}615\)</span> h⁻¹,
+  <span class="arithmatex">\(t_{1/2} = 1{,}1271\)</span> h; po první dávce <span class="arithmatex">\(c_{max} = 43{,}0434\)</span> mg·l⁻¹, před druhou dávkou
+  <span class="arithmatex">\(0{,}4273\)</span> mg·l⁻¹; ustálený stav <span class="arithmatex">\(c_{max,ss} = 43{,}3599\)</span> mg·l⁻¹,
+  <span class="arithmatex">\(c_{min,ss} = 0{,}4304\)</span> mg·l⁻¹, <span class="arithmatex">\(R = 1{,}00735\)</span>; <span class="arithmatex">\(AUC\)</span> po intervalech <span class="arithmatex">\(80{,}6060\)</span>;
+  <span class="arithmatex">\(81{,}2957\)</span> a dále <span class="arithmatex">\(81{,}3008\)</span> mg·h·l⁻¹, celkem 0–56 h <span class="arithmatex">\(568{,}4058\)</span> mg·h·l⁻¹ (hodnota
+  bloku Display modelu v Simulinku). Výpadek funkce ledvin (ustálený stav, mg·l⁻¹):</p>
+<table>
+<thead>
+<tr>
+<th>Clearance</th>
+<th>Bez úpravy <span class="arithmatex">\(c_{max,ss}\)</span> / <span class="arithmatex">\(c_{min,ss}\)</span></th>
+<th>S úpravou dávkování</th>
+<th><span class="arithmatex">\(c_{max,ss}\)</span> / <span class="arithmatex">\(c_{min,ss}\)</span></th>
+<th><span class="arithmatex">\(AUC\)</span>/24 h vůči normě</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(CL\)</span> (205 ml·min⁻¹)</td>
+<td>43,36 / 0,43</td>
+<td>–</td>
+<td>–</td>
+<td>1</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(CL/2{,}4\)</span></td>
+<td>53,86 / 7,88</td>
+<td>1 g á 12 h</td>
+<td>49,20 / 2,58</td>
+<td>2,4 → 1,60</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(CL/5\)</span></td>
+<td>77,44 / 30,79</td>
+<td>0,5 g á 12 h</td>
+<td>31,43 / 7,64</td>
+<td>5 → 1,67</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(CL/10\)</span></td>
+<td>126,71 / 79,89</td>
+<td>0,5 g á 24 h</td>
+<td>31,91 / 7,52</td>
+<td>10 → 1,67</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p>Teofylin (nekuřák): <span class="arithmatex">\(c(0) = 11{,}427\)</span> mg·l⁻¹; <span class="arithmatex">\(c\)</span> v 1, 12, 24, 48 a 72 h je <span class="arithmatex">\(11{,}755\)</span>;
+  <span class="arithmatex">\(13{,}986\)</span>; <span class="arithmatex">\(12{,}049\)</span>; <span class="arithmatex">\(11{,}123\)</span> a <span class="arithmatex">\(11{,}007\)</span> mg·l⁻¹, po celou dobu v terapeutickém
+  rozmezí. Kuřák: <span class="arithmatex">\(11{,}560\)</span>; <span class="arithmatex">\(12{,}216\)</span>; <span class="arithmatex">\(10{,}257\)</span>; <span class="arithmatex">\(9{,}900\)</span> a <span class="arithmatex">\(9{,}891\)</span> mg·l⁻¹,
+  v rozmezí 44 % času 0–72 h.</p>
+</li>
+<li>Penicilin G s hodnotami modelu v Simulinku (<span class="arithmatex">\(k_{12} = 3{,}776\)</span>, <span class="arithmatex">\(k_e = 0{,}76\)</span> h⁻¹):
+  <span class="arithmatex">\(c\)</span> v časech tabulky <span class="arithmatex">\(23{,}81\)</span>; <span class="arithmatex">\(19{,}89\)</span>; <span class="arithmatex">\(2{,}139\)</span>; <span class="arithmatex">\(0{,}468\)</span> a <span class="arithmatex">\(0{,}102\)</span> m.j.·ml⁻¹,
+  maximum <span class="arithmatex">\(23{,}845\)</span> m.j.·ml⁻¹ za <span class="arithmatex">\(31{,}89\)</span> min, poločas eliminace <span class="arithmatex">\(0{,}912\)</span> h. Při
+  distribučním objemu 28 l lze tabulku, čas maxima i poločas eliminace splnit současně;
+  hodnoty modelu v Simulinku je nesplní.</li>
+<li>Cefazolin (<code>experiment_cefazolin_im.yaml</code>): maximum <span class="arithmatex">\(67{,}26\)</span> μg·ml⁻¹ za 57,25 min,
+  poločas eliminace <span class="arithmatex">\(2{,}019\)</span> h, odchylky od tabulky SPC od <span class="arithmatex">\(-5{,}7\)</span> do <span class="arithmatex">\(+5{,}4\)</span> %.
+  Odhad z dávky 1 g (úkol 8): <span class="arithmatex">\(k_{12} = 2{,}367\)</span>, <span class="arithmatex">\(k_e = 0{,}3433\)</span> h⁻¹, <span class="arithmatex">\(V = 10{,}71\)</span> l.</li>
+<li><code>solve_ivp</code> počítá s tolerancemi funkce <code>ode45</code> (<code>rtol = 1e-3</code>, <code>atol = 1e-6</code>)
+  a s největším krokem 0,01 h jako model v Simulinku (<code>configs/base.yaml</code>); od přesného
+  řešení se liší nejvýše o <span class="arithmatex">\(5 \cdot 10^{-13}\)</span> mg·l⁻¹ (Meronem). Bez dělení na úseky se RK4 s krokem 0,01 h
+  liší o <span class="arithmatex">\(0{,}17\)</span> mg·l⁻¹ a <code>solve_ivp</code> o <span class="arithmatex">\(0{,}39\)</span> mg·l⁻¹; bez omezení kroku přeskočí
+  <code>solve_ivp</code> infúze (odchylka <span class="arithmatex">\(41{,}5\)</span> mg·l⁻¹).</li>
+<li><span class="arithmatex">\(AUC\)</span> lichoběžníkovou metodou se při kroku 0,01 h od přesné hodnoty liší nejvýše
+  o <span class="arithmatex">\(10^{-4}\)</span> mg·h·l⁻¹ (Meronem); přesná hodnota se počítá z bilance látky.</li>
+<li>Skript vypisuje čísla s desetinnou tečkou (formát Pythonu), grafy s desetinnou čárkou.</li>
+</ul>
+<h2 id="zdroje">Zdroje<a class="headerlink" href="#zdroje" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Prezentace cvičení 5 předmětu BPC-MBE (Farmakokinetické modely).</li>
+<li>Přednáška 7 (Farmakokinetické modely) předmětu BPC-MBE.</li>
+<li>Batemanova rovnice: <a href="https://en.wikipedia.org/wiki/Bateman_equation">Bateman equation</a>,
+  Wikipedie (odkaz z prezentace cvičení, s. 18).</li>
+<li>Databáze léčiv SÚKL (<a href="https://prehledy.sukl.cz/prehled_leciv.html">prehledy.sukl.cz</a>);
+  souhrny údajů o přípravku viz oddíl <em>Léčiva v experimentech</em> (stav k datu revize SPC
+  uvedenému v tabulce).</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Zkop\u00edrov\u00e1no do schr\u00e1nky", "clipboard.copy": "Kop\u00edrovat do schr\u00e1nky", "search.result.more.one": "1 dal\u0161\u00ed na t\u00e9to str\u00e1nce", "search.result.more.other": "# v\u00edce na t\u00e9to str\u00e1nce", "search.result.none": "Nenalezeny \u017e\u00e1dn\u00e9 dokumenty", "search.result.one": "Nalezen\u00fd dokument: 1", "search.result.other": "Nalezen\u00e9 dokumenty: #", "search.result.placeholder": "Pi\u0161te co se m\u00e1 vyhledat", "search.result.term.missing": "Chyb\u011bj\u00edc\u00ed", "select.version": "Vyberte verzi"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

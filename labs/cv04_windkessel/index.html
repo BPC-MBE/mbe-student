@@ -1,0 +1,1799 @@
+
+<!doctype html>
+<html lang="cs" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://bpc-mbe.github.io/mbe-student/labs/cv04_windkessel/">
+      
+      
+        <link rel="prev" href="../cv03_predator_prey/">
+      
+      
+        <link rel="next" href="../cv05_pharmacokinetics/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Cvičení 4: Modely kardiovaskulárního systému - BPC-MBE – Modely v biologii a epidemiologii</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#cviceni-4-modely-kardiovaskularniho-systemu" class="md-skip">
+          Přeskočit obsah
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Záhlaví">
+    <a href="../.." title="BPC-MBE – Modely v biologii a epidemiologii" class="md-header__button md-logo" aria-label="BPC-MBE – Modely v biologii a epidemiologii" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            BPC-MBE – Modely v biologii a epidemiologii
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Cvičení 4: Modely kardiovaskulárního systému
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Hledat" placeholder="Hledat" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Vyhledávání">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Vyčistit" aria-label="Vyčistit" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializace vyhledávání
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/BPC-MBE/mbe-student" title="Přejít do repozitáře" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigace" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="BPC-MBE – Modely v biologii a epidemiologii" class="md-nav__button md-logo" aria-label="BPC-MBE – Modely v biologii a epidemiologii" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    BPC-MBE – Modely v biologii a epidemiologii
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/BPC-MBE/mbe-student" title="Přejít do repozitáře" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rozcestník
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Cvičení
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cv01_cooling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 1: Ochlazování tělesa
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cv02_logistic/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 2: Modely jednodruhových populací
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cv03_predator_prey/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 3: Modely vícedruhových populací
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 4: Modely kardiovaskulárního systému
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 4: Modely kardiovaskulárního systému
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Obsah">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Obsah
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#cile-cviceni" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cíle cvičení
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#teorie" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Teorie
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Teorie">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#opakovani" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Opakování
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kardiovaskularni-system" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kardiovaskulární systém
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#hemodynamicke-parametry" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hemodynamické parametry
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analogie-mezi-fyzikalnimi-systemy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Analogie mezi fyzikálními systémy
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analogie-s-elektrickymi-obvody" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Analogie s elektrickými obvody
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#modely-windkessel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Modely Windkessel
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dvouprvkovy-model-windkessel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dvouprvkový model Windkessel
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#triprvkovy-model-windkessel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tříprvkový model Windkessel
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ctyrprvkovy-model-windkessel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Čtyřprvkový model Windkessel
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#celularni-dvoubunecny-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Celulární (dvoubuněčný) model
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#regulace-krevniho-tlaku" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Regulace krevního tlaku
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#jednotky-ve-vypoctu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Jednotky ve výpočtu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spojita-simulace-v-simulinku" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Spojitá simulace v Simulinku
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#struktura-cviceni" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Struktura cvičení
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ukoly" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Úkoly
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#spusteni" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Spuštění
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kontrola" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kontrola
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#zdroje" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Zdroje
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cv05_pharmacokinetics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 5: Farmakokinetické modely
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cv06_epidemic/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 6: Epidemiologické modely
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Obsah">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Obsah
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#cile-cviceni" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cíle cvičení
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#teorie" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Teorie
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Teorie">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#opakovani" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Opakování
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kardiovaskularni-system" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kardiovaskulární systém
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#hemodynamicke-parametry" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hemodynamické parametry
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analogie-mezi-fyzikalnimi-systemy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Analogie mezi fyzikálními systémy
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analogie-s-elektrickymi-obvody" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Analogie s elektrickými obvody
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#modely-windkessel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Modely Windkessel
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dvouprvkovy-model-windkessel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dvouprvkový model Windkessel
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#triprvkovy-model-windkessel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tříprvkový model Windkessel
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ctyrprvkovy-model-windkessel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Čtyřprvkový model Windkessel
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#celularni-dvoubunecny-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Celulární (dvoubuněčný) model
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#regulace-krevniho-tlaku" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Regulace krevního tlaku
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#jednotky-ve-vypoctu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Jednotky ve výpočtu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spojita-simulace-v-simulinku" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Spojitá simulace v Simulinku
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#struktura-cviceni" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Struktura cvičení
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ukoly" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Úkoly
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#spusteni" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Spuštění
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kontrola" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kontrola
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#zdroje" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Zdroje
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="cviceni-4-modely-kardiovaskularniho-systemu">Cvičení 4: Modely kardiovaskulárního systému<a class="headerlink" href="#cviceni-4-modely-kardiovaskularniho-systemu" title="Permanent link">&para;</a></h1>
+<p>Cvičení se zabývá modely Windkessel, které popisují tlak krve v aortě na základě analogie
+s elektrickými obvody: dvouprvkovým, tříprvkovým a čtyřprvkovým modelem. Z průtoku krve
+z levé komory se určí tepový a minutový objem a modeluje se vazodilatace a odpověď
+regulačních mechanismů. Rozšiřující (nepovinné) úkoly se zabývají vlivem zpětného toku krve
+při uzavírání aortální chlopně na tvar tlaku a celulárním (dvoubuněčným) modelem. Modely se
+simulují vlastním integrátorem z předchozích cvičení.</p>
+<h2 id="cile-cviceni">Cíle cvičení<a class="headerlink" href="#cile-cviceni" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Seznámit se s modelováním kardiovaskulárního systému na základě analogií s elektrickými
+  obvody.</li>
+<li>Odvodit rovnice dvouprvkového a tříprvkového modelu Windkessel z náhradního obvodu
+  a zapsat je jako pravou stranu diferenciální rovnice.</li>
+<li>Simulovat modely vlastním integrátorem (<code>integrators.py</code> z cvičení 1 a 2) a porovnat
+  výsledek s analytickým řešením a s funkcí <code>solve_ivp</code>.</li>
+<li>Stanovit tepový a minutový objem integrací průtoku.</li>
+<li>Modelovat vazodilataci a odpověď regulačních mechanismů.</li>
+<li>Rozšířit model o inertanci (čtyřprvkový model).</li>
+<li>Rozšiřující úkoly: modelovat zpětný tok krve při uzavírání aortální chlopně a jeho vliv
+  na tvar tlaku (dikrotický zářez); sestavit celulární (dvoubuněčný) model a porovnat tlak
+  v aortě a na periferii.</li>
+</ul>
+<h2 id="teorie">Teorie<a class="headerlink" href="#teorie" title="Permanent link">&para;</a></h2>
+<h3 id="opakovani">Opakování<a class="headerlink" href="#opakovani" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Matematický model jako nástroj k popsání reálného systému.</li>
+<li>Vícedruhové populační modely: systémy diferenciálních nebo diferenčních rovnic.</li>
+<li>Eulerova metoda může být neefektivní (nepřesná a výpočetně náročná), proto se používají
+  Rungeovy-Kuttovy metody 2. a vyšších řádů (cvičení 2 a 3).</li>
+</ul>
+<h3 id="kardiovaskularni-system">Kardiovaskulární systém<a class="headerlink" href="#kardiovaskularni-system" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Srdce, cévy (tepny, žíly, vlásečnice).</li>
+<li>Krevní oběh: velký systémový a malý plicní (a dále portální a u plodu fetální oběh).</li>
+<li>Funkce: transport kyslíku a živin, metabolitů, CO₂.</li>
+<li>V systému je udržován tlak:<ul>
+<li>malý: plicní oběh (25/5 mmHg),</li>
+<li>velký: systémový oběh (120/80 mmHg).</li>
+</ul>
+</li>
+<li>Největší tlak je ve velkých tepnách (aorta).</li>
+<li>Krevní tlak osciluje mezi hodnotami systolického a diastolického krevního tlaku.</li>
+</ul>
+<h3 id="hemodynamicke-parametry">Hemodynamické parametry<a class="headerlink" href="#hemodynamicke-parametry" title="Permanent link">&para;</a></h3>
+<ul>
+<li>
+<p>Cévy se připodobňují k trubicím, pro které platí obdoba Ohmova zákona:</p>
+<div class="arithmatex">\[Q = \frac{\Delta P}{R},\]</div>
+<p>kde <span class="arithmatex">\(\Delta P\)</span> je rozdíl tlaků na koncích trubice [mmHg], <span class="arithmatex">\(R\)</span> je průtočný odpor
+[mmHg·min·l⁻¹] a <span class="arithmatex">\(Q\)</span> je průtok kapaliny [l·min⁻¹].</p>
+</li>
+<li>
+<p>Stěna cév je pružná, zavádí se proto parametr <strong>poddajnost</strong> (angl. <em>compliance</em>):</p>
+<div class="arithmatex">\[C = \frac{\Delta V}{\Delta P},\]</div>
+<p>kde <span class="arithmatex">\(\Delta P\)</span> [mmHg] je změna tlaku vyvolávající změnu objemu <span class="arithmatex">\(\Delta V\)</span> [l] a <span class="arithmatex">\(C\)</span> je
+poddajnost [l·mmHg⁻¹].</p>
+</li>
+<li>
+<p>Interpretace: změna tlaku vyvolá změnu objemu.</p>
+</li>
+<li>Poddajnost je parametr cévního řečiště, je větší u žil než u tepen a klesá s věkem.</li>
+<li>Poddajnost je změna objemu na jednotku změny tlaku. Její převrácená hodnota
+  <span class="arithmatex">\(E = 1/C\)</span> [mmHg·l⁻¹] je <strong>elastance</strong>. Pružnost cév se v biologii (a v přednášce 6)
+  nazývá <em>elasticita</em>; poddajnost a elastance popisují tutéž vlastnost cévní stěny jako
+  navzájem převrácené veličiny.</li>
+</ul>
+<h3 id="analogie-mezi-fyzikalnimi-systemy">Analogie mezi fyzikálními systémy<a class="headerlink" href="#analogie-mezi-fyzikalnimi-systemy" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Druh systému</th>
+<th>Schematické znázornění rezistance <span class="arithmatex">\(R\)</span></th>
+<th>Veličiny definující rezistanci <span class="arithmatex">\(R\)</span></th>
+<th>Vztah definující rezistanci <span class="arithmatex">\(R\)</span></th>
+<th>Výpočet rezistance <span class="arithmatex">\(R\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a) elektrický</td>
+<td><img alt="Rezistor s napětími U1, U2 a proudem I" src="img/analogy_electric.png" /></td>
+<td><span class="arithmatex">\(U\)</span> … napětí, <span class="arithmatex">\(I\)</span> … proud</td>
+<td><span class="arithmatex">\(U_1 - U_2 = \left(\rho \frac{x}{S}\right) I\)</span></td>
+<td><span class="arithmatex">\(\rho \frac{x}{S}\)</span></td>
+</tr>
+<tr>
+<td>b) fluidický</td>
+<td><img alt="Trubice s tlaky na koncích a průtokem q" src="img/analogy_fluidic.png" /></td>
+<td><span class="arithmatex">\(p\)</span> … tlak, <span class="arithmatex">\(q\)</span> … průtok</td>
+<td><span class="arithmatex">\(p_1 - p_2 = \left(\frac{8\mu}{r^2} \frac{x}{S}\right) q\)</span></td>
+<td><span class="arithmatex">\(\frac{8\mu}{r^2} \frac{x}{S}\)</span></td>
+</tr>
+<tr>
+<td>c) tepelný</td>
+<td><img alt="Stěna s teplotami T1, T2 a tepelným tokem q" src="img/analogy_thermal.png" /></td>
+<td><span class="arithmatex">\(T\)</span> … teplota, <span class="arithmatex">\(q\)</span> … tepelný tok</td>
+<td><span class="arithmatex">\(T_1 - T_2 = \left(\frac{1}{\lambda} \frac{x}{S}\right) q\)</span></td>
+<td><span class="arithmatex">\(\frac{1}{\lambda} \frac{x}{S}\)</span></td>
+</tr>
+<tr>
+<td>d) mechanický</td>
+<td><img alt="Tlumič se silami F1, F2 a rychlostí v" src="img/analogy_mechanical.png" /></td>
+<td><span class="arithmatex">\(F\)</span> … síla, <span class="arithmatex">\(v\)</span> … rychlost</td>
+<td><span class="arithmatex">\(F_1 - F_2 = \left(\frac{1}{\mu} \frac{x}{S}\right) v\)</span></td>
+<td><span class="arithmatex">\(\frac{1}{\mu} \frac{x}{S}\)</span></td>
+</tr>
+<tr>
+<td>e) difúzní</td>
+<td><img alt="Membrána s koncentracemi c1, c2 a difúzním tokem J" src="img/analogy_diffusion.png" /></td>
+<td><span class="arithmatex">\(c\)</span> … koncentrace, <span class="arithmatex">\(J\)</span> … difúzní tok</td>
+<td><span class="arithmatex">\(c_1 - c_2 = \left(\frac{1}{D} \frac{x}{S}\right) J\)</span></td>
+<td><span class="arithmatex">\(\frac{1}{D} \frac{x}{S}\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>Piktogramy jsou nakreslené skriptem <code>img/make_figures.py</code> podle tabulky v prezentaci
+cvičení; popisky jsou převzaté beze změny.</p>
+<h3 id="analogie-s-elektrickymi-obvody">Analogie s elektrickými obvody<a class="headerlink" href="#analogie-s-elektrickymi-obvody" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Fluidická veličina</th>
+<th>Elektrická veličina</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>tlak <span class="arithmatex">\(P\)</span> [mmHg]</td>
+<td>napětí <span class="arithmatex">\(U\)</span> [V]</td>
+</tr>
+<tr>
+<td>průtok <span class="arithmatex">\(Q\)</span> [l·min⁻¹]</td>
+<td>proud <span class="arithmatex">\(I\)</span> [A]</td>
+</tr>
+<tr>
+<td>průtočný odpor <span class="arithmatex">\(R\)</span> [mmHg·min·l⁻¹]</td>
+<td>elektrický odpor <span class="arithmatex">\(R\)</span> [Ω]</td>
+</tr>
+<tr>
+<td>poddajnost <span class="arithmatex">\(C\)</span> [l·mmHg⁻¹]</td>
+<td>elektrická kapacita <span class="arithmatex">\(C\)</span> [F]</td>
+</tr>
+</tbody>
+</table>
+<p>Základní vztahy pro práci s elektrickými obvody:</p>
+<ul>
+<li>
+<p>Ohmův zákon:</p>
+<div class="arithmatex">\[R = \frac{U}{I}\]</div>
+</li>
+<li>
+<p>proud kondenzátorem:</p>
+<div class="arithmatex">\[I = C \cdot \frac{dU}{dt}\]</div>
+</li>
+<li>
+<p>1. Kirchhoffův zákon:</p>
+<div class="arithmatex">\[\sum_{k=1}^{n} I_k = 0\]</div>
+</li>
+<li>
+<p>2. Kirchhoffův zákon:</p>
+<div class="arithmatex">\[\sum_{k=1}^{n} R_k I_k = \sum_{j=1}^{m} U_{ej}\]</div>
+</li>
+</ul>
+<h3 id="modely-windkessel">Modely Windkessel<a class="headerlink" href="#modely-windkessel" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Konec 19. století: německý lékař a fyziolog O. Frank.</li>
+<li>Z němčiny: „der Wind“ – vzduch, „der Kessel“ – komora.</li>
+<li>Původní model: čerpadlo, komora, dvě trubice:<ul>
+<li>komora a vzduch v ní modelují roztažnost velkých cév (aorty),</li>
+<li>odpor v trubicích modeluje periferní cévní odpor,</li>
+<li>čerpadlo je model levé srdeční komory.</li>
+</ul>
+</li>
+<li>Přidáváním dalších prvků se model více blíží realitě.</li>
+<li>Model se řeší na základě analogie s elektrickými obvody.</li>
+</ul>
+<h3 id="dvouprvkovy-model-windkessel">Dvouprvkový model Windkessel<a class="headerlink" href="#dvouprvkovy-model-windkessel" title="Permanent link">&para;</a></h3>
+<p><img alt="Náhradní obvod dvouprvkového modelu: zdroj průtoku Q(t), kondenzátor C a odpor R paralelně" src="img/wk2_schema.png" /></p>
+<p>Analýzou modelu se získá diferenciální rovnice 1. řádu, kterou lze simulovat:</p>
+<div class="arithmatex">\[\frac{dP}{dt} = -\frac{1}{RC} \cdot P + \frac{Q}{C}.\]</div>
+<p>Parametry modelu:</p>
+<ul>
+<li><span class="arithmatex">\(R = 15\)</span> mmHg·min·l⁻¹,</li>
+<li><span class="arithmatex">\(C = 0{,}001\)</span> l·mmHg⁻¹,</li>
+<li>
+<p><span class="arithmatex">\(Q\)</span> je kladná půlvlna sinusovky s tepovou frekvencí <span class="arithmatex">\(TF = 72\)</span> min⁻¹ a amplitudou
+  <span class="arithmatex">\(Q_m = 20\)</span> l·min⁻¹:</p>
+<div class="arithmatex">\[Q(t) = \begin{cases} Q_m \sin(2\pi \cdot TF \cdot t), &amp; \sin(2\pi \cdot TF \cdot t) &gt; 0 \text{ (systola)}, \\ 0 &amp; \text{jinak (diastola)}. \end{cases}\]</div>
+</li>
+</ul>
+<p>V diastole (<span class="arithmatex">\(Q = 0\)</span>) tlak klesá exponenciálně s časovou konstantou <span class="arithmatex">\(\tau = R \cdot C\)</span>.
+Analytické řešení (pro zajímavost) je odvozené v práci, na kterou odkazuje prezentace
+cvičení: M. Catanho, M. Sinha, V. Vijayan, <em>Model of Aortic Blood Flow Using the Windkessel
+Effect</em> (<a href="https://isn.ucsd.edu/courses/beng221/problems/2012/BENG221_Project%20-%20Catanho%20Sinha%20Vijayan.pdf">PDF</a>).
+Program ho počítá pro srovnání s numerickým řešením (hotová funkce <code>linear_response</code>).</p>
+<h3 id="triprvkovy-model-windkessel">Tříprvkový model Windkessel<a class="headerlink" href="#triprvkovy-model-windkessel" title="Permanent link">&para;</a></h3>
+<p><img alt="Náhradní obvod tříprvkového modelu: zdroj průtoku Q(t), odpor R1 v sérii, kondenzátor C a odpor R paralelně" src="img/wk3_schema.png" /></p>
+<p>Analýzou modelu se opět získá diferenciální rovnice 1. řádu, kterou lze simulovat, a rovnice
+pro tlak v aortě:</p>
+<div class="arithmatex">\[\frac{dP_2}{dt} = -\frac{1}{RC} \cdot P_2 + \frac{Q}{C},\]</div>
+<div class="arithmatex">\[P = P_2 + R_1 \cdot Q.\]</div>
+<p>Parametry modelu:</p>
+<ul>
+<li><span class="arithmatex">\(R = 17\)</span> mmHg·min·l⁻¹,</li>
+<li><span class="arithmatex">\(C = 0{,}001\)</span> l·mmHg⁻¹,</li>
+<li><span class="arithmatex">\(R_1 = 0{,}75\)</span> mmHg·min·l⁻¹,</li>
+<li><span class="arithmatex">\(Q\)</span> je kladná půlvlna sinusovky s <span class="arithmatex">\(TF = 72\)</span> min⁻¹ a amplitudou <span class="arithmatex">\(Q_m = 18\)</span> l·min⁻¹.</li>
+</ul>
+<h3 id="ctyrprvkovy-model-windkessel">Čtyřprvkový model Windkessel<a class="headerlink" href="#ctyrprvkovy-model-windkessel" title="Permanent link">&para;</a></h3>
+<p>Čtyřprvkový model přidává <strong>inertanci</strong> <span class="arithmatex">\(L\)</span>, která reprezentuje setrvačnost toku krve
+(v elektrické analogii indukčnost). Inertance je zapojená paralelně s odporem <span class="arithmatex">\(R_1\)</span>
+(přednáška 6, Modely kardiovaskulárního systému; Stergiopulos et al. 1999):</p>
+<p><img alt="Náhradní obvod čtyřprvkového modelu: odpor R1 paralelně s inertancí L, za nimi kondenzátor C a odpor R paralelně" src="img/wk4_schema.png" /></p>
+<p>Odpor <span class="arithmatex">\(R_1\)</span> a inertance <span class="arithmatex">\(L\)</span> mají stejný tlakový spád
+<span class="arithmatex">\(P_1 = R_1 \cdot (Q - Q_L) = L \cdot dQ_L/dt\)</span>, kde <span class="arithmatex">\(Q_L\)</span> je průtok inertancí. Model má dvě
+stavové proměnné, <span class="arithmatex">\(P_2\)</span> a <span class="arithmatex">\(Q_L\)</span>:</p>
+<div class="arithmatex">\[\frac{dP_2}{dt} = -\frac{1}{RC} \cdot P_2 + \frac{Q}{C},\]</div>
+<div class="arithmatex">\[\frac{dQ_L}{dt} = \frac{R_1}{L} \cdot (Q - Q_L),\]</div>
+<div class="arithmatex">\[P = P_2 + R_1 \cdot (Q - Q_L).\]</div>
+<p>Parametry modelu: <span class="arithmatex">\(R = 17\)</span> mmHg·min·l⁻¹, <span class="arithmatex">\(C = 0{,}001\)</span> l·mmHg⁻¹, <span class="arithmatex">\(R_1 = 0{,}75\)</span>
+mmHg·min·l⁻¹, <span class="arithmatex">\(Q_m = 19\)</span> l·min⁻¹, <span class="arithmatex">\(TF = 72\)</span> min⁻¹ (model v Simulinku k zadání) a inertance
+<span class="arithmatex">\(L = 0{,}005\)</span> mmHg·s²·ml⁻¹ (parametr modelu pro zdravého dospělého ve věku 20 let,
+Maksuti et al. 2016), v jednotkách cvičení
+<span class="arithmatex">\(L = 0{,}005 \cdot 1000/3600 \approx 1{,}389 \cdot 10^{-3}\)</span> mmHg·min²·l⁻¹, tj.
+<span class="arithmatex">\(R_1/L = 540\)</span> min⁻¹ <span class="arithmatex">\(= 9\)</span> s⁻¹.</p>
+<h3 id="celularni-dvoubunecny-model">Celulární (dvoubuněčný) model<a class="headerlink" href="#celularni-dvoubunecny-model" title="Permanent link">&para;</a></h3>
+<p>Modely Windkessel popisují tepenné řečiště jediným kondenzátorem. Celulární model ho dělí
+na úseky (buňky): každá buňka má vlastní poddajnost a tlak a sousední buňky spojuje odpor
+a inertance. Rozšiřující úkol 8 používá dvě buňky: buňku 1 (aorta se srdcem, poddajnost
+<span class="arithmatex">\(C_1\)</span>, tlak <span class="arithmatex">\(P_1\)</span>, do ní teče průtok <span class="arithmatex">\(Q(t)\)</span> z levé komory) a buňku 2 (periferie,
+poddajnost <span class="arithmatex">\(C_2\)</span>, tlak <span class="arithmatex">\(P_2\)</span>, odtok periferním odporem <span class="arithmatex">\(R_p\)</span>). Buňky spojuje odpor
+<span class="arithmatex">\(R_{12}\)</span> v sérii s inertancí <span class="arithmatex">\(L\)</span>, průtok spojkou je <span class="arithmatex">\(Q_{12}\)</span>:</p>
+<p><img alt="Náhradní obvod dvoubuněčného modelu: zdroj průtoku Q(t) a kondenzátor C1 (buňka 1), spojka R12 a L s průtokem Q12, kondenzátor C2 a odpor Rp (buňka 2)" src="img/cell2_schema.png" /></p>
+<div class="arithmatex">\[C_1 \frac{dP_1}{dt} = Q - Q_{12},\]</div>
+<div class="arithmatex">\[L \frac{dQ_{12}}{dt} = P_1 - P_2 - R_{12} \cdot Q_{12},\]</div>
+<div class="arithmatex">\[C_2 \frac{dP_2}{dt} = Q_{12} - \frac{P_2}{R_p}.\]</div>
+<p>Řetězec lze libovolně rozšiřovat o další buňky. Pro <span class="arithmatex">\(N\)</span> buněk má buňka <span class="arithmatex">\(k\)</span> poddajnost
+<span class="arithmatex">\(C_k\)</span> a tlak <span class="arithmatex">\(P_k\)</span>, spojka buněk <span class="arithmatex">\(k\)</span> a <span class="arithmatex">\(k + 1\)</span> odpor <span class="arithmatex">\(R_{k,k+1}\)</span>, inertanci <span class="arithmatex">\(L_{k,k+1}\)</span>
+a průtok <span class="arithmatex">\(Q_{k,k+1}\)</span>:</p>
+<div class="arithmatex">\[C_k \frac{dP_k}{dt} = Q_{k-1,k} - Q_{k,k+1}, \qquad L_{k,k+1} \frac{dQ_{k,k+1}}{dt} = P_k - P_{k+1} - R_{k,k+1} \cdot Q_{k,k+1},\]</div>
+<p>kde <span class="arithmatex">\(Q_{0,1} = Q(t)\)</span> je průtok z levé komory a z poslední buňky odtéká krev periferním
+odporem, <span class="arithmatex">\(Q_{N,N+1} = P_N/R_p\)</span>. Úkol se zabývá dvěma buňkami.</p>
+<p>Parametry se odvozují ze čtyřprvkového modelu: <span class="arithmatex">\(C_1 + C_2 = C\)</span>, <span class="arithmatex">\(R_{12} = R_1\)</span>,
+<span class="arithmatex">\(R_p = R - R_1\)</span>, stejná inertance <span class="arithmatex">\(L\)</span> a stejný průtok <span class="arithmatex">\(Q(t)\)</span>. Poměr <span class="arithmatex">\(C_1 : C_2 = 0{,}6 : 0{,}4\)</span>
+je <strong>ilustrativní</strong> (není převzatý z literatury): větší část poddajnosti připadá na aortu
+a velké tepny (buňka 1). Součet odporů <span class="arithmatex">\(R_{12} + R_p = R\)</span> je stejný jako odpor
+čtyřprvkového modelu pro ustálený průtok (inertance <span class="arithmatex">\(L\)</span> v něm odpor <span class="arithmatex">\(R_1\)</span> zkratuje),
+střední tlak v aortě <span class="arithmatex">\(R \cdot MO\)</span> je proto v obou modelech stejný. Jinak dvoubuněčný model
+čtyřprvkový model neobsahuje: inertance <span class="arithmatex">\(L\)</span> je v něm zapojena v sérii s odporem <span class="arithmatex">\(R_{12}\)</span>,
+ve čtyřprvkovém modelu paralelně k odporu <span class="arithmatex">\(R_1\)</span>, a čtyřprvkový model proto není jeho
+limitním případem. Limitními případy jsou jednodušší modely. Pro <span class="arithmatex">\(L = 0\)</span> a <span class="arithmatex">\(C_1 \to 0\)</span>
+vzniká tříprvkový model (odpor <span class="arithmatex">\(R_{12}\)</span> v sérii se zdrojem průtoku, poddajnost <span class="arithmatex">\(C_2\)</span>
+a odpor <span class="arithmatex">\(R_p\)</span> paralelně). Pro <span class="arithmatex">\(L = 0\)</span> a <span class="arithmatex">\(C_2 \to 0\)</span> vzniká dvouprvkový model (poddajnost
+<span class="arithmatex">\(C_1\)</span> a odpor <span class="arithmatex">\(R_{12} + R_p\)</span>).</p>
+<h3 id="regulace-krevniho-tlaku">Regulace krevního tlaku<a class="headerlink" href="#regulace-krevniho-tlaku" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Celá řada mechanismů.</li>
+<li>Základní regulace:<ul>
+<li>zvýšená fyzická zátěž se projeví <em>vazodilatací</em>: klesne periferní cévní odpor,</li>
+<li>regulační mechanismy způsobí redistribuci minutového objemu, tzn. vzroste tepová
+  frekvence při přibližném zachování tepového objemu.</li>
+</ul>
+</li>
+<li>
+<p>Platí:</p>
+<div class="arithmatex">\[TO = \int_{T_1}^{T_2} Q(t)\, dt, \qquad MO = TO \cdot TF = \int_{0}^{60} Q(t)\, dt,\]</div>
+<p>kde <span class="arithmatex">\(TO\)</span> je tepový objem, <span class="arithmatex">\(MO\)</span> je minutový objem, <span class="arithmatex">\(TF\)</span> je tepová frekvence, <span class="arithmatex">\(T_1\)</span>
+a <span class="arithmatex">\(T_2\)</span> jsou začátky dvou po sobě jdoucích systol a <span class="arithmatex">\(Q(t)\)</span> je průběh toku krve z levé
+komory (v integrálu minutového objemu je čas v sekundách).</p>
+</li>
+<li>
+<p>V modelu trvá systola vždy polovinu periody. S rostoucí tepovou frekvencí se proto
+  zkracuje i systola a při stejné amplitudě průtoku <span class="arithmatex">\(Q_m\)</span> tepový objem klesá. Ve
+  skutečnosti se při zvýšení tepové frekvence zkracuje převážně diastola, doba vypuzování
+  krve se mění méně a tepový objem zůstává přibližně stejný. Má-li model po zvýšení
+  tepové frekvence zachovat tepový objem, je proto nutné zvýšit amplitudu průtoku.</p>
+</li>
+</ul>
+<h3 id="jednotky-ve-vypoctu">Jednotky ve výpočtu<a class="headerlink" href="#jednotky-ve-vypoctu" title="Permanent link">&para;</a></h3>
+<p>Parametry se v konfiguraci zadávají v jednotkách zadání (minuty). Simulace probíhá
+v sekundách, stejně jako model v Simulinku: program před simulací převede
+<span class="arithmatex">\(R \cdot 60\)</span> [mmHg·s·l⁻¹], <span class="arithmatex">\(Q_m/60\)</span> [l·s⁻¹], <span class="arithmatex">\(TF/60\)</span> [s⁻¹] a <span class="arithmatex">\(L \cdot 3600\)</span> [mmHg·s²·l⁻¹]
+(funkce <code>model_params</code>). Funkce modelu, které se doplňují, proto dostávají parametry
+v jednotkách s, mmHg, l; poddajnost <span class="arithmatex">\(C\)</span> se nemění. Tlak je v mmHg, průtok v grafech
+v l·min⁻¹, objem v ml.</p>
+<h3 id="spojita-simulace-v-simulinku">Spojitá simulace v Simulinku<a class="headerlink" href="#spojita-simulace-v-simulinku" title="Permanent link">&para;</a></h3>
+<p>V originálním zadání se modely realizují v nástavbě Simulink. Model k zadání obsahuje
+dvouprvkový model (body 2 a 3 zadání), dvouprvkový model se změněnými parametry (bod 4),
+tříprvkový model (bod 5) a čtyřprvkový model vedle sebe. Dvouprvkový model má tyto bloky
+a spoje (zesílení jsou v jednotkách s, mmHg, l):</p>
+<div class="highlight"><pre><span></span><code>  Sine Wave (20/60, 2·π·72/60) ──▶ Saturation (0 až 100) ──┬──▶ Gain (1/C) ──▶ (+) Sum ──▶ Integrator (0) ──┬──▶ P
+                                                           │                   (+) Sum ◀── Gain (−1/(R·C)) ◀─┘
+                                                           └──▶ Integrator1 (0) ──▶ objem V(t)
+</code></pre></div>
+<p>Blok Saturation ořízne zápornou půlvlnu sinusovky. Tříprvkový model má navíc
+<code>Q ──▶ Gain (R1) ──▶ (+) Sum5 ◀── P2</code>, výstup bloku Sum5 je tlak <span class="arithmatex">\(P\)</span>. Čtyřprvkový model má
+navíc druhý integrátor pro průtok inertancí:</p>
+<div class="highlight"><pre><span></span><code>  Q ──▶ Gain (R1/L) ──▶ (+) Sum7 ──▶ Integrator6 (0) ──┬──▶ QL
+                        (−) Sum7 ◀── Gain (R1/L) ◀──────┘
+  Q, QL ──▶ Sum1 (Q − QL) ──▶ Gain (R1) ──▶ (+) Sum2 ◀── P2;  Sum2 = P
+</code></pre></div>
+<p>Řešič modelu má proměnný krok (ode45), relativní toleranci <span class="arithmatex">\(10^{-3}\)</span>, největší krok 0,01 s
+a konec simulace 10 s. V tomto cvičení se Simulink nepoužívá. Roli blokového schématu plní
+pravá strana modelu, roli integrátoru vlastní integrátor <code>integrators.py</code>
+(Rungeova-Kuttova metoda 4. řádu s krokem 0,001 s) a pro srovnání funkce <code>solve_ivp</code>
+z knihovny SciPy (metoda RK45, obdoba funkce <code>ode45</code>, s největším krokem 0,01 s jako model
+v Simulinku). Omezení největšího kroku je nutné: průtok <span class="arithmatex">\(Q(t)\)</span> se na začátku a na konci
+systoly mění náhle (průběh má zlom), řešič s proměnným krokem by bez omezení volil
+v diastole dlouhé kroky a začátek systoly by přeskočil
+(experiment <code>configs\experiment_reference_no_max_step.yaml</code>).</p>
+<p>Integrátory v modelu v Simulinku mají počáteční podmínku 0. Přechodový děj na začátku
+simulace souvisí s nabíjením kondenzátoru (viz náhradní schéma) a s fyziologií srdečního
+cyklu nemá nic společného; odstranila by ho nenulová počáteční podmínka (poznámka v modelu
+v Simulinku, experiment <code>configs\experiment_initial_pressure.yaml</code>).</p>
+<h2 id="struktura-cviceni">Struktura cvičení<a class="headerlink" href="#struktura-cviceni" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Soubor</th>
+<th>Obsah</th>
+<th>Úkol</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>main.py</code></td>
+<td>vstupní skript: načte konfiguraci a spustí fáze cvičení</td>
+<td>–</td>
+</tr>
+<tr>
+<td><code>integrators.py</code></td>
+<td>vlastní integrátory s pevným krokem (Euler, RK2, RK4) a časová mřížka</td>
+<td>nahradit vlastním souborem z cvičení 3</td>
+</tr>
+<tr>
+<td><code>windkessel/model.py</code></td>
+<td>průtok <span class="arithmatex">\(Q(t)\)</span> (i se zpětným tokem), pravé strany modelů, tlak v aortě, objem a tepový objem</td>
+<td><code>flow_rate</code>, <code>wk2_rhs</code>, <code>wk3_pressure</code>, <code>wk4_rhs</code>, <code>wk4_pressure</code>, <code>cumulative_volume</code>, <code>stroke_volume_analytic</code>, <code>regulated_amplitude</code>; rozšiřující: <code>flow_rate_backflow</code>, <code>cell2_rhs</code></td>
+</tr>
+<tr>
+<td><code>windkessel/solver.py</code></td>
+<td>převod jednotek, popis modelů, simulace vlastním integrátorem a funkcí <code>solve_ivp</code></td>
+<td>–</td>
+</tr>
+<tr>
+<td><code>windkessel/app.py</code></td>
+<td>fáze cvičení (výpisy, výpočty)</td>
+<td>–</td>
+</tr>
+<tr>
+<td><code>windkessel/plotting.py</code></td>
+<td>grafy</td>
+<td>–</td>
+</tr>
+<tr>
+<td><code>windkessel/output.py</code></td>
+<td>výstupy běhu: adresář <code>output/&lt;experiment&gt;/</code> a uložení konfigurace</td>
+<td>–</td>
+</tr>
+<tr>
+<td><code>windkessel/config.py</code></td>
+<td>načtení a kontrola konfigurace</td>
+<td>–</td>
+</tr>
+<tr>
+<td><code>configs/base.yaml</code></td>
+<td>výchozí hodnoty podle zadání</td>
+<td>–</td>
+</tr>
+<tr>
+<td><code>configs/experiment_*.yaml</code></td>
+<td>experimenty: přepisují jen vybrané hodnoty</td>
+<td>–</td>
+</tr>
+<tr>
+<td><code>img/</code></td>
+<td>obrázky README a skript <code>make_figures.py</code>, který je vytvořil</td>
+<td>–</td>
+</tr>
+<tr>
+<td><code>tests/</code></td>
+<td>testy (<code>python -m pytest</code>)</td>
+<td>–</td>
+</tr>
+<tr>
+<td><code>output/</code></td>
+<td>grafy a konfigurace posledního běhu každého experimentu (vytváří <code>main.py</code>)</td>
+<td>–</td>
+</tr>
+</tbody>
+</table>
+<p>Soubor <code>integrators.py</code> je ve všech cvičeních stejný. Nejdřív ho nahraďte svým souborem
+<code>integrators.py</code> z cvičení 3 (zkopírujte celý soubor; obsahuje doplněné funkce
+<code>euler_step</code>, <code>rk2_step</code> a <code>rk4_step</code>). V tomto cvičení se v něm nic nedoplňuje; bez
+funkčního souboru skript u simulací vypíše hlášku <code>Úkol:</code>.</p>
+<h2 id="ukoly">Úkoly<a class="headerlink" href="#ukoly" title="Permanent link">&para;</a></h2>
+<p>Úkoly 1–6 jsou povinné. Úkoly 7 a 8 jsou <strong>rozšiřující (nepovinné)</strong>: dokud nejsou
+doplněné, skript u nich vypíše hlášku <code>Úkol:</code> a povinné fáze proběhnou beze změny; jejich
+testy <code>pytest</code> označí jako <code>xfail</code>.</p>
+<p>U úkolů jsou tabulky experimentů (soubory <code>configs\experiment_*.yaml</code>). Další hodnoty lze
+nastavit vlastním souborem, který obsahuje jen přepisované klíče, například
+<code>configs\muj_experiment.yaml</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="nt">vasodilation</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">R</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10.0</span>
+<span class="w">  </span><span class="nt">heart_rate</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">120.0</span>
+<span class="nt">wk4</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">L</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.003</span>
+</code></pre></div>
+<p>Spuštění: <code>python main.py configs\muj_experiment.yaml</code>. Název souboru bez přípony je
+zároveň názvem adresáře výstupů v <code>output/</code>, smí proto obsahovat jen písmena bez
+diakritiky, číslice a znaky <code>_</code>, <code>-</code>, <code>.</code> a nesmí začínat tečkou. Jiný název souboru
+a hodnoty, se kterými výpočet nefunguje (např. krok <span class="arithmatex">\(h \le 0\)</span>, nekladný odpor, poddajnost
+nebo tepová frekvence, záporná amplituda zpětného toku, zpětný tok delší než diastola nebo
+podíl poddajnosti <code>cellular.c1_fraction</code> mimo interval <span class="arithmatex">\((0;\ 1)\)</span>), program odmítne
+hláškou <code>Chyba konfigurace</code>. Nulovou amplitudu průtoku, záporný počáteční tlak nebo
+„vazodilataci“ se zvýšeným odporem výpočet nezastaví, program na ně upozorní.</p>
+<p>Zadání úkolu 1: Seznamte se s modelováním kardiovaskulárního systému na základě analogií
+s elektrickými obvody.</p>
+<ol>
+<li>
+<p><strong>Průtok krve.</strong> Doplňte funkci <code>flow_rate</code> ve <code>windkessel/model.py</code>: průtok <span class="arithmatex">\(Q(t)\)</span> je
+   kladná půlvlna sinusovky s amplitudou <span class="arithmatex">\(Q_m\)</span> a tepovou frekvencí <span class="arithmatex">\(TF\)</span> (oddíl
+   <em>Dvouprvkový model Windkessel</em>). Funkce musí fungovat pro čas zadaný číslem i polem.</p>
+</li>
+<li>
+<p><strong>Dvouprvkový model (úkol 1 a, b).</strong> Odvoďte rovnici dvouprvkového modelu z náhradního
+   obvodu (1. Kirchhoffův zákon pro uzel, proud kondenzátorem a Ohmův zákon) a doplňte
+   její pravou stranu <code>wk2_rhs</code> ve <code>windkessel/model.py</code>. Fáze „Dvouprvkový model
+   Windkessel“ model simuluje vlastním integrátorem a funkcí <code>solve_ivp</code> (parametry viz
+   výše), vypíše systolický, diastolický a střední tlak v poslední periodě, odchylku od
+   analytického řešení a pokles tlaku v diastole a vykreslí průtok a tlak:</p>
+<table>
+<thead>
+<tr>
+<th>Experiment</th>
+<th>Nastavení</th>
+<th>Co sledovat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(bez argumentu, <code>base.yaml</code>)</td>
+<td>RK4, krok 0,001 s</td>
+<td>tlak se během několika period ustálí mezi diastolickou a systolickou hodnotou</td>
+</tr>
+<tr>
+<td><code>configs\experiment_step_0_01.yaml</code></td>
+<td>RK4, krok 0,01 s</td>
+<td>odchylka od analytického řešení vzroste, v grafu je nepatrná</td>
+</tr>
+<tr>
+<td><code>configs\experiment_method_euler.yaml</code></td>
+<td>Euler, krok 0,001 s</td>
+<td>odchylka od analytického řešení o několik řádů větší než u RK4</td>
+</tr>
+<tr>
+<td><code>configs\experiment_reference_no_max_step.yaml</code></td>
+<td><code>solve_ivp</code> bez omezení kroku (ukázka, proč je omezení nutné)</td>
+<td>řešič přeskakuje začátky systol, tlak se odchýlí až o <span class="arithmatex">\(11\)</span> mmHg (dvouprvkový model)</td>
+</tr>
+<tr>
+<td><code>configs\experiment_initial_pressure.yaml</code></td>
+<td>nenulové počáteční podmínky</td>
+<td>bez přechodového děje na začátku simulace</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p><strong>Tepový a minutový objem (úkol 1 c).</strong> Stanovte tepový a minutový srdeční objem
+   integrací průtoku. Doplňte funkci <code>cumulative_volume</code> (objem <span class="arithmatex">\(V(t) = \int Q\, dt\)</span>
+   lichoběžníkovou metodou; v Simulinku blok Integrator za průtokem) a funkci
+   <code>stroke_volume_analytic</code>: integrál průtoku přes jednu periodu vypočtěte analyticky
+   a vyjádřete pomocí <span class="arithmatex">\(Q_m\)</span> a <span class="arithmatex">\(TF\)</span>. Fáze „Tepový a minutový objem“ vypíše tepový objem
+   <span class="arithmatex">\(TO = V(1/TF)\)</span> a minutový objem <span class="arithmatex">\(MO\)</span> (integrál průtoku přes 60 s) všech tří modelů
+   a porovná je s analytickou hodnotou; poslední řádek tabulky patří k úkolu 4.</p>
+</li>
+<li>
+<p><strong>Vazodilatace a regulace (úkol 1 d).</strong> Modelujte vazodilataci (snížením hodnoty
+   odporu <span class="arithmatex">\(R\)</span>) a sledujte, jak se změní tlak a minutový objem. Namodelujte odpověď
+   regulačních mechanismů: zvýšení tepové frekvence z <span class="arithmatex">\(TF\)</span> na <span class="arithmatex">\(TF'\)</span> a zároveň úpravu
+   amplitudy průtoku z <span class="arithmatex">\(Q_m\)</span> na <span class="arithmatex">\(Q_m'\)</span> tak, aby <span class="arithmatex">\(TO\)</span> zůstal stejný (oddíl <em>Regulace
+   krevního tlaku</em>). Ze vzorce pro tepový objem (úkol 3, <code>stroke_volume_analytic</code>)
+   odvoďte <span class="arithmatex">\(Q_m'\)</span> jako funkci <span class="arithmatex">\(Q_m\)</span>, <span class="arithmatex">\(TF\)</span> a <span class="arithmatex">\(TF'\)</span> a doplňte funkci <code>regulated_amplitude</code>
+   ve <code>windkessel/model.py</code>. Fáze „Tepový a minutový objem“ ověří výsledek numerickou
+   integrací průtoku s amplitudou <span class="arithmatex">\(Q_m'\)</span> a frekvencí <span class="arithmatex">\(TF'\)</span> (řádek <code>WK2'</code> tabulky). Fáze
+   „Vazodilatace a regulace“ simuluje dvouprvkový model v původním stavu, při vazodilataci
+   (<span class="arithmatex">\(R = 12\)</span> mmHg·min·l⁻¹) a po regulaci (<span class="arithmatex">\(TF' = 100\)</span> min⁻¹, amplituda <span class="arithmatex">\(Q_m'\)</span> z funkce
+   <code>regulated_amplitude</code>), vypíše <span class="arithmatex">\(TO\)</span>, <span class="arithmatex">\(MO\)</span> a tlaky a vykreslí průběhy tlaku. Tepový
+   objem počítá fáze numerickou integrací průtoku přes jednu periodu (funkce <code>quad</code>),
+   nezávisle na funkci <code>stroke_volume_analytic</code>.</p>
+<p>Model v Simulinku má po regulaci amplitudu <span class="arithmatex">\(25\)</span> l·min⁻¹ zvolenou empiricky. Ladí-li
+se amplituda podle středního tlaku, vyjde <span class="arithmatex">\(25\)</span> l·min⁻¹: při sníženém odporu
+<span class="arithmatex">\(R = 12\)</span> mmHg·min·l⁻¹ se obnoví střední tlak před vazodilatací,
+<span class="arithmatex">\(\bar{P} = R \cdot MO = 95{,}49\)</span> mmHg. Nezachová se tepový objem (<span class="arithmatex">\(TO\)</span> klesne na
+<span class="arithmatex">\(79{,}58\)</span> ml) ani minutový objem (vzroste z <span class="arithmatex">\(6{,}37\)</span> na <span class="arithmatex">\(7{,}96\)</span> l·min⁻¹).</p>
+<table>
+<thead>
+<tr>
+<th>Experiment</th>
+<th>Nastavení</th>
+<th>Co sledovat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(bez argumentu, <code>base.yaml</code>)</td>
+<td><span class="arithmatex">\(R = 12\)</span> mmHg·min·l⁻¹, <span class="arithmatex">\(TF' = 100\)</span> min⁻¹, <span class="arithmatex">\(Q_m'\)</span> pro stejný <span class="arithmatex">\(TO\)</span></td>
+<td>vazodilatace sníží tlak; po regulaci zůstane <span class="arithmatex">\(TO\)</span> stejný, minutový objem vzroste a tlak vzroste nad původní hodnoty</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p><strong>Tříprvkový model (úkol 1 e).</strong> Odvoďte rovnice tříprvkového modelu a doplňte funkci
+   <code>wk3_pressure</code> (tlak v aortě <span class="arithmatex">\(P\)</span> z tlaku <span class="arithmatex">\(P_2\)</span> a průtoku <span class="arithmatex">\(Q\)</span>) ve <code>windkessel/model.py</code>;
+   stavová rovnice pro <span class="arithmatex">\(P_2\)</span> je stejná jako u dvouprvkového modelu (<code>wk2_rhs</code>). Fáze
+   „Tříprvkový model Windkessel“ model simuluje a vykreslí průtok a tlaky <span class="arithmatex">\(P\)</span> a <span class="arithmatex">\(P_2\)</span>.</p>
+</li>
+<li>
+<p><strong>Čtyřprvkový model.</strong> Doplňte pravou stranu čtyřprvkového modelu <code>wk4_rhs</code> a tlak
+   v aortě <code>wk4_pressure</code> ve <code>windkessel/model.py</code>. Fáze „Čtyřprvkový model Windkessel“
+   model simuluje a vykreslí průtok a tlaky a srovná tvar tlaku v jedné periodě u všech
+   tří modelů. Sledujte tvar tlaku na konci systoly. Okna Scope modelu v Simulinku jsou
+   nazvaná „3WKS – při detailním pohledu náznak dikrotického zářezu“ a „4WKS – dikrotický
+   zářez je již jasně viditelný“. S parametry cvičení se konec systoly u tříprvkového
+   a čtyřprvkového modelu projeví zlomem průběhu (ramenem), který dikrotický zářez
+   připomíná. Průtok <span class="arithmatex">\(Q\)</span> klesá na konci systoly se směrnicí <span class="arithmatex">\(-Q_m \omega\)</span>
+   (<span class="arithmatex">\(\omega = 2\pi \cdot TF\)</span>) a v diastole je nulový, a proto derivace tlaku
+   <span class="arithmatex">\(P = P_2 + R_1 \cdot Q\)</span>, resp. <span class="arithmatex">\(P = P_2 + R_1 \cdot (Q - Q_L)\)</span>, v okamžiku konce
+   systoly skokově vzroste o <span class="arithmatex">\(R_1 Q_m \omega\)</span>: u tříprvkového modelu z <span class="arithmatex">\(-216\)</span> na <span class="arithmatex">\(-114\)</span>
+   mmHg·s⁻¹, u čtyřprvkového z <span class="arithmatex">\(-164\)</span> na <span class="arithmatex">\(-56\)</span> mmHg·s⁻¹ (skok přibližně <span class="arithmatex">\(100\)</span> mmHg·s⁻¹).
+   Pokles tlaku se náhle zpomalí, tlak však dál klesá a lokální minimum (zářez v užším
+   smyslu) nemá. Zářez s lokálním minimem vzniká krátkým zpětným tokem krve z aorty do
+   levé komory při uzavírání aortální chlopně. Průtok v modelu je nezáporný (v modelu
+   v Simulinku záporné hodnoty sinusovky ořízne blok Saturation), zpětný tok proto model
+   neobsahuje; doplňuje ho rozšiřující úkol 7. Tlak dvouprvkového modelu má na konci
+   systoly spojitou derivaci a zlom nemá:</p>
+<table>
+<thead>
+<tr>
+<th>Experiment</th>
+<th>Nastavení</th>
+<th>Co sledovat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(bez argumentu, <code>base.yaml</code>)</td>
+<td><span class="arithmatex">\(L = 0{,}005\)</span> mmHg·s²·ml⁻¹ (literatura)</td>
+<td>tvar tlaku na konci systoly</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p><strong>Rozšiřující úkol (nepovinný): zpětný tok a dikrotický zářez.</strong> Při uzavírání
+   aortální chlopně proteče krátce krev zpět z aorty do levé komory. Doplňte funkci
+   <code>flow_rate_backflow</code> ve <code>windkessel/model.py</code>: v systole je průtok stejný jako u funkce
+   <code>flow_rate</code>, po konci systoly následuje záporná půlvlna sinusovky s amplitudou <span class="arithmatex">\(Q_b\)</span>
+   a trváním <span class="arithmatex">\(d\)</span>:</p>
+<div class="arithmatex">\[Q(t) = -Q_b \sin\left(\pi \cdot \frac{\tau - T/2}{d}\right), \quad \frac{T}{2} \le \tau &lt; \frac{T}{2} + d,\]</div>
+<p>kde <span class="arithmatex">\(T = 1/TF\)</span> je perioda a <span class="arithmatex">\(\tau = t \bmod T\)</span> čas od začátku periody; jinak je
+v diastole <span class="arithmatex">\(Q = 0\)</span>. Integrací průtoku stanovte regurgitovaný objem <span class="arithmatex">\(V_b\)</span> (objem krve,
+který proteče zpět do komory) a čistý tepový objem <span class="arithmatex">\(TO - V_b\)</span>. Fáze „Zpětný tok při
+uzavírání aortální chlopně“ simuluje tříprvkový a čtyřprvkový model bez zpětného toku
+a se zpětným tokem, vypíše tepový objem, regurgitovaný objem a čistý tepový objem
+(numerická integrace průtoku funkcí <code>quad</code>), v poslední celé periodě najde po konci
+systoly lokální minimum tlaku a následné maximum (vzestup tlaku za zářezem) a vykreslí
+průtok a tlak v okolí konce systoly. Výchozí hodnoty <span class="arithmatex">\(Q_b = 5\)</span> l·min⁻¹ a <span class="arithmatex">\(d = 40\)</span> ms
+(sekce <code>backflow</code> v <code>configs/base.yaml</code>) jsou <strong>ilustrativní</strong>: jsou zvolené tak, aby byl
+zářez v grafu zřetelný, a nejde o naměřené hodnoty. Porovnejte průběh tlaku se zlomem
+z úkolu 6 a ověřte, že lokální minimum vznikne jen se zpětným tokem:</p>
+<table>
+<thead>
+<tr>
+<th>Experiment</th>
+<th>Nastavení</th>
+<th>Co sledovat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(bez argumentu, <code>base.yaml</code>)</td>
+<td><span class="arithmatex">\(Q_b = 5\)</span> l·min⁻¹, <span class="arithmatex">\(d = 40\)</span> ms</td>
+<td>zářez u tříprvkového i čtyřprvkového modelu; čistý tepový objem je o regurgitovaný objem menší</td>
+</tr>
+<tr>
+<td><code>configs\experiment_no_backflow.yaml</code></td>
+<td><span class="arithmatex">\(Q_b = 0\)</span> (bez zpětného toku)</td>
+<td>jen zlom průběhu jako v úkolu 6, lokální minimum nevznikne</td>
+</tr>
+<tr>
+<td><code>configs\experiment_backflow_strong.yaml</code></td>
+<td><span class="arithmatex">\(Q_b = 10\)</span> l·min⁻¹</td>
+<td>hlubší zářez, dvojnásobný regurgitovaný objem</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p><strong>Rozšiřující úkol (nepovinný): celulární (dvoubuněčný) model.</strong> Odvoďte rovnice
+   dvoubuněčného modelu z náhradního obvodu (oddíl <em>Celulární (dvoubuněčný) model</em>;
+   první Kirchhoffův zákon pro uzly <span class="arithmatex">\(P_1\)</span> a <span class="arithmatex">\(P_2\)</span>, tlakový spád na spojce) a doplňte pravou
+   stranu <code>cell2_rhs</code> ve <code>windkessel/model.py</code>. Fáze „Dvoubuněčný (celulární) model“
+   model simuluje s parametry odvozenými ze čtyřprvkového modelu, vypíše v poslední celé
+   periodě systolický, diastolický, pulsový (rozdíl systolického a diastolického) a střední
+   tlak v aortě (<span class="arithmatex">\(P_1\)</span>) a na periferii (<span class="arithmatex">\(P_2\)</span>) a zpoždění maxima <span class="arithmatex">\(P_2\)</span> za maximem <span class="arithmatex">\(P_1\)</span>
+   a vykreslí průtoky a tlaky v posledních dvou periodách. Vysvětlete rozdíl středních tlaků
+   pomocí odporů modelu a porovnejte tlak v aortě s čtyřprvkovým modelem:</p>
+<table>
+<thead>
+<tr>
+<th>Experiment</th>
+<th>Nastavení</th>
+<th>Co sledovat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(bez argumentu, <code>base.yaml</code>)</td>
+<td><span class="arithmatex">\(C_1 : C_2 = 0{,}6 : 0{,}4\)</span></td>
+<td>tlak na periferii se zpožďuje za tlakem v aortě; střední tlak na periferii je o <span class="arithmatex">\(R_{12} \cdot MO\)</span> nižší</td>
+</tr>
+<tr>
+<td><code>configs\experiment_cell_compliance.yaml</code></td>
+<td><span class="arithmatex">\(C_1 : C_2 = 0{,}3 : 0{,}7\)</span></td>
+<td>větší zpoždění maxima tlaku na periferii, střední tlaky beze změny</td>
+</tr>
+</tbody>
+</table>
+</li>
+</ol>
+<h2 id="spusteni">Spuštění<a class="headerlink" href="#spusteni" title="Permanent link">&para;</a></h2>
+<p>Prostředí se vytvoří jednou v adresáři cvičení (Windows / PowerShell):</p>
+<div class="highlight"><pre><span></span><code><span class="n">py</span> <span class="p">-</span><span class="n">3</span><span class="p">.</span><span class="n">12</span> <span class="n">-m</span> <span class="n">venv</span> <span class="p">.</span><span class="n">venv</span>
+<span class="p">.</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span> <span class="n">-m</span> <span class="n">pip</span> <span class="n">install</span> <span class="n">-r</span> <span class="n">requirements</span><span class="p">.</span><span class="n">txt</span>
+</code></pre></div>
+<p>Spuštění cvičení a testů z adresáře cvičení:</p>
+<div class="highlight"><pre><span></span><code><span class="p">.</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span> <span class="n">main</span><span class="p">.</span><span class="n">py</span>
+<span class="p">.</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span> <span class="n">main</span><span class="p">.</span><span class="n">py</span> <span class="n">configs</span><span class="p">\</span><span class="n">experiment_backflow_strong</span><span class="p">.</span><span class="n">yaml</span>
+<span class="p">.</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span> <span class="n">-m</span> <span class="n">pytest</span>
+</code></pre></div>
+<p>Grafy se zobrazí v okně a uloží se jako PNG do adresáře <code>output/&lt;experiment&gt;/</code>: bez
+argumentu do <code>output/base/</code>, s experimentem <code>configs\experiment_backflow_strong.yaml</code> do
+<code>output/experiment_backflow_strong/</code> (název souboru bez přípony). Do téhož adresáře se uloží
+i <code>config.yaml</code>, tj. konfigurace, se kterou běh proběhl (základ sloučený s experimentem).
+Každý běh grafy a konfiguraci přepíše. Ukládání vypíná <code>plotting.save: false</code>.</p>
+<p>Meze os se určují z vykreslených průběhů. Výjimkou je průběh vlastního integrátoru, který
+diverguje: má neplatné hodnoty nebo překročí rozsah přesného řešení <code>solve_ivp</code> (s omezeným
+krokem) o více než celou jeho šířku. Takový průběh meze neurčuje, v grafu je oříznutý
+a v legendě má poznámku „(mimo rozsah)“. Nastává to při nestabilním kroku (např. Eulerova
+metoda s krokem <span class="arithmatex">\(h = 0{,}015\)</span> s u dvoubuněčného modelu). Odchylka stabilní, avšak nepřesné
+metody (např. průtok spojkou <span class="arithmatex">\(Q_{12}\)</span> dvoubuněčného modelu při Eulerově metodě s krokem
+<span class="arithmatex">\(h = 0{,}005\)</span> s) se zobrazí celá.</p>
+<h2 id="kontrola">Kontrola<a class="headerlink" href="#kontrola" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Dokud úkol není doplněn, skript <code>main.py</code> vypíše hlášku začínající <code>Úkol:</code> a pokračuje
+  dalšími fázemi. Bez funkčního <code>integrators.py</code> fáze modelů vypíšou hlášku jednou
+  a vykreslí řešení <code>solve_ivp</code>.</li>
+<li><code>python -m pytest</code> označí testy nedoplněných úkolů jako <code>xfail</code> (očekávané selhání).
+  Doplněný a správný úkol se projeví jako <code>XPASS</code>; chybné řešení jako <code>FAILED</code> s popisem
+  rozdílu. Testy, které vyžadují integrátor i model, jsou v
+  <code>tests/test_windkessel_gate.py</code>. Referencí je analytické řešení modelů
+  (<code>tests/data/reference_cv04.npz</code>).</li>
+<li>Funkce <code>cumulative_volume</code>, která nevrátí objem v každém čase (např. jen celkový
+  integrál), ohlásí fáze hláškou <code>Úkol:</code> s návodem. Roste-li řešení <code>solve_ivp</code> nade
+  všechny meze (typicky chybné znaménko v pravé straně modelu), výpočet se zastaví
+  s upozorněním a fáze pokračuje.</li>
+<li>Střední tlak je integrál tlaku přes poslední periodu <span class="arithmatex">\([t_{end} - T;\ t_{end}]\)</span> dělený
+  periodou <span class="arithmatex">\(T\)</span> a na kroku výstupu téměř nezávisí. Systolický a diastolický tlak jsou
+  největší a nejmenší hodnota v časech výstupu; s krokem 0,01 s se proto mohou lišit
+  o setiny mmHg.</li>
+<li>Správné výsledky pro výchozí nastavení (tlaky v poslední periodě do 10 s):<ul>
+<li>dvouprvkový model: systolický tlak <span class="arithmatex">\(120{,}29\)</span> mmHg, diastolický <span class="arithmatex">\(72{,}19\)</span> mmHg,
+  střední <span class="arithmatex">\(95{,}49\)</span> mmHg; časová konstanta <span class="arithmatex">\(\tau = R \cdot C = 0{,}9\)</span> s; RK4 s krokem
+  0,001 s se od analytického řešení liší nejvýše o <span class="arithmatex">\(2 \cdot 10^{-8}\)</span> mmHg,</li>
+<li>tepový objem <span class="arithmatex">\(TO = 88{,}42\)</span> ml a minutový objem <span class="arithmatex">\(MO = 6{,}366\)</span> l·min⁻¹
+  (dvouprvkový model); <span class="arithmatex">\(79{,}58\)</span> ml a <span class="arithmatex">\(5{,}730\)</span> l·min⁻¹ (tříprvkový model);
+  <span class="arithmatex">\(84{,}00\)</span> ml a <span class="arithmatex">\(6{,}048\)</span> l·min⁻¹ (čtyřprvkový model),</li>
+<li>vazodilatace (<span class="arithmatex">\(R = 12\)</span>): systolický <span class="arithmatex">\(101{,}21\)</span> mmHg, diastolický <span class="arithmatex">\(53{,}44\)</span> mmHg,
+  střední <span class="arithmatex">\(76{,}39\)</span> mmHg; regulace (<span class="arithmatex">\(TF' = 100\)</span> min⁻¹, <span class="arithmatex">\(Q_m' = 27{,}78\)</span> l·min⁻¹,
+  <span class="arithmatex">\(TO = 88{,}42\)</span> ml, <span class="arithmatex">\(MO = 8{,}842\)</span> l·min⁻¹): systolický <span class="arithmatex">\(130{,}89\)</span> mmHg,
+  diastolický <span class="arithmatex">\(82{,}67\)</span> mmHg, střední <span class="arithmatex">\(106{,}10\)</span> mmHg,</li>
+<li>tříprvkový model: systolický <span class="arithmatex">\(126{,}83\)</span> mmHg, diastolický <span class="arithmatex">\(77{,}54\)</span> mmHg,</li>
+<li>čtyřprvkový model: systolický <span class="arithmatex">\(122{,}81\)</span> mmHg, diastolický <span class="arithmatex">\(81{,}68\)</span> mmHg,</li>
+<li>zpětný tok (rozšiřující úkol 7, <span class="arithmatex">\(Q_b = 5\)</span> l·min⁻¹, <span class="arithmatex">\(d = 40\)</span> ms): regurgitovaný
+  objem <span class="arithmatex">\(V_b = 2{,}12\)</span> ml, čistý tepový objem <span class="arithmatex">\(77{,}46\)</span> ml (tříprvkový model)
+  a <span class="arithmatex">\(81{,}88\)</span> ml (čtyřprvkový model). V poslední celé periodě má tlak tříprvkového
+  modelu minimum <span class="arithmatex">\(107{,}14\)</span> mmHg <span class="arithmatex">\(28{,}1\)</span> ms po konci systoly a maximum <span class="arithmatex">\(108{,}45\)</span> mmHg
+  na konci zpětného toku (<span class="arithmatex">\(40\)</span> ms), vzestup <span class="arithmatex">\(1{,}31\)</span> mmHg; tlak čtyřprvkového modelu
+  minimum <span class="arithmatex">\(108{,}39\)</span> mmHg za <span class="arithmatex">\(25{,}1\)</span> ms a maximum <span class="arithmatex">\(110{,}40\)</span> mmHg, vzestup <span class="arithmatex">\(2{,}01\)</span> mmHg
+  (přesné řešení).
+  RK4 s krokem 0,001 s vypíše vzestup <span class="arithmatex">\(1{,}25\)</span> a <span class="arithmatex">\(1{,}96\)</span> mmHg: maximum leží přesně
+  na konci zpětného toku, kde má průtok zlom, a tento čas na mřížce výstupu neleží,</li>
+<li>dvoubuněčný model (rozšiřující úkol 8): tlak v aortě <span class="arithmatex">\(P_1\)</span> systolický <span class="arithmatex">\(126{,}26\)</span> mmHg,
+  diastolický <span class="arithmatex">\(79{,}49\)</span> mmHg, pulsový tlak <span class="arithmatex">\(46{,}77\)</span> mmHg, střední <span class="arithmatex">\(102{,}81\)</span> mmHg; tlak
+  na periferii <span class="arithmatex">\(P_2\)</span> systolický <span class="arithmatex">\(123{,}67\)</span> mmHg, diastolický <span class="arithmatex">\(74{,}83\)</span> mmHg, pulsový tlak
+  <span class="arithmatex">\(48{,}83\)</span> mmHg, střední <span class="arithmatex">\(98{,}27\)</span> mmHg; maximum <span class="arithmatex">\(P_2\)</span> nastane <span class="arithmatex">\(33\)</span> ms po maximu <span class="arithmatex">\(P_1\)</span>
+  (RK4 s krokem 0,001 s, výstup po 1 ms; přesné řešení <span class="arithmatex">\(33{,}6\)</span> ms). Rozdíl středních
+  tlaků je <span class="arithmatex">\(R_{12} \cdot MO = 4{,}54\)</span> mmHg.</li>
+</ul>
+</li>
+<li><code>solve_ivp</code> počítá s tolerancemi funkce <code>ode45</code> (<code>rtol = 1e-3</code>, <code>atol = 1e-6</code>)
+  a s největším krokem 0,01 s jako model v Simulinku (<code>configs/base.yaml</code>); od analytického
+  řešení se liší nejvýše o <span class="arithmatex">\(0{,}006\)</span> mmHg. Omezení kroku je nutné kvůli zlomům průtoku
+  na začátku a na konci systoly; bez něj (<code>experiment_reference_no_max_step.yaml</code>) se liší
+  až o <span class="arithmatex">\(11\)</span> mmHg (dvouprvkový model), <span class="arithmatex">\(9{,}5\)</span> mmHg (tříprvkový) a <span class="arithmatex">\(0{,}59\)</span> mmHg
+  (čtyřprvkový).</li>
+<li>Skript vypisuje čísla s desetinnou tečkou (formát Pythonu), grafy s desetinnou čárkou.</li>
+</ul>
+<h2 id="zdroje">Zdroje<a class="headerlink" href="#zdroje" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Prezentace cvičení 4 předmětu BPC-MBE (Modely kardiovaskulárního systému).</li>
+<li>Přednáška 3 (Matematické a počítačové modely) a přednáška 6 (Modely kardiovaskulárního
+  systému) předmětu BPC-MBE.</li>
+<li>M. Catanho, M. Sinha, V. Vijayan: Model of Aortic Blood Flow Using the Windkessel Effect.
+  Semestrální projekt předmětu BENG 221, University of California, San Diego, 2012
+  (<a href="https://isn.ucsd.edu/courses/beng221/problems/2012/BENG221_Project%20-%20Catanho%20Sinha%20Vijayan.pdf">PDF</a>); analytické řešení dvouprvkového modelu, odkaz z prezentace cvičení, s. 10.</li>
+<li>N. Stergiopulos, B. E. Westerhof, N. Westerhof: Total arterial inertance as the fourth
+  element of the windkessel model. <em>American Journal of Physiology – Heart and
+  Circulatory Physiology</em> 276(1), 1999, H81–H88. <a href="https://doi.org/10.1152/ajpheart.1999.276.1.H81">doi:10.1152/ajpheart.1999.276.1.H81</a>
+  (zapojení čtyřprvkového modelu s inertancí paralelně k odporu).</li>
+<li>E. Maksuti, N. Westerhof, B. E. Westerhof, M. Broomé, N. Stergiopulos: Contribution of
+  the Arterial System and the Heart to Blood Pressure during Normal Aging – A Simulation
+  Study. <em>PLOS ONE</em> 11(6), 2016, e0157493.
+  <a href="https://doi.org/10.1371/journal.pone.0157493">doi:10.1371/journal.pone.0157493</a>
+  (hodnota inertance <span class="arithmatex">\(L = 0{,}005\)</span> mmHg·s²·ml⁻¹).</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Zkop\u00edrov\u00e1no do schr\u00e1nky", "clipboard.copy": "Kop\u00edrovat do schr\u00e1nky", "search.result.more.one": "1 dal\u0161\u00ed na t\u00e9to str\u00e1nce", "search.result.more.other": "# v\u00edce na t\u00e9to str\u00e1nce", "search.result.none": "Nenalezeny \u017e\u00e1dn\u00e9 dokumenty", "search.result.one": "Nalezen\u00fd dokument: 1", "search.result.other": "Nalezen\u00e9 dokumenty: #", "search.result.placeholder": "Pi\u0161te co se m\u00e1 vyhledat", "search.result.term.missing": "Chyb\u011bj\u00edc\u00ed", "select.version": "Vyberte verzi"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

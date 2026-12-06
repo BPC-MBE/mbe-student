@@ -1,0 +1,6 @@
+# Experiment: počáteční populace P(0) = 0,3 (počáteční podmínka bloku Integrator
+# v mbe_cv02_simulink_2025.slx: [0,1 0,3 0,6 1,6]; zadání f).
+# Spuštění: python main.py configs/experiment_initial_0_3.yaml
+
+model:
+  P0: 0.3             # počáteční populace P(0) [–]

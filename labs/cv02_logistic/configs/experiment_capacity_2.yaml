@@ -1,0 +1,6 @@
+# Experiment: kapacita prostředí K = 2 (blok Gain 1/K v mbe_cv02_simulink_2025.slx,
+# varianty v komentáři 1/1, 1/2, 1/5).
+# Spuštění: python main.py configs/experiment_capacity_2.yaml
+
+model:
+  K: 2.0              # kapacita prostředí [–]

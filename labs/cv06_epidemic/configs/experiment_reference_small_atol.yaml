@@ -1,0 +1,10 @@
+# Experiment: solve_ivp bez omezení největšího kroku (jako experiment_reference_no_max_step),
+# ale s absolutní tolerancí 1e-25 osoby, tedy menší než nejmenší počet nakažených v modelu
+# SIRS se sezónním přenosem (asi 6e-21 osoby). Řešič pak kontroluje chybu i v propadech mezi
+# epidemiemi a řešení zůstane kladné. Kroky řešiče jsou ale dlouhé, takže roční maxima I
+# se od řešení s max_step 0,1 dne liší až o 1,2 osoby.
+# Spuštění: python main.py configs/experiment_reference_small_atol.yaml
+
+reference:
+  atol: 1.0e-25       # absolutní tolerance [osoby]
+  max_step: 0.0       # největší krok [den]; 0 = bez omezení

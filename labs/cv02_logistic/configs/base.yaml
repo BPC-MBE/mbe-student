@@ -1,0 +1,55 @@
+# Konfigurace cvičení 2: logistický model populace (výchozí hodnoty podle zadání).
+# Experimenty přepisují jen vybrané hodnoty: python main.py configs/experiment_<název>.yaml
+
+model:                # prezentace cvičení 2, s. 10 a 18; mbe_cv02_logisticky_2026.m
+  P0: 0.1             # počáteční populace P(0) [–] (normalizovaná hodnota, P0)
+  r: 1.0              # rychlostní konstanta růstu [roky^-1] (r)
+  K: 1.0              # kapacita prostředí [–] (K = 1: normalizované hodnoty P, zadání f)
+
+capacity:             # proměnná kapacita K(t) = amplitude·sin(2π·frequency·t) + bias (zadání g)
+  amplitude: 0.5      # amplituda [–] (zadání s. 18: 0,5; mbe_cv02_logisticky_2026.m: K2)
+  frequency: 0.5      # frekvence [roky^-1] (zadání s. 18: 0,5)
+  bias: 1.0           # střední hodnota [–] (zadání s. 18: 1)
+
+time:
+  t_end: 10.0         # konec simulace [roky] (mbe_cv02_logisticky_2026.m: tmax)
+
+solver:               # vlastní integrátor (integrators.py, continuity gate)
+  methods: [euler, rk2, rk4]  # srovnávané metody (euler | rk2 | rk4), srovnani.m: Euler, RK2, RK4
+  h: 0.1              # krok [roky] (mbe_cv02_logisticky_2026.m: deltaT; srovnani.m má 0,2,
+                      # viz experiment_step_0_2.yaml); libovolný kladný
+
+# Model v Simulinku (mbe_cv02_simulink_2025.slx) má řešič VariableStepAuto, RelTol 1e-3,
+# AbsTol auto, MaxStep 0,01, StopTime 10. Bloky: (a) logistický model: Integrator „P“
+# (počáteční podmínka [0,1 0,3 0,6 1,6], tj. čtyři průběhy najednou), Gain 1/K = 1
+# (varianty v komentáři 1/1, 1/2, 1/5), Constant 1, Sum (−P/K + 1), Gain r = 1 (varianty
+# 1, 2, 5 a −1, 0, 1), Product → dP/dt; (b) proměnná kapacita: Sine Wave (Amplitude 0,5,
+# Bias 1, Frequency 2π·0,5 rad/s) = K(t), Divide P/K(t), Constant 1, Sum, Product, Gain 1,
+# Integrator „P“ (počáteční podmínka 0,1). Varianty jsou experimenty experiment_*.yaml;
+# spojitou simulaci zde provádí solve_ivp níže.
+reference:            # solve_ivp, obdoba ode45 (mbe_cv02_srovnani_numerickych_metod_2026.m);
+                      # testy proti přesnému řešení nastavují vlastní, přísnější toleranci
+  method: RK45        # RK45 | RK23 | DOP853 | Radau | BDF | LSODA
+  rtol: 1.0e-3        # relativní tolerance (výchozí hodnota ode45 i solve_ivp)
+  atol: 1.0e-6        # absolutní tolerance [–] (výchozí hodnota ode45 i solve_ivp)
+  max_step: 0.0       # největší krok [roky]; 0 = bez omezení (jako ode45 ve srovnani.m),
+                      # Simulink MaxStep 0,01 viz experiment_simulink_solver.yaml
+
+analytical:
+  h_plot: 0.01        # krok mřížky pro vykreslení analytického řešení [roky] (t_ana v MATLABu)
+
+output:
+  table_rows: 11      # počet řádků tabulky srovnání metod vypsaných do terminálu
+
+plotting:
+  figsize: [9.0, 5.5] # velikost grafu [palce]
+  font_size: 12       # velikost písma popisků [pt]
+  colors:             # barvy jako v MATLABu: 'rx', 'gx', 'mx', 'b', 'co'
+    euler: red
+    rk2: green
+    rk4: magenta
+    analytical: blue
+    capacity: blue
+    reference: cyan
+  save: true          # uložit grafy (PNG) a použitou konfiguraci do output/<experiment>/
+  dpi: 150            # rozlišení uložených grafů [bodů na palec]

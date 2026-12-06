@@ -1,0 +1,28 @@
+# Experiment: cefazolin po nitrosvalové injekci 1 g (Vulmizolin 1,0 g, SÚKL 0201969,
+# revize SPC 9. 6. 2026, bod 5.2). Tabulka SPC: sérové koncentrace (μg/ml) po i.m. podání
+# 1 g v 0,5/1/2/4/6/8 h: 60,1 / 63,8 / 54,3 / 29,3 / 13,2 / 7,1. SPC 5.2 dále: maximální
+# sérové koncentrace „asi za hodinu po intramuskulárním podání“, biologický poločas „zhruba
+# 1,5 hodiny po i.v. podání, 2 hodiny po i.m. podání“, distribuční objem 10–12 l.
+# Parametry modelu jsou odhad Batemanovy rovnice z hodnot tabulky SPC po dávce 1 g
+# (logaritmické kritérium, docs/wp_log/WP-3.5/verify_cv05.py): V/F = 10,715 l,
+# k12 = 2,3668 h^-1, ke = 0,34331 h^-1; fáze odhadu parametrů (úkol 8) je z týchž dat
+# odhadne znovu. Objem V/F je zdánlivý (F = biologická dostupnost; odhad určí jen poměr V/F).
+# Spuštění: python main.py configs/experiment_cefazolin_im.yaml
+
+intramuscular:
+  name: cefazolin 1 g i.m.
+  dose: 1.0e+6          # dávka [μg] = 1 g
+  unit: μg              # koncentrace v μg/ml (= mg/l)
+  weight: 80.0          # hmotnost [kg] (jen pro výpis objemu na kg)
+  volume: 10.715        # zdánlivý distribuční objem V/F [l]
+  k12: 2.3668           # přestup sval → plazma (absorpce) [h^-1]
+  ke: 0.34331           # eliminace [h^-1]
+  t_end: 8.0
+  table_t: [0.5, 1.0, 2.0, 4.0, 6.0, 8.0]
+  table_low: [60.1, 63.8, 54.3, 29.3, 13.2, 7.1]   # naměřené hodnoty (SPC 5.2, 1 g i.m.)
+  table_high: [60.1, 63.8, 54.3, 29.3, 13.2, 7.1]
+  peak_time_range: [1.0, 1.0]   # „asi za hodinu“ (vypíše se odchylka)
+  half_life_range: [2.0, 2.0]   # „zhruba 2 hodiny po i.m. podání“
+
+fit:
+  initial: [100.0, 2.0, 0.5]    # počáteční odhad [c0 [μg/ml], k12 [h^-1], ke [h^-1]]

@@ -1,0 +1,7 @@
+# Experiment: model SIRS s imunitou trvající 365 dní místo 90 dní (b = 1/365 den^-1).
+# Endemický stav má méně nakažených (I* = b·(N − a/r)/(a + b)) a tlumené oscilace jsou
+# pomalejší.
+# Spuštění: python main.py configs/experiment_long_immunity.yaml
+
+sirs:
+  immunity_days: 365.0  # doba trvání imunity B [den]

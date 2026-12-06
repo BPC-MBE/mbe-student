@@ -1,0 +1,1620 @@
+
+<!doctype html>
+<html lang="cs" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://bpc-mbe.github.io/mbe-student/labs/cv06_epidemic/">
+      
+      
+        <link rel="prev" href="../cv05_pharmacokinetics/">
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Cvičení 6: Epidemiologické modely - BPC-MBE – Modely v biologii a epidemiologii</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#cviceni-6-epidemiologicke-modely" class="md-skip">
+          Přeskočit obsah
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Záhlaví">
+    <a href="../.." title="BPC-MBE – Modely v biologii a epidemiologii" class="md-header__button md-logo" aria-label="BPC-MBE – Modely v biologii a epidemiologii" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            BPC-MBE – Modely v biologii a epidemiologii
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Cvičení 6: Epidemiologické modely
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Hledat" placeholder="Hledat" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Vyhledávání">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Vyčistit" aria-label="Vyčistit" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializace vyhledávání
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/BPC-MBE/mbe-student" title="Přejít do repozitáře" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigace" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="BPC-MBE – Modely v biologii a epidemiologii" class="md-nav__button md-logo" aria-label="BPC-MBE – Modely v biologii a epidemiologii" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    BPC-MBE – Modely v biologii a epidemiologii
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/BPC-MBE/mbe-student" title="Přejít do repozitáře" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rozcestník
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Cvičení
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cv01_cooling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 1: Ochlazování tělesa
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cv02_logistic/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 2: Modely jednodruhových populací
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cv03_predator_prey/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 3: Modely vícedruhových populací
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cv04_windkessel/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 4: Modely kardiovaskulárního systému
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cv05_pharmacokinetics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 5: Farmakokinetické modely
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 6: Epidemiologické modely
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení 6: Epidemiologické modely
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Obsah">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Obsah
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#cile-cviceni" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cíle cvičení
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#teorie" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Teorie
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Teorie">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#epidemiologie" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Epidemiologie
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#model-sir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Model SIR
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rovnovazne-stavy-a-reprodukcni-cislo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rovnovážné stavy a reprodukční číslo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#model-sirs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Model SIRS
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sezonni-vyskyt-epidemie" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sezónní výskyt epidemie
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#model-seirs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Model SEIRS
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#jednotky-ve-vypoctu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Jednotky ve výpočtu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spojita-simulace-v-simulinku" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Spojitá simulace v Simulinku
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#struktura-cviceni" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Struktura cvičení
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ukoly" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Úkoly
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#spusteni" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Spuštění
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kontrola" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kontrola
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#zdroje" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Zdroje
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Obsah">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Obsah
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#cile-cviceni" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cíle cvičení
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#teorie" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Teorie
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Teorie">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#epidemiologie" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Epidemiologie
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#model-sir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Model SIR
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rovnovazne-stavy-a-reprodukcni-cislo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rovnovážné stavy a reprodukční číslo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#model-sirs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Model SIRS
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sezonni-vyskyt-epidemie" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sezónní výskyt epidemie
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#model-seirs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Model SEIRS
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#jednotky-ve-vypoctu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Jednotky ve výpočtu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spojita-simulace-v-simulinku" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Spojitá simulace v Simulinku
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#struktura-cviceni" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Struktura cvičení
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ukoly" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Úkoly
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#spusteni" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Spuštění
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kontrola" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kontrola
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#zdroje" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Zdroje
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="cviceni-6-epidemiologicke-modely">Cvičení 6: Epidemiologické modely<a class="headerlink" href="#cviceni-6-epidemiologicke-modely" title="Permanent link">&para;</a></h1>
+<p>Cvičení se zabývá kompartmentovými modely šíření infekčního onemocnění v populaci: modelem
+SIR, jeho rozšířením o ztrátu imunity (model SIRS), modelem SIRS se sezónně proměnným
+přenosem nákazy a modelem SEIRS s inkubační dobou. Určí se rovnovážné stavy, prahová
+hodnota a reprodukční čísla. Rozšiřující (nepovinný) úkol modeluje šíření nákazy mezi
+třemi městy celulárním automatem. Modely se simulují vlastním integrátorem z předchozích
+cvičení.</p>
+<h2 id="cile-cviceni">Cíle cvičení<a class="headerlink" href="#cile-cviceni" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Seznámit se se základními pojmy epidemiologie a s kompartmentovými epidemiologickými
+  modely.</li>
+<li>Zapsat pravou stranu modelu SIR a simulovat ho vlastním integrátorem (<code>integrators.py</code>
+  z cvičení 1 a 2) a funkcí <code>solve_ivp</code>.</li>
+<li>Analyzovat rovnici pro skupinu nakažených: rovnovážné stavy, prahová hodnota, základní
+  a efektivní reprodukční číslo.</li>
+<li>Rozšířit model o ztrátu imunity (model SIRS) a o sezónní výskyt epidemie.</li>
+<li>Sestavit model SEIRS s inkubační dobou.</li>
+<li>Posoudit výsledek numerického řešení (stav výpočtu, nezápornost, citlivost na krok
+  a toleranci) u modelu, ve kterém počet nakažených klesá řádově pod jednu osobu.</li>
+<li>Rozšiřující úkol: doplnit pravidla celulárního automatu šíření nákazy mezi městy a posoudit
+  vliv epidemiologických opatření.</li>
+</ul>
+<h2 id="teorie">Teorie<a class="headerlink" href="#teorie" title="Permanent link">&para;</a></h2>
+<h3 id="epidemiologie">Epidemiologie<a class="headerlink" href="#epidemiologie" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Epidemie</strong>: nahromadění výskytu nemoci v místních a časových souvislostech.</li>
+<li><strong>Pandemie</strong>: epidemie na úrovni celých kontinentů.</li>
+<li><strong>Epidemiologie</strong> se zabývá šířením nemocí, popisem mechanismů přenosu a prevencí
+  šíření nemocí.</li>
+<li>Epidemiologické modely vycházejí z kompartmentových modelů: populace se rozdělí do skupin
+  (kompartmentů) podle stavu vzhledem k nemoci a modelují se přechody osob mezi skupinami.</li>
+</ul>
+<p>Historii epidemií a matematické epidemiologie a reprodukční čísla konkrétních nemocí
+se zdroji uvádí přednáška 8 (Epidemiologické modely).</p>
+<h3 id="model-sir">Model SIR<a class="headerlink" href="#model-sir" title="Permanent link">&para;</a></h3>
+<p>Model publikovali Kermack a McKendrick (1927). Předpoklady:</p>
+<ul>
+<li>všechny osoby jsou rozděleny do tří skupin a interakce mezi skupinami popisují šíření
+  nemoci,</li>
+<li>po prodělání nemoci je imunita doživotní,</li>
+<li>počet osob je konstantní,</li>
+<li>inkubační doba se neuvažuje.</li>
+</ul>
+<p>Skupiny:</p>
+<ul>
+<li><strong>S</strong> (<em>susceptible</em>, náchylní): osoby, které se mohou nakazit,</li>
+<li><strong>I</strong> (<em>infective</em>, nakažení): osoby, které nemocí trpí a mohou nakazit další osoby,</li>
+<li><strong>R</strong> (<em>removed</em>, vyřazení): osoby, které nemoc prodělaly (uzdravení nebo úmrtí)
+  a nemohou se znovu nakazit.</li>
+</ul>
+<p><img alt="Schéma modelu SIR" src="img/sir_schema.png" /></p>
+<div class="arithmatex">\[\frac{dS}{dt} = -r \cdot S(t) \cdot I(t)\]</div>
+<div class="arithmatex">\[\frac{dI}{dt} = r \cdot S(t) \cdot I(t) - a \cdot I(t)\]</div>
+<div class="arithmatex">\[\frac{dR}{dt} = a \cdot I(t)\]</div>
+<div class="arithmatex">\[S(t) + I(t) + R(t) = N = \text{konst.}, \qquad S(0) &gt; 0,\ I(0) &gt; 0,\ R(0) \ge 0\]</div>
+<ul>
+<li><span class="arithmatex">\(r\)</span>: koeficient přenosu nákazy [osoba⁻¹·den⁻¹]; člen <span class="arithmatex">\(r \cdot S \cdot I\)</span> je počet nově
+  nakažených za den [osoba·den⁻¹],</li>
+<li><span class="arithmatex">\(a\)</span>: rychlost uzdravení nebo úmrtí [den⁻¹]; <span class="arithmatex">\(1/a\)</span> je střední doba nemoci [den].</li>
+</ul>
+<p>Parametry: <span class="arithmatex">\(r = 0{,}00218\)</span> osoba⁻¹·den⁻¹, <span class="arithmatex">\(a = 0{,}44\)</span> den⁻¹, <span class="arithmatex">\(S(0) = 762\)</span>, <span class="arithmatex">\(I(0) = 1\)</span>,
+<span class="arithmatex">\(R(0) = 0\)</span> (<span class="arithmatex">\(N = 763\)</span> osob). V literatuře se přenos často zapisuje jako
+<span class="arithmatex">\(\beta \cdot S \cdot I / N\)</span> s koeficientem <span class="arithmatex">\(\beta = r \cdot N\)</span> [den⁻¹]; zde
+<span class="arithmatex">\(\beta = 1{,}663\)</span> den⁻¹.</p>
+<p>Sečtením rovnic modelu vyjde <span class="arithmatex">\(dS/dt + dI/dt + dR/dt = 0\)</span>: počet osob se nemění. Podělením
+rovnic pro <span class="arithmatex">\(I\)</span> a <span class="arithmatex">\(S\)</span> vyjde <span class="arithmatex">\(dI/dS = -1 + a/(r \cdot S)\)</span> a integrací <strong>první integrál</strong></p>
+<div class="arithmatex">\[I + S - \frac{a}{r} \ln S = \text{konst.},\]</div>
+<p>ze kterého se určí trajektorie ve fázové rovině <span class="arithmatex">\(S\)</span>–<span class="arithmatex">\(I\)</span>, maximum počtu nakažených (při
+<span class="arithmatex">\(S = a/r\)</span>) i počet náchylných <span class="arithmatex">\(S_\infty\)</span>, kteří po skončení epidemie zůstanou zdraví.</p>
+<h3 id="rovnovazne-stavy-a-reprodukcni-cislo">Rovnovážné stavy a reprodukční číslo<a class="headerlink" href="#rovnovazne-stavy-a-reprodukcni-cislo" title="Permanent link">&para;</a></h3>
+<p>Rovnice pro skupinu nakažených je v rovnováze, je-li <span class="arithmatex">\(dI/dt = r \cdot S \cdot I - a \cdot I = 0\)</span>,
+tj. pro <span class="arithmatex">\(I = 0\)</span> (bez nakažených) nebo pro <span class="arithmatex">\(S = a/r\)</span>. Hodnota <span class="arithmatex">\(a/r\)</span> je <strong>prahová
+hodnota</strong>: pro <span class="arithmatex">\(S &gt; a/r\)</span> počet nakažených roste, pro <span class="arithmatex">\(S &lt; a/r\)</span> klesá.</p>
+<p><strong>Základní reprodukční číslo</strong> <span class="arithmatex">\(R_0\)</span> je předpokládaný počet osob, které nakazí jedna
+nakažená osoba v plně náchylné populaci:</p>
+<div class="arithmatex">\[R_0 = \frac{r \cdot N}{a}.\]</div>
+<p><span class="arithmatex">\(R_0\)</span> je vlastnost nemoci a populace; pro <span class="arithmatex">\(R_0 &gt; 1\)</span> se infekce v plně náchylné populaci
+šíří, pro <span class="arithmatex">\(R_0 &lt; 1\)</span> se nešíří. Zda epidemie nastane, rozhoduje počet náchylných na
+začátku. Ze slidu cvičení: počet nakažených na začátku klesá, platí-li</p>
+<div class="arithmatex">\[\left.\frac{dI}{dt}\right|_{t=0} = r \cdot S(0) \cdot I(0) - a \cdot I(0) &lt; 0
+\quad\Longleftrightarrow\quad R_e(0) = \frac{r \cdot S(0)}{a} = R_0 \cdot \frac{S(0)}{N} &lt; 1,\]</div>
+<p>kde <span class="arithmatex">\(R_e(0)\)</span> je <strong>efektivní reprodukční číslo</strong> na začátku epidemie. Liší se od <span class="arithmatex">\(R_0\)</span>, když
+část populace není náchylná (očkování, prodělaná nemoc). Epidemie nenastane, je-li podíl
+imunních větší než <span class="arithmatex">\(1 - 1/R_0\)</span> (kolektivní imunita).</p>
+<h3 id="model-sirs">Model SIRS<a class="headerlink" href="#model-sirs" title="Permanent link">&para;</a></h3>
+<p>Model SIRS předpokládá, že imunita po prodělání nemoci trvá jen omezenou dobu: vyřazení
+přecházejí zpět do skupiny náchylných rychlostí <span class="arithmatex">\(b\)</span>.</p>
+<p><img alt="Schéma modelu SIRS" src="img/sirs_schema.png" /></p>
+<div class="arithmatex">\[\frac{dS}{dt} = -r \cdot S(t) \cdot I(t) + b \cdot R(t)\]</div>
+<div class="arithmatex">\[\frac{dI}{dt} = r \cdot S(t) \cdot I(t) - a \cdot I(t)\]</div>
+<div class="arithmatex">\[\frac{dR}{dt} = a \cdot I(t) - b \cdot R(t)\]</div>
+<div class="arithmatex">\[S(t) + I(t) + R(t) = \text{konst.}, \qquad S(0) &gt; 0,\ I(0) &gt; 0,\ R(0) \ge 0\]</div>
+<ul>
+<li><span class="arithmatex">\(b = 1/B\)</span>, kde <span class="arithmatex">\(B\)</span> je doba trvání imunity [den]; <span class="arithmatex">\(b = \dfrac{1}{90}\)</span> den⁻¹.</li>
+</ul>
+<p>Model má endemický rovnovážný stav <span class="arithmatex">\(S^* = a/r\)</span>, <span class="arithmatex">\(I^* = b \cdot (N - a/r)/(a + b)\)</span>,
+<span class="arithmatex">\(R^* = a \cdot I^* / b\)</span>, ke kterému se řešení blíží tlumenými oscilacemi.</p>
+<h3 id="sezonni-vyskyt-epidemie">Sezónní výskyt epidemie<a class="headerlink" href="#sezonni-vyskyt-epidemie" title="Permanent link">&para;</a></h3>
+<p>Sezónní výskyt se modeluje přenosem <span class="arithmatex">\(r\)</span> proměnným v čase. V modelu v Simulinku je přenos
+tvořen sinusovkou, jejíž záporné hodnoty ořízne blok Saturation:</p>
+<div class="arithmatex">\[\beta(t) = \max\left(0;\ r_0 - A \cdot \sin\left(\frac{2\pi t}{T} + \varphi\right)\right),\]</div>
+<p>kde <span class="arithmatex">\(r_0 = 0{,}00218\)</span> osoba⁻¹·den⁻¹ je posun (střední hodnota sinusovky),
+<span class="arithmatex">\(A = 0{,}0028\)</span> osoba⁻¹·den⁻¹ amplituda, <span class="arithmatex">\(T = 365\)</span> dní perioda a <span class="arithmatex">\(\varphi = \pi/2\)</span> fáze.
+Protože <span class="arithmatex">\(A &gt; r_0\)</span>, je přenos po dobu asi 79 dní v roce nulový (saturace). V rovnicích
+modelu SIRS se <span class="arithmatex">\(r\)</span> nahradí <span class="arithmatex">\(\beta(t)\)</span>.</p>
+<p>Model počítá s neceločíselnými osobami (anotace modelu v Simulinku): mezi epidemiemi klesne
+počet nakažených řádově pod jednu osobu, a přesto se v další sezóně epidemie znovu
+rozběhne (úkol 5).</p>
+<h3 id="model-seirs">Model SEIRS<a class="headerlink" href="#model-seirs" title="Permanent link">&para;</a></h3>
+<p>Model SEIRS přidává skupinu <strong>E</strong> (<em>exposed</em>): osoby nakažené, které jsou v inkubační době
+a ještě nemohou nakazit další osoby. Slouží pro nemoci, u kterých je inkubační doba
+nezanedbatelná. Se ztrátou imunity (rychlost <span class="arithmatex">\(b\)</span>) jde o model SEIRS (v prezentaci
+cvičení „Model SEIR“).</p>
+<p><img alt="Schéma modelu SEIRS" src="img/seirs_schema.png" /></p>
+<div class="arithmatex">\[\frac{dS}{dt} = b \cdot R(t) - r \cdot S(t) \cdot I(t)\]</div>
+<div class="arithmatex">\[\frac{dE}{dt} = r \cdot S(t) \cdot I(t) - g \cdot E(t)\]</div>
+<div class="arithmatex">\[\frac{dI}{dt} = g \cdot E(t) - a \cdot I(t)\]</div>
+<div class="arithmatex">\[\frac{dR}{dt} = a \cdot I(t) - b \cdot R(t)\]</div>
+<div class="arithmatex">\[S(t) + E(t) + I(t) + R(t) = \text{konst.}, \qquad S(0) &gt; 0,\ E(0) \ge 0,\ I(0) &gt; 0,\ R(0) \ge 0\]</div>
+<ul>
+<li><span class="arithmatex">\(g = 1/G\)</span>, kde <span class="arithmatex">\(G\)</span> je inkubační doba [den].</li>
+</ul>
+<p>Parametry modelu v Simulinku (<span class="arithmatex">\(r = 0{,}00218\)</span> osoba⁻¹·den⁻¹, <span class="arithmatex">\(G = 6\)</span> dní, <span class="arithmatex">\(a = 1/21\)</span> den⁻¹,
+<span class="arithmatex">\(B = 180\)</span> dní) jsou ilustrační. Model v přednášce 8 a v Simulinku obsahuje navíc demografii
+(přirozenou úmrtnost a skupinu zemřelých D); cvičení ji vypouští a počet osob je konstantní.
+Základní reprodukční číslo modelu SEIRS bez demografie je stejné jako u modelu SIR,
+<span class="arithmatex">\(R_0 = r \cdot N / a\)</span>: každý nakažený z E přejde do I a nakažený je průměrně <span class="arithmatex">\(1/a\)</span> dne.</p>
+<h3 id="jednotky-ve-vypoctu">Jednotky ve výpočtu<a class="headerlink" href="#jednotky-ve-vypoctu" title="Permanent link">&para;</a></h3>
+<p>Počty osob jsou v osobách, čas ve dnech. Koeficient přenosu <span class="arithmatex">\(r\)</span> má jednotku
+osoba⁻¹·den⁻¹ (součin <span class="arithmatex">\(S \cdot I\)</span> má jednotku osoba²), ostatní rychlosti den⁻¹. Doby
+(imunita, inkubační doba, doba nemoci) se v konfiguraci zadávají ve dnech a program z nich
+počítá rychlosti (<span class="arithmatex">\(b = 1/B\)</span>, <span class="arithmatex">\(g = 1/G\)</span>).</p>
+<h3 id="spojita-simulace-v-simulinku">Spojitá simulace v Simulinku<a class="headerlink" href="#spojita-simulace-v-simulinku" title="Permanent link">&para;</a></h3>
+<p>V originálním zadání se modely realizují v nástavbě Simulink. Model SIR má tři integrátory
+(počáteční podmínky 762, 1, 0) a tyto bloky a spoje:</p>
+<div class="highlight"><pre><span></span><code>  S, I ──▶ Product (S·I) ──▶ Gain (−r) ──┬──────────────▶ S'
+                                         └──▶ (−) Sum ──▶ I'
+  I ──▶ Gain (a) ──┬─────────────────────────▶ R'
+                   └──▶ (−) Sum
+</code></pre></div>
+<p>Model SIRS má navíc <code>R ──▶ Gain (b = 1/90) ──▶ (+) S'</code> a <code>(−) R'</code>. Sezónní varianta
+nahrazuje blok Gain (r) součinem se signálem
+<code>Sine Wave (Amplitude 0.0028, Bias −0.00218, Frequency 2π/365, Phase π/2) ──▶ Saturation (−100 až 0)</code>
+(přenos vstupuje se záporným znaménkem, horní mez saturace 0 odpovídá dolní mezi 0 pro
+<span class="arithmatex">\(\beta(t)\)</span>). Řešič všech modelů má proměnný krok (ode45), relativní toleranci <span class="arithmatex">\(10^{-3}\)</span>,
+největší krok 0,01 dne a konec simulace 30 dní (SIR), 3650 dní (SIRS) a 365 dní (SEIRS).</p>
+<p>V tomto cvičení se Simulink nepoužívá. Roli blokového schématu plní pravá strana modelu,
+roli integrátoru vlastní integrátor <code>integrators.py</code> (Rungeova-Kuttova metoda 4. řádu
+s krokem 0,1 dne) a pro srovnání funkce <code>solve_ivp</code> z knihovny SciPy (metoda RK45, obdoba
+funkce <code>ode45</code>, tolerance <code>rtol = 1e-3</code>, <code>atol = 1e-6</code> a největší krok 0,1 dne). Největší
+krok 0,01 dne jako v Simulinku dá výsledek, který se liší o méně než 0,1 osoby, a výpočet je
+desetkrát pomalejší. Bez omezení kroku sezónní model diverguje (úkol 5). Výstup <code>solve_ivp</code>
+má jako funkce <code>ode45</code> čtyři body na každý krok řešiče (hustý výstup, vlastnost Refine 4).</p>
+<h2 id="struktura-cviceni">Struktura cvičení<a class="headerlink" href="#struktura-cviceni" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Soubor</th>
+<th>Obsah</th>
+<th>Úkol</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>main.py</code></td>
+<td>vstupní skript: načte konfiguraci a spustí fáze cvičení</td>
+<td>–</td>
+</tr>
+<tr>
+<td><code>integrators.py</code></td>
+<td>vlastní integrátory s pevným krokem (Euler, RK2, RK4) a časová mřížka</td>
+<td>nahradit vlastním souborem z předchozího cvičení</td>
+</tr>
+<tr>
+<td><code>epidemic/model.py</code></td>
+<td>pravé strany modelů, rovnovážné stavy, reprodukční čísla, sezónní přenos; hotové: první integrál, endemické rovnovážné stavy, vlastní čísla</td>
+<td><code>sir_rhs</code>, <code>infection_equilibria</code>, <code>reproduction_numbers</code>, <code>sirs_rhs</code>, <code>seasonal_transmission</code>, <code>seirs_rhs</code></td>
+</tr>
+<tr>
+<td><code>epidemic/automaton.py</code></td>
+<td>celulární automat šíření nákazy mezi městy</td>
+<td>rozšiřující: <code>infect</code>, <code>recover</code></td>
+</tr>
+<tr>
+<td><code>epidemic/solver.py</code></td>
+<td>popis modelů, simulace vlastním integrátorem a funkcí <code>solve_ivp</code>, práh vymření a zavlečení</td>
+<td>–</td>
+</tr>
+<tr>
+<td><code>epidemic/app.py</code></td>
+<td>fáze cvičení (výpisy, výpočty)</td>
+<td>–</td>
+</tr>
+<tr>
+<td><code>epidemic/plotting.py</code></td>
+<td>grafy</td>
+<td>–</td>
+</tr>
+<tr>
+<td><code>epidemic/output.py</code></td>
+<td>výstupy běhu: adresář <code>output/&lt;experiment&gt;/</code> a uložení konfigurace</td>
+<td>–</td>
+</tr>
+<tr>
+<td><code>epidemic/config.py</code></td>
+<td>načtení a kontrola konfigurace</td>
+<td>–</td>
+</tr>
+<tr>
+<td><code>configs/base.yaml</code></td>
+<td>výchozí hodnoty podle zadání a modelů v Simulinku</td>
+<td>–</td>
+</tr>
+<tr>
+<td><code>configs/experiment_*.yaml</code></td>
+<td>experimenty: přepisují jen vybrané hodnoty</td>
+<td>–</td>
+</tr>
+<tr>
+<td><code>img/</code></td>
+<td>obrázky README a skript <code>make_figures.py</code>, který je vytvořil</td>
+<td>–</td>
+</tr>
+<tr>
+<td><code>tests/</code></td>
+<td>testy (<code>python -m pytest</code>)</td>
+<td>–</td>
+</tr>
+<tr>
+<td><code>output/</code></td>
+<td>grafy a konfigurace posledního běhu každého experimentu (vytváří <code>main.py</code>)</td>
+<td>–</td>
+</tr>
+</tbody>
+</table>
+<p>Soubor <code>integrators.py</code> je ve všech cvičeních stejný. Nejdřív ho nahraďte svým souborem
+<code>integrators.py</code> z předchozího cvičení (zkopírujte celý soubor; obsahuje doplněné funkce
+<code>euler_step</code>, <code>rk2_step</code> a <code>rk4_step</code>). V tomto cvičení se v něm nic nedoplňuje; bez
+funkčního souboru skript u simulací vypíše hlášku <code>Úkol:</code>.</p>
+<h2 id="ukoly">Úkoly<a class="headerlink" href="#ukoly" title="Permanent link">&para;</a></h2>
+<p>Úkoly 1–6 jsou povinné. Úkol 7 je <strong>rozšiřující (nepovinný)</strong>: dokud není doplněný, skript
+u něj vypíše hlášku <code>Úkol:</code> a povinné fáze proběhnou beze změny; jeho testy <code>pytest</code> označí
+jako <code>xfail</code>.</p>
+<p>U úkolů jsou tabulky experimentů (soubory <code>configs\experiment_*.yaml</code>). Další hodnoty lze
+nastavit vlastním souborem, který obsahuje jen přepisované klíče, například
+<code>configs\muj_experiment.yaml</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="nt">sirs</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">immunity_days</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">180.0</span>
+<span class="nt">seasonal</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">amplitude</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.002</span>
+</code></pre></div>
+<p>Spuštění: <code>python main.py configs\muj_experiment.yaml</code>. Název souboru bez přípony je
+zároveň názvem adresáře výstupů v <code>output/</code>, smí proto obsahovat jen písmena bez
+diakritiky, číslice a znaky <code>_</code>, <code>-</code>, <code>.</code> a nesmí začínat tečkou. Jiný název souboru
+a hodnoty, se kterými výpočet nefunguje (např. krok <span class="arithmatex">\(h \le 0\)</span>, záporný počet osob, nekladná
+rychlost nebo doba, záporná amplituda sezónního přenosu, pravděpodobnost automatu mimo
+interval <span class="arithmatex">\([0;\ 1]\)</span>), program odmítne hláškou <code>Chyba konfigurace</code>. Počáteční stav bez
+nakažených výpočet nezastaví, program na něj upozorní.</p>
+<ol>
+<li>
+<p><strong>Model SIR (úkol 1 zadání).</strong> Doplňte pravou stranu modelu SIR <code>sir_rhs</code>
+   v <code>epidemic/model.py</code> (oddíl <em>Model SIR</em>). Fáze „Model SIR“ model simuluje vlastním
+   integrátorem a funkcí <code>solve_ivp</code>, vypíše maximum počtu nakažených a stav v čase
+   30 dní, porovná maximum s hodnotou z prvního integrálu a vykreslí průběhy <span class="arithmatex">\(S\)</span>, <span class="arithmatex">\(I\)</span>, <span class="arithmatex">\(R\)</span>:</p>
+<table>
+<thead>
+<tr>
+<th>Experiment</th>
+<th>Nastavení</th>
+<th>Co sledovat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(bez argumentu, <code>base.yaml</code>)</td>
+<td>RK4, krok 0,1 dne</td>
+<td>epidemie vrcholí 6. den, nakazí se 744 z 763 osob</td>
+</tr>
+<tr>
+<td><code>configs\experiment_step_1.yaml</code></td>
+<td>RK4, krok 1 den</td>
+<td>maximum <span class="arithmatex">\(I\)</span> v bodech mřížky o 6,8 osoby menší (vrchol mezi body mřížky)</td>
+</tr>
+<tr>
+<td><code>configs\experiment_method_euler.yaml</code></td>
+<td>Euler, krok 0,1 dne</td>
+<td>maximum <span class="arithmatex">\(I\)</span> o 6,2 osoby větší než podle prvního integrálu</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p><strong>Rovnovážné stavy (úkol 2 zadání).</strong> Proveďte analýzu rovnice pro infekční skupinu:
+   doplňte funkci <code>infection_equilibria</code> v <code>epidemic/model.py</code>, která rovnici
+   <span class="arithmatex">\(r \cdot S \cdot I - a \cdot I = 0\)</span> řeší knihovnou SymPy (funkce <code>sympy.solve</code>) zvlášť
+   vzhledem k <span class="arithmatex">\(I\)</span> a vzhledem k <span class="arithmatex">\(S\)</span> a vrátí seznam řešení ve tvaru slovníků, např.
+   <code>[{I: 0}, …]</code>. Fáze „Model SIR: rovnovážné stavy a prahová hodnota“ řešení vypíše,
+   dosadí parametry a vykreslí trajektorie ve fázové rovině <span class="arithmatex">\(S\)</span>–<span class="arithmatex">\(I\)</span> pro několik hodnot
+   <span class="arithmatex">\(S(0)\)</span> (<code>sir.phase_s0</code>) s prahovou hodnotou <span class="arithmatex">\(S = a/r\)</span>. Ověřte, že maximum <span class="arithmatex">\(I\)</span> leží
+   u všech trajektorií na prahové hodnotě.</p>
+</li>
+<li>
+<p><strong>Reprodukční čísla.</strong> Doplňte funkci <code>reproduction_numbers</code> v <code>epidemic/model.py</code>,
+   která vrátí <span class="arithmatex">\(R_0 = r \cdot N / a\)</span> a <span class="arithmatex">\(R_e(0) = r \cdot S(0) / a\)</span> (oddíl <em>Rovnovážné stavy
+   a reprodukční číslo</em>). Fáze „Model SIR: rovnovážné stavy a prahová hodnota“ vypíše obě
+   čísla, rozhodne, zda epidemie nastane, a vypíše kritický podíl imunních <span class="arithmatex">\(1 - 1/R_0\)</span>.
+   Fáze „Model SEIRS“ použije stejnou funkci. Ověřte podmínku ze slidu cvičení: o vzniku
+   epidemie rozhoduje <span class="arithmatex">\(R_e(0)\)</span>, ne <span class="arithmatex">\(R_0\)</span>:</p>
+<table>
+<thead>
+<tr>
+<th>Experiment</th>
+<th>Nastavení</th>
+<th>Co sledovat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(bez argumentu, <code>base.yaml</code>)</td>
+<td><span class="arithmatex">\(S(0) = 762\)</span></td>
+<td><span class="arithmatex">\(R_0 = 3{,}78\)</span>, <span class="arithmatex">\(R_e(0) = 3{,}78\)</span>: epidemie nastane</td>
+</tr>
+<tr>
+<td><code>configs\experiment_subthreshold.yaml</code></td>
+<td><span class="arithmatex">\(S(0) = 153\)</span>, imunních 609 osob</td>
+<td><span class="arithmatex">\(R_0\)</span> beze změny, <span class="arithmatex">\(R_e(0) = 0{,}76 &lt; 1\)</span>: počet nakažených od začátku klesá</td>
+</tr>
+<tr>
+<td><code>configs\experiment_herd_immunity_72.yaml</code></td>
+<td>imunních 72 % z 762 náchylných (71,9 % z <span class="arithmatex">\(N\)</span>), 300 dní</td>
+<td><span class="arithmatex">\(R_e(0) = 1{,}06\)</span>: podíl imunních je menší než <span class="arithmatex">\(1 - 1/R_0 = 73{,}5\)</span> %, maximum <span class="arithmatex">\(I\)</span> jen 1,3 osoby</td>
+</tr>
+<tr>
+<td><code>configs\experiment_herd_immunity_75.yaml</code></td>
+<td>imunních 75 % z 762 náchylných (74,9 % z <span class="arithmatex">\(N\)</span>), 300 dní</td>
+<td><span class="arithmatex">\(R_e(0) = 0{,}94 &lt; 1\)</span>: epidemie nenastane (kolektivní imunita)</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p><strong>Model SIRS (úkol 3 zadání).</strong> Rozšiřte model na model SIRS: doplňte pravou stranu
+   <code>sirs_rhs</code> v <code>epidemic/model.py</code> (oddíl <em>Model SIRS</em>). Fáze „Model SIRS“ model simuluje
+   10 let, vypíše endemický rovnovážný stav a vlastní čísla linearizace v něm a vykreslí
+   průběhy s vyznačeným rovnovážným stavem a detail prvního roku. Ověřte, že se řešení
+   blíží rovnovážnému stavu tlumenými oscilacemi s periodou <span class="arithmatex">\(2\pi/|\mathrm{Im}\,\lambda|\)</span>:</p>
+<table>
+<thead>
+<tr>
+<th>Experiment</th>
+<th>Nastavení</th>
+<th>Co sledovat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(bez argumentu, <code>base.yaml</code>)</td>
+<td><span class="arithmatex">\(B = 90\)</span> dní</td>
+<td>rovnováha <span class="arithmatex">\(I^* = 13{,}8\)</span> osoby, perioda oscilací 54,8 dne</td>
+</tr>
+<tr>
+<td><code>configs\experiment_long_immunity.yaml</code></td>
+<td><span class="arithmatex">\(B = 365\)</span> dní</td>
+<td><span class="arithmatex">\(I^* = 3{,}5\)</span> osoby, pomalejší oscilace (perioda 109 dní)</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p><strong>Sezónní výskyt epidemie (úkol 4 zadání).</strong> Rozšiřte model SIRS o sezónní výskyt
+   epidemie: doplňte funkci <code>seasonal_transmission</code> v <code>epidemic/model.py</code>, která vrátí
+   přenos <span class="arithmatex">\(\beta(t)\)</span> podle oddílu <em>Sezónní výskyt epidemie</em> (parametry jsou v sekci
+   <code>seasonal</code> v <code>configs/base.yaml</code>). Funkce musí fungovat pro čas zadaný číslem i polem
+   a nikdy nesmí vrátit záporný přenos. Fáze „Model SIRS se sezónním přenosem“ vypíše
+   největší a průměrnou hodnotu <span class="arithmatex">\(\beta(t)\)</span> a počet dní s nulovým přenosem, model simuluje
+   10 let, vypíše nejmenší počet nakažených a maxima v jednotlivých letech a vykreslí
+   <span class="arithmatex">\(\beta(t)\)</span>, průběhy <span class="arithmatex">\(S\)</span>, <span class="arithmatex">\(I\)</span>, <span class="arithmatex">\(R\)</span> a počet nakažených v logaritmickém měřítku.</p>
+<p>Mezi epidemiemi klesne počet nakažených až na <span class="arithmatex">\(6 \cdot 10^{-21}\)</span> osoby a každý rok
+zůstává po dobu asi 178 dní menší než jedna osoba; přesto se v další sezóně epidemie
+znovu rozběhne, protože spojitý deterministický model vymření infekce nepřipouští.
+Tento jev je v literatuře znám jako problém „atto-lišky“ (<em>atto-fox problem</em>;
+Mollison 1991, Fowler 2021). V reálné populaci by infekce v hlubokém propadu mezi
+epidemiemi vymizela a vrátila by se jen zavlečením zvenčí (Conlan a Grenfell 2007);
+například u spalniček infekce trvale přetrvává až v populacích nad kritickou velikostí
+přibližně 250 000 až 500 000 obyvatel (Conlan et al. 2010), modelovaná populace má
+763 osob. Tak malé hodnoty jsou zároveň numerickým problémem: je-li absolutní tolerance
+řešiče větší než sledovaná veličina, řešič její chybu nekontroluje, zvolí příliš dlouhý
+krok a počet nakažených vyjde záporný.</p>
+<p>Experimenty <code>extinction_*</code> doplňují model o pravidlo, které v Simulinku není: klesne-li
+počet nakažených pod práh (jedna osoba), zbylí nakažení přejdou do skupiny R a nákaza
+vymře. Volitelně se každý rok ve zvolený den zavleče jeden nakažený zvenčí (přesun ze
+skupiny S do I). Den 60 je krátce po dni 55,8, od kterého je <span class="arithmatex">\(\beta(t) \cdot S / a &gt; 1\)</span>
+a zavlečený nakažený může epidemii rozběhnout.</p>
+<table>
+<thead>
+<tr>
+<th>Experiment</th>
+<th>Nastavení</th>
+<th>Co sledovat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(bez argumentu, <code>base.yaml</code>)</td>
+<td><code>solve_ivp</code> s největším krokem 0,1 dne</td>
+<td>maximum 321 osob 97. den 1. roku, od 2. roku 350 osob 117. den roku; nejmenší <span class="arithmatex">\(I = 5{,}9 \cdot 10^{-21}\)</span> osoby</td>
+</tr>
+<tr>
+<td><code>configs\experiment_reference_no_max_step.yaml</code></td>
+<td><code>solve_ivp</code> bez omezení kroku (jako výchozí <code>ode45</code>)</td>
+<td>v bodech kroků řešiče je <span class="arithmatex">\(I &lt; 0\)</span> od 51,9 dne (po kroku délky 10,1 dne), ve výstupu se čtyřmi body na krok už od 38,3 dne; v 94,9 dne výpočet skončí neúspěchem (status −1); vlastní integrátor s krokem 0,1 dne zůstane kladný</td>
+</tr>
+<tr>
+<td><code>configs\experiment_reference_small_atol.yaml</code></td>
+<td>bez omezení kroku, <code>atol = 1e-25</code></td>
+<td>absolutní tolerance menší než nejmenší <span class="arithmatex">\(I\)</span>: řešení zůstane kladné, ale kroky jsou dlouhé a roční maxima <span class="arithmatex">\(I\)</span> se od výchozího nastavení liší až o 1,2 osoby</td>
+</tr>
+<tr>
+<td><code>configs\experiment_extinction_threshold.yaml</code></td>
+<td>práh 1 osoba od prvního vrcholu (97,4 dne), bez zavlečení</td>
+<td>nákaza vymře 299,4 dne a další epidemie nenastane</td>
+</tr>
+<tr>
+<td><code>configs\experiment_extinction_import.yaml</code></td>
+<td>práh 1 osoba, každý rok 1 zavlečený nakažený v den 60</td>
+<td>každý rok jedna epidemie (maximum 170 osob v 1. roce, 137 osob od 2. roku), po sezóně nákaza vymře</td>
+</tr>
+<tr>
+<td><code>configs\experiment_extinction_import_day_90.yaml</code></td>
+<td>jako předchozí, zavlečení v den 90</td>
+<td>vyšší epidemie (315 a 260 osob), stejný den vymření</td>
+</tr>
+</tbody>
+</table>
+<p>Z experimentů vyvoďte, že opakování epidemií v tomto modelu je vlastností spojitého
+popisu, nikoli předpovědí, že opakované epidemie v malé populaci vyžadují zavlečení
+zvenčí, a že výsledek řešiče je nutné ověřit (stav výpočtu, nezápornost, citlivost na
+krok a toleranci).</p>
+</li>
+<li>
+<p><strong>Model SEIRS (úkol 5 zadání).</strong> Doplňte pravou stranu modelu SEIRS <code>seirs_rhs</code>
+   v <code>epidemic/model.py</code> (oddíl <em>Model SEIRS</em>). Fáze „Model SEIRS (bez demografie)“
+   vypíše reprodukční čísla (úkol 3), model simuluje 365 dní, vypíše endemický rovnovážný
+   stav a vykreslí průběhy <span class="arithmatex">\(S\)</span>, <span class="arithmatex">\(E\)</span>, <span class="arithmatex">\(I\)</span>, <span class="arithmatex">\(R\)</span>. Porovnejte průběh s modelem SIRS: vliv
+   inkubační doby na nástup epidemie a delší doby nemoci na počet nakažených:</p>
+<table>
+<thead>
+<tr>
+<th>Experiment</th>
+<th>Nastavení</th>
+<th>Co sledovat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(bez argumentu, <code>base.yaml</code>)</td>
+<td><span class="arithmatex">\(G = 6\)</span> dní, <span class="arithmatex">\(1/a = 21\)</span> dní, <span class="arithmatex">\(B = 180\)</span> dní</td>
+<td><span class="arithmatex">\(R_0 = 34{,}9\)</span>; maximum 445 osob 25. den, rovnováha <span class="arithmatex">\(I^* = 75{,}2\)</span> osoby</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p><strong>Rozšiřující úkol (nepovinný): celulární automat šíření nákazy mezi městy.</strong> Prostor je
+   mřížka 40 × 80 buněk. V buňce je nejvýše jedna osoba ve stavu S, I nebo R. Města A, B
+   a C jsou husté shluky osob, okolí měst je řídce osídlené. Města A–B a B–C spojují
+   silnice (úzké pásy buněk obsazené osobami), kterými se nákaza šíří jen mezi sousedními
+   buňkami. Města A a C spojuje navíc rychlovlak: nakažený na nádraží v každém kroku
+   s pravděpodobností <span class="arithmatex">\(p_{vlak}\)</span> nakazí náchylnou osobu na druhém nádraží. Nákaza začíná
+   v rohu města A. Všechny hodnoty v sekci <code>automaton</code> v <code>configs/base.yaml</code> jsou
+   ilustrační.</p>
+<p><img alt="Rozmístění měst automatu" src="img/automaton_layout.png" /></p>
+<p>Doplňte pravidla přechodu v <code>epidemic/automaton.py</code>:</p>
+<ul>
+<li><code>infect</code>: náchylná osoba s <span class="arithmatex">\(k\)</span> nakaženými sousedy (nahoře, dole, vlevo, vpravo;
+  počet vrací hotová funkce <code>infected_neighbours</code>) se nakazí s pravděpodobností
+  <span class="arithmatex">\(1 - (1 - p)^k\)</span>; náhodná čísla se losují jednou za krok pro celou mřížku (postup
+  v docstringu funkce),</li>
+<li><code>recover</code>: nakažená osoba se po <code>infectious_steps</code> krocích uzdraví a je imunní;
+  imunní osoba po <code>immunity_steps</code> krocích imunitu ztratí (0 = trvalá imunita).</li>
+</ul>
+<p>Opatření (hotový kód): uzavření silnic a vlaku po překročení 10 % nakažených
+v některém městě a lék od kroku 60 (kratší doba nemoci a očkování náchylných). Fáze
+„Celulární automat“ simuluje hlavní běh, vykreslí snímky mřížky a počty S, I, R po
+městech a pro 30 běhů s různým seedem porovná scénáře bez opatření, s uzavřením a
+s lékem (počet běhů, ve kterých nákaza zasáhla města B a C, medián kroku zasažení
+města C, průměrný podíl nakažených). Posuďte, které opatření a v jakém okamžiku
+šíření omezí:</p>
+<table>
+<thead>
+<tr>
+<th>Experiment</th>
+<th>Nastavení</th>
+<th>Co sledovat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(bez argumentu, <code>base.yaml</code>)</td>
+<td>bez opatření, seed 1</td>
+<td>nákaza zasáhne C vlakem (53. krok) dřív než B po silnici (75. krok)</td>
+</tr>
+<tr>
+<td><code>configs\experiment_automaton_no_train.yaml</code></td>
+<td>bez rychlovlaku</td>
+<td>šíření jen po silnicích, C zasaženo později nebo vůbec</td>
+</tr>
+<tr>
+<td><code>configs\experiment_automaton_closure.yaml</code></td>
+<td>uzavření v hlavním běhu</td>
+<td>uzavření v 57. kroku: B nezasaženo, C zasaženo vlakem před uzavřením</td>
+</tr>
+<tr>
+<td><code>configs\experiment_automaton_cure.yaml</code></td>
+<td>lék od kroku 60 v hlavním běhu</td>
+<td>epidemie skončí v 72. kroku, nákazu prodělá 22 % osob</td>
+</tr>
+<tr>
+<td><code>configs\experiment_automaton_seed_7.yaml</code></td>
+<td>seed 7</td>
+<td>jiné rozmístění osob a jiný průběh; statistika se změní jen málo</td>
+</tr>
+</tbody>
+</table>
+</li>
+</ol>
+<h2 id="spusteni">Spuštění<a class="headerlink" href="#spusteni" title="Permanent link">&para;</a></h2>
+<p>Prostředí se vytvoří jednou v adresáři cvičení (Windows / PowerShell):</p>
+<div class="highlight"><pre><span></span><code><span class="n">py</span> <span class="p">-</span><span class="n">3</span><span class="p">.</span><span class="n">12</span> <span class="n">-m</span> <span class="n">venv</span> <span class="p">.</span><span class="n">venv</span>
+<span class="p">.</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span> <span class="n">-m</span> <span class="n">pip</span> <span class="n">install</span> <span class="n">-r</span> <span class="n">requirements</span><span class="p">.</span><span class="n">txt</span>
+</code></pre></div>
+<p>Spuštění cvičení a testů z adresáře cvičení:</p>
+<div class="highlight"><pre><span></span><code><span class="p">.</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span> <span class="n">main</span><span class="p">.</span><span class="n">py</span>
+<span class="p">.</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span> <span class="n">main</span><span class="p">.</span><span class="n">py</span> <span class="n">configs</span><span class="p">\</span><span class="n">experiment_extinction_import</span><span class="p">.</span><span class="n">yaml</span>
+<span class="p">.</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span> <span class="n">-m</span> <span class="n">pytest</span>
+</code></pre></div>
+<p>Grafy se zobrazí v okně a uloží se jako PNG do adresáře <code>output/&lt;experiment&gt;/</code>: bez
+argumentu do <code>output/base/</code>, s experimentem <code>configs\experiment_extinction_import.yaml</code> do
+<code>output/experiment_extinction_import/</code> (název souboru bez přípony). Do téhož adresáře se
+uloží i <code>config.yaml</code>, tj. konfigurace, se kterou běh proběhl (základ sloučený
+s experimentem). Každý běh grafy a konfiguraci přepíše. Ukládání vypíná
+<code>plotting.save: false</code>.</p>
+<p>Meze os se určují z vykreslených průběhů. Výjimkou je průběh vlastního integrátoru, který
+diverguje nebo se výrazně odchýlí od přesného řešení: má neplatné hodnoty, na
+logaritmické ose záporné hodnoty, nebo překročí rozsah přesného řešení <code>solve_ivp</code>
+(s omezeným krokem) o více než jeho šířku (na logaritmické ose v řádech). Nastává to při
+nestabilním kroku (např. Eulerova metoda s krokem 5 dní). Takový průběh meze neurčuje,
+v grafu je oříznutý a v legendě má poznámku „(mimo rozsah)“.</p>
+<h2 id="kontrola">Kontrola<a class="headerlink" href="#kontrola" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Dokud úkol není doplněn, skript <code>main.py</code> vypíše hlášku začínající <code>Úkol:</code> a pokračuje
+  dalšími fázemi. Bez funkčního <code>integrators.py</code> fáze modelů vypíšou hlášku jednou
+  a vykreslí řešení <code>solve_ivp</code>.</li>
+<li><code>python -m pytest</code> označí testy nedoplněných úkolů jako <code>xfail</code> (očekávané selhání).
+  Doplněný a správný úkol se projeví jako <code>XPASS</code>; chybné řešení jako <code>FAILED</code> s popisem
+  rozdílu. Testy, které vyžadují integrátor i model, jsou v
+  <code>tests/test_epidemic_gate.py</code>. Modely jsou v originálu jen v Simulinku; referencí je
+  řešení <code>solve_ivp</code> s velmi malou tolerancí (<code>tests/data/reference_cv06.npz</code>).</li>
+<li>Skript upozorní, je-li v řešení záporný počet nakažených nebo mění-li se celkový počet
+  osob (součet derivací v pravé straně modelu má být nulový). Skončí-li <code>solve_ivp</code>
+  neúspěchem, roste-li řešení nade všechny meze nebo potřebuje-li řešič extrémně mnoho
+  kroků (typicky chybné znaménko v pravé straně modelu), výpočet se zastaví
+  s upozorněním, graf ukáže řešení do prvního záporného počtu nakažených a fáze
+  pokračuje.</li>
+<li>
+<p>Správné výsledky pro výchozí nastavení:</p>
+<ul>
+<li>model SIR: <span class="arithmatex">\(a/r = 201{,}8349\)</span> osoby, <span class="arithmatex">\(R_0 = 3{,}780318\)</span>, <span class="arithmatex">\(R_e(0) = 3{,}775364\)</span>,
+  <span class="arithmatex">\(1 - 1/R_0 = 0{,}735472\)</span>; maximum <span class="arithmatex">\(I = 293{,}0282\)</span> osoby při <span class="arithmatex">\(S = a/r\)</span> (první
+  integrál; RK4 v bodech mřížky 292,98 osoby v čase 6,4 dne), <span class="arithmatex">\(S_\infty = 19{,}1121\)</span>
+  osoby; stav v čase 30 dní <span class="arithmatex">\(S = 19{,}1167\)</span>, <span class="arithmatex">\(I = 0{,}0445\)</span>, <span class="arithmatex">\(R = 743{,}8388\)</span>,</li>
+<li>model SIRS: rovnováha <span class="arithmatex">\(S^* = 201{,}8349\)</span>, <span class="arithmatex">\(I^* = 13{,}8218\)</span>, <span class="arithmatex">\(R^* = 547{,}3433\)</span>
+  osoby; vlastní čísla <span class="arithmatex">\(-0{,}020621 \pm 0{,}114749i\)</span> den⁻¹, perioda oscilací 54,76 dne,</li>
+<li>sezónní model: <span class="arithmatex">\(\beta(t)\)</span> největší <span class="arithmatex">\(0{,}00498\)</span>, průměr za rok <span class="arithmatex">\(0{,}00226856\)</span>
+  osoba⁻¹·den⁻¹, nulový přenos 78,8 dne v roce; maximum <span class="arithmatex">\(I\)</span> v 1. roce 321,16 osoby
+  (97. den), od 2. roku 349,9 osoby (117. den roku); nejmenší <span class="arithmatex">\(I = 5{,}87 \cdot 10^{-21}\)</span>
+  osoby v čase 423,5 dne; RK4 s krokem 0,1 dne se od přesného řešení liší relativně
+  nejvýše o <span class="arithmatex">\(1{,}2 \cdot 10^{-4}\)</span> (počet nakažených) a o 0,023 osoby (<span class="arithmatex">\(S\)</span>, <span class="arithmatex">\(R\)</span>),</li>
+<li>práh vymření bez zavlečení: vymření v čase 299,4 dne (RK4 s krokem 0,1 dne:
+  299,5 dne), <span class="arithmatex">\(S(3650) = 763\)</span>; se zavlečením v den 60: maxima 169,64 a 137,35 osoby,
+  v den 90: 314,96 a 260,27 osoby,</li>
+<li>model SEIRS: <span class="arithmatex">\(R_0 = 34{,}930140\)</span>, <span class="arithmatex">\(R_e(0) = 34{,}884360\)</span>; maximum <span class="arithmatex">\(I = 444{,}70\)</span> osoby
+  v čase 24,8 dne; rovnováha <span class="arithmatex">\(S^* = 21{,}8436\)</span>, <span class="arithmatex">\(E^* = 21{,}4828\)</span>, <span class="arithmatex">\(I^* = 75{,}1898\)</span>,
+  <span class="arithmatex">\(R^* = 644{,}4838\)</span> osoby,</li>
+<li>
+<p>automat (seed 1): ve městech A, B, C je 416, 402 a 408 osob, celkem 1408; nákaza
+  zasáhne C v 53. kroku a B v 75. kroku a skončí ve 150. kroku, nákazu prodělá 1268 osob
+  (90,1 %). Statistika 30 běhů:</p>
+<table>
+<thead>
+<tr>
+<th>Scénář</th>
+<th>Zasaženo B</th>
+<th>Zasaženo C</th>
+<th>Medián kroku zasažení C</th>
+<th>Nakaženo [%]</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>bez opatření</td>
+<td>29</td>
+<td>27</td>
+<td>42</td>
+<td>81,4</td>
+</tr>
+<tr>
+<td>uzavření</td>
+<td>0</td>
+<td>10</td>
+<td>34</td>
+<td>38,2</td>
+</tr>
+<tr>
+<td>lék</td>
+<td>7</td>
+<td>17</td>
+<td>35</td>
+<td>37,0</td>
+</tr>
+</tbody>
+</table>
+</li>
+</ul>
+</li>
+<li>
+<p><code>solve_ivp</code> počítá s tolerancemi funkce <code>ode45</code> (<code>rtol = 1e-3</code>, <code>atol = 1e-6</code>)
+  a s největším krokem 0,1 dne (<code>configs/base.yaml</code>); od přesného řešení se liší nejvýše
+  o <span class="arithmatex">\(4 \cdot 10^{-4}\)</span> osoby (sezónní model). Výstup <code>solve_ivp</code> má čtyři body na každý krok
+  řešiče (jako <code>ode45</code>). Automat dává pro daný seed na všech počítačích
+  stejný výsledek.</p>
+</li>
+<li>Skript vypisuje čísla s desetinnou tečkou (formát Pythonu), grafy s desetinnou čárkou.</li>
+</ul>
+<h2 id="zdroje">Zdroje<a class="headerlink" href="#zdroje" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Prezentace cvičení 6 předmětu BPC-MBE (Epidemiologické modely) a modely v Simulinku
+  k zadání.</li>
+<li>Přednáška 8 (Epidemiologické modely) předmětu BPC-MBE.</li>
+<li>W. O. Kermack, A. G. McKendrick: A contribution to the mathematical theory of epidemics.
+  <em>Proceedings of the Royal Society of London. Series A</em> 115(772), 1927, 700–721.
+  <a href="https://doi.org/10.1098/rspa.1927.0118">doi:10.1098/rspa.1927.0118</a></li>
+<li>D. Mollison: Dependence of epidemic and population velocities on basic parameters.
+  <em>Mathematical Biosciences</em> 107(2), 1991, 255–287.
+  <a href="https://doi.org/10.1016/0025-5564(91)90009-8">doi:10.1016/0025-5564(91)90009-8</a>
+  (pojem „atto-liška“).</li>
+<li>A. C. Fowler: Atto-Foxes and Other Minutiae. <em>Bulletin of Mathematical Biology</em> 83(10),
+  2021, 104. <a href="https://doi.org/10.1007/s11538-021-00936-x">doi:10.1007/s11538-021-00936-x</a></li>
+<li>A. J. K. Conlan, B. T. Grenfell: Seasonality and the persistence and invasion of measles.
+  <em>Proceedings of the Royal Society B</em> 274(1614), 2007, 1133–1141.
+  <a href="https://doi.org/10.1098/rspb.2006.0030">doi:10.1098/rspb.2006.0030</a>
+  (vymření mezi epidemiemi a návrat infekce zavlečením).</li>
+<li>A. J. K. Conlan, P. Rohani, A. L. Lloyd, M. Keeling, B. T. Grenfell: Resolving the impact
+  of waiting time distributions on the persistence of measles. <em>Journal of the Royal
+  Society Interface</em> 7(45), 2010, 623–640.
+  <a href="https://doi.org/10.1098/rsif.2009.0284">doi:10.1098/rsif.2009.0284</a>
+  (kritická velikost populace u spalniček).</li>
+<li>J. S. Weitz, J. Dushoff: Modeling Post-death Transmission of Ebola: Challenges for
+  Inference and Opportunities for Control. <em>Scientific Reports</em> 5, 2015, 8751.
+  <a href="https://doi.org/10.1038/srep08751">doi:10.1038/srep08751</a>
+  (práce o modelování eboly uvedená v prezentaci cvičení, s. 12).</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Zkop\u00edrov\u00e1no do schr\u00e1nky", "clipboard.copy": "Kop\u00edrovat do schr\u00e1nky", "search.result.more.one": "1 dal\u0161\u00ed na t\u00e9to str\u00e1nce", "search.result.more.other": "# v\u00edce na t\u00e9to str\u00e1nce", "search.result.none": "Nenalezeny \u017e\u00e1dn\u00e9 dokumenty", "search.result.one": "Nalezen\u00fd dokument: 1", "search.result.other": "Nalezen\u00e9 dokumenty: #", "search.result.placeholder": "Pi\u0161te co se m\u00e1 vyhledat", "search.result.term.missing": "Chyb\u011bj\u00edc\u00ed", "select.version": "Vyberte verzi"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,9 @@
+# Experiment: kolektivní imunita, očkováno 72 % z 762 náchylných (do skupiny R). Podíl je
+# těsně pod kritickou hodnotou 1 − 1/R0 = 0,7355: R_e(0) = 0,28·3,7754 = 1,057 > 1, počet
+# nakažených ještě mírně roste (maximum asi 1,3 osoby). Delší simulace (300 dní), protože
+# průběh je pomalý. Srovnejte s experiment_herd_immunity_75.yaml.
+# Spuštění: python main.py configs/experiment_herd_immunity_72.yaml
+
+sir:
+  y0: [213.36, 1.0, 548.64]   # [S(0), I(0), R(0)] [osoby]: S(0) = 0,28·762
+  t_end: 300.0                # [den]

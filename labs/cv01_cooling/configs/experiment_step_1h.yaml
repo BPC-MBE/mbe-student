@@ -1,0 +1,5 @@
+# Experiment: krok h = 1 h, jako tabulka Eulerovy metody v prezentaci cvičení 1 (s. 13).
+# Spuštění: python main.py configs/experiment_step_1h.yaml
+
+solver:
+  h: 1.0              # krok [h]

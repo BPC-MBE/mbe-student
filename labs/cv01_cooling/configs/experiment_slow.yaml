@@ -1,0 +1,6 @@
+# Experiment: pomalejší ochlazování, k = 0,25 h^-1 (varianta v komentáři bloku Gain
+# v mbe_cv01_simulink_2025.slx: −0,5 % −[0,25 0,5 1]).
+# Spuštění: python main.py configs/experiment_slow.yaml
+
+model:
+  k: 0.25             # rychlostní konstanta ochlazování [h^-1]

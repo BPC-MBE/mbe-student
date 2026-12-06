@@ -1,0 +1,7 @@
+# Experiment: počáteční populace nad kapacitou prostředí, P(0) = 1,6 (počáteční
+# podmínka bloku Integrator v mbe_cv02_simulink_2025.slx: [0,1 0,3 0,6 1,6]; zadání f).
+# Populace klesá ke kapacitě K.
+# Spuštění: python main.py configs/experiment_initial_1_6.yaml
+
+model:
+  P0: 1.6             # počáteční populace P(0) [–]

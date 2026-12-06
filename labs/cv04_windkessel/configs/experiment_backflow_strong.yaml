@@ -1,0 +1,8 @@
+# Experiment: dvojnásobná amplituda zpětného toku (rozšiřující úkol 7), Qb = 10 l/min
+# po dobu 40 ms (ilustrativní hodnoty). Regurgitovaný objem 4,24 ml; vzestup tlaku za
+# zářezem 4,07 mmHg (3WK) a 5,09 mmHg (4WK) proti 1,31 a 2,01 mmHg s výchozí hodnotou
+# Qb = 5 l/min (přesné řešení, verify_cv04.py).
+# Spuštění: python main.py configs/experiment_backflow_strong.yaml
+
+backflow:
+  q_back: 10.0        # Qb [l/min]

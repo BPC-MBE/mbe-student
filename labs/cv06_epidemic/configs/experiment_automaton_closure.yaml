@@ -1,0 +1,7 @@
+# Experiment: celulární automat s uzavřením silnic a vlaku v hlavním běhu (při překročení
+# podílu nakažených close_threshold v některém městě). Snímky a průběhy po městech ukazují,
+# která města nákaza zasáhla před uzavřením.
+# Spuštění: python main.py configs/experiment_automaton_closure.yaml
+
+automaton:
+  closure: true

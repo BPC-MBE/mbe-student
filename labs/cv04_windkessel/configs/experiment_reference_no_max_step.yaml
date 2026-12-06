@@ -1,0 +1,10 @@
+# Experiment (ukázka, proč je omezení kroku nutné): solve_ivp bez omezení největšího kroku
+# (jako ode45 ve výchozím nastavení, max_step 0). Průtok Q(t) má na začátku a na konci
+# systoly zlom; s tolerancemi ode45 volí řešič v diastole dlouhé kroky, přeskakuje začátky
+# systol a tlak se od analytického řešení odchýlí až o 11 mmHg (2WK), 9,5 mmHg (3WK)
+# a 0,59 mmHg (4WK). Model v Simulinku proto má MaxStep 0,01 s a stejná hodnota je
+# výchozí v base.yaml.
+# Spuštění: python main.py configs/experiment_reference_no_max_step.yaml
+
+reference:
+  max_step: 0.0       # největší krok [s]; 0 = bez omezení

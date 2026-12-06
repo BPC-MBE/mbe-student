@@ -1,0 +1,6 @@
+# Experiment: krok 1 rok. Rozdíl přesnosti metod 1., 2. a 4. řádu je výrazný; Eulerova
+# metoda dává nesmyslné (záporné nebo neomezeně rostoucí) počty jedinců.
+# Spuštění: python main.py configs/experiment_step_1.yaml
+
+solver:
+  h: 1.0              # krok [roky]

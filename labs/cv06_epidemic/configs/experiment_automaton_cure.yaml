@@ -1,0 +1,6 @@
+# Experiment: celulární automat s nasazením léku v hlavním běhu (od kroku cure_step kratší
+# doba nemoci a očkování náchylných).
+# Spuštění: python main.py configs/experiment_automaton_cure.yaml
+
+automaton:
+  cure: true

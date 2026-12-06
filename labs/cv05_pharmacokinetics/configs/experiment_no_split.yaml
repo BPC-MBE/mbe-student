@@ -1,0 +1,11 @@
+# Experiment: integrace opakované infúze bez dělení na úseky. Vlastní integrátor i solve_ivp
+# vyhodnocují přívod u(t) v každém čase, i přes hrany infúze. RK4 přes skok přívodu ztrácí
+# řád (poslední mezivýpočet kroku před koncem infúze používá už nulový přívod). Výrazněji se
+# to projeví s léčivem Meronem (větší přívod):
+#   python main.py configs/experiment_meronem_1g.yaml configs/experiment_no_split.yaml
+# Spuštění: python main.py configs/experiment_no_split.yaml
+
+solver:
+  split: false
+reference:
+  split: false

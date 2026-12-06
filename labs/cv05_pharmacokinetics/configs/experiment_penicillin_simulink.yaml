@@ -1,0 +1,10 @@
+# Experiment: hodnoty k12 a ke z modelu v Simulinku mbe_cv5_intramuskularni_reseni.slx
+# (Gain k12 = -3.776, Gain k2e = -.76; komentáře u bloků uvádějí rozmítání
+# k12 = -5:.2:-1 a k2e = -2:.2:-.2, hodnoty jsou zvolené empiricky). Tabulku zadání
+# s úpravou v 8 h (0,05–0,07 m.j./ml, D80) ani rozmezí poločasu nesplní: c(8 h) = 0,102
+# m.j./ml, t½ = 0,912 h, maximum za 31,9 min.
+# Spuštění: python main.py configs/experiment_penicillin_simulink.yaml
+
+intramuscular:
+  k12: 3.776            # přestup sval → plazma [h^-1]
+  ke: 0.76              # eliminace [h^-1]

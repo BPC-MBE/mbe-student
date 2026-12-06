@@ -1,0 +1,6 @@
+# Experiment: RK4 s krokem 1 den místo 0,1 dne. Krok je srovnatelný s dobou, za kterou se
+# počet nakažených na začátku epidemie zdvojnásobí, a odchylka od řešení solve_ivp vzroste.
+# Spuštění: python main.py configs/experiment_step_1.yaml
+
+solver:
+  h: 1.0              # krok [den]

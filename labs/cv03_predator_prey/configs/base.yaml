@@ -1,0 +1,113 @@
+# Konfigurace cvičení 3: modely vícedruhových populací (výchozí hodnoty podle zadání).
+# Experimenty přepisují jen vybrané hodnoty: python main.py configs/experiment_<název>.yaml
+
+model:                # model dravec–kořist; prezentace cvičení 3, s. 13 (úkol 1);
+                      # mbe_cv03_dravec_korist_2026.m
+  P0: 100.0           # počáteční populace kořisti P(0) [–] (P0)
+  Q0: 10.0            # počáteční populace dravce Q(0) [–] (Q0)
+  r: 0.4              # rychlost růstu kořisti [roky^-1] (r)
+  a: 0.03             # pravděpodobnost ulovení [roky^-1] (a)
+  b: 0.1              # účinnost přeměny úlovku na nové dravce [–] (b)
+  s: 0.1              # koeficient úbytku dravce [roky^-1] (s)
+
+time:
+  t_end: 200.0        # konec simulace [roky] (mbe_cv03_dravec_korist_2026.m: tmax)
+
+solver:               # vlastní integrátor (integrators.py, continuity gate)
+  methods: [euler, rk2, rk4]  # srovnávané metody (euler | rk2 | rk4); zadání úkol 1: Euler
+                      # a RK2, mbe_cv03_dravec_korist_2026.m navíc RK4 (buňka „alternativne“)
+  h: 0.1              # krok [roky] (mbe_cv03_dravec_korist_2026.m: deltaT); libovolný kladný
+
+reference:            # solve_ivp, obdoba ode45 (mbe_cv03_dravec_korist_2026.m, buňka „reseni
+                      # pomoci 'ode45'“); používá ho model dravec–kořist i trojdruhový model;
+                      # výpisy odchylek počítají přesné řešení s vlastní tolerancí
+                      # (DOP853, rtol 2,3e-14, atol 1e-13; predator_prey/app.py: PRECISE)
+  method: RK45        # RK45 | RK23 | DOP853 | Radau | BDF | LSODA
+  rtol: 1.0e-3        # relativní tolerance (výchozí hodnota ode45 i solve_ivp)
+  atol: 1.0e-6        # absolutní tolerance [–] (výchozí hodnota ode45 i solve_ivp)
+  max_step: 0.0       # největší krok [roky]; 0 = bez omezení (jako ode45 ve skriptu),
+                      # Simulink MaxStep 0,01 viz experiment_simulink_solver.yaml
+
+sweep:                # mbe_cv03_dravec_korist_parametry_2026.m: 10 hodnot jedné veličiny
+                      # (proměnná velicina), ostatní hodnoty podle sekce model
+  parameter: r        # měněná veličina: r | s | a | b | P0 | Q0 (skript: velicina = 'r')
+  start: 0.05         # první hodnota (skript: r_vec = linspace(0.05, 0.5, 10))
+  stop: 0.5           # poslední hodnota
+  count: 10           # počet hodnot
+  method: rk2         # metoda (skript: RK2 ve funkci dravec_korist)
+  h: 0.01             # krok [roky] (skript: h = 0.01; konec simulace time.t_end = tmax 200)
+
+# Trojdruhový model tráva–ovce–vlk (prezentace, s. 11–12; úkol 2, s. 13). Model
+# v Simulinku mbe_cv03_trojdruhovy_simulink_2025.slx obsahuje obě varianty vedle sebe:
+#   varianta a): Constant „R“ (30) → Sum (|+−) → Integrator „T“ (počáteční podmínka 800);
+#     Product (T·P) → Gain „d“ (5e-4) → záporný vstup Sum (dT/dt = R − d·T·P) a Gain „e“
+#     (0,3) → kladný vstup Sum1; Product1 (P·Q) → Gain „a“ (0,005) → záporný vstup Sum1
+#     (dP/dt = e·d·T·P − a·P·Q) → Integrator „P“ (100) a Gain „b“ (0,2) → kladný vstup
+#     Sum2; Integrator „Q“ (10) → Gain „s“ (0,1) → záporný vstup Sum2
+#     (dQ/dt = b·a·P·Q − s·Q); Scope „Trojdruhový model s konstantním přírůstkem“ (T, P, Q)
+#     a XY Graph (T, P, Q);
+#   varianta b): totéž (bloky d1, e1, a1, b1, s1, Product2, Product3, Integratory T1
+#     (počáteční podmínka 200), P1 (100), Q1 (10)), přírůstek trávy Constant „1“ a Gain
+#     „1/K“ (1/1500) → Sum6 (+|−) → Gain „c“ (100), tj. c·(1 − T/K); Scope „Trojdruhový
+#     model s kapacitou prostředí“ (T, P, Q).
+# Řešič modelu: VariableStepAuto, RelTol 1e-3, AbsTol auto, MaxStep 0,01, StopTime 500,
+# Refine 1 (ConfigSet 24.0.0, model uložen v R2024a Update 3). Spojitou simulaci zde
+# provádí vlastní integrátor a solve_ivp (sekce reference).
+three_species:
+  variants: [a, b]    # simulované varianty přírůstku trávy: a (R) | b (c, K)
+  a: 0.005            # pravděpodobnost ulovení ovce vlkem [roky^-1] (zadání s. 13, Gain a)
+  b: 0.2              # účinnost přeměny úlovku na nové vlky [–] (Gain b)
+  d: 5.0e-4           # rychlost spásání trávy ovcemi [roky^-1] (Gain d)
+  e: 0.3              # účinnost přeměny spasené trávy na nové ovce [–] (Gain e)
+  s: 0.1              # koeficient úbytku vlků [roky^-1] (Gain s)
+  P0: 100.0           # počáteční populace ovcí P(0) [–] (zadání; Integrator P)
+  Q0: 10.0            # počáteční populace vlků Q(0) [–] (zadání; Integrator Q)
+  t_end: 500.0        # konec simulace [roky] (Simulink StopTime)
+  method: rk4         # metoda vlastního integrátoru (euler | rk2 | rk4)
+  h: 0.01             # krok [roky] (Simulink MaxStep; docs/design/continuity_gate.md §3)
+
+variant_a:            # varianta a): dT/dt = R − d·T·P
+  R: 30.0             # absolutní přírůstek trávy [roky^-1] (zadání s. 13; Constant R)
+  T0: 1000.0          # počáteční množství trávy T(0) [–] (zadání s. 13; Simulink 800,
+                      # viz experiment_simulink_initial.yaml)
+
+variant_b:            # varianta b): dT/dt = c·(1 − T/K) − d·T·P
+  c: 100.0            # přírůstek trávy [roky^-1] (zadání s. 13; Gain c)
+  K: 1500.0           # kapacita prostředí pro trávu [–] (zadání s. 13; Gain 1/K = 1/1500)
+  T0: 1000.0          # počáteční množství trávy T(0) [–] (zadání s. 13; Simulink 200,
+                      # viz experiment_simulink_initial.yaml)
+
+automaton:            # populační automat ovce–vlk (prezentace s. 14;
+                      # mbe_cv03_populacni_automat.m)
+  size: 40            # velikost prostoru N (N × N políček) (N)
+  sheep: 240          # počáteční počet ovcí, náhodně na prázdná políčka (P_ov = 6·N)
+  wolves_side: 7      # strana čtverce vlků uprostřed prostoru: skript má P_vl = N/2 = 20,
+                      # čtverec se stranou 2·round(ceil(√20)/2) + 1 = 7, tj. 49 vlků
+  p1: 0.5             # pravděpodobnost rozmnožení vlka po ulovení ovce (p1)
+  p2: 0.4             # pravděpodobnost úhynu vlka bez ovce v okolí (p2 = .4, ř. 15 skriptu,
+                      # D68; ř. 11 a komentář ř. 13 „default [.5, .2, .2]“ mají 0,2, viz
+                      # experiment_automaton_p2_0_2.yaml)
+  p3: 0.2             # pravděpodobnost rozmnožení ovce na prázdné políčko (p3)
+  iterations: 600     # počet iterací (ite_max)
+  seed: 1             # počáteční stav generátoru náhodných čísel (skript generátor nenastavuje)
+
+output:
+  table_rows: 11      # počet řádků tabulky srovnání metod vypsaných do terminálu
+  automaton_every: 50 # výpis počtu ovcí a vlků automatu každých N iterací
+
+plotting:
+  figsize: [9.0, 5.5] # velikost grafu [palce]
+  font_size: 12       # velikost písma popisků [pt]
+  colors:             # barvy jako v MATLABu: kořist 'r', dravec 'b'; metody jako ve cvičení 2
+    prey: red
+    predator: blue
+    grass: green
+    euler: red
+    rk2: green
+    rk4: magenta
+    reference: cyan
+    numerical: black
+    sheep: blue
+    wolves: red
+  save: true          # uložit grafy (PNG) a použitou konfiguraci do output/<experiment>/
+  dpi: 150            # rozlišení uložených grafů [bodů na palec]

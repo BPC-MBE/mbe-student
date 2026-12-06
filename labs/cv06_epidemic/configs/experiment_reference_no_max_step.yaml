@@ -1,0 +1,11 @@
+# Experiment (ukázka, proč je omezení kroku nutné): solve_ivp bez omezení největšího kroku
+# (jako ode45 ve výchozím nastavení, max_step 0) s tolerancemi ode45 (rtol 1e-3, atol 1e-6).
+# U modelu SIRS se sezónním přenosem klesne počet nakažených v části roku řádově pod 1e-9
+# osob, tj. pod absolutní toleranci. Řešič pak volí dlouhé kroky, počet nakažených se stane
+# záporným a řešení diverguje (výpočet zastaví hlídání v solve_ivp). Model v Simulinku
+# proto má MaxStep 0,01 dne; base.yaml má max_step 0,1 dne. Modely SIR, SIRS a SEIRS
+# s konstantním přenosem se bez omezení kroku jen mírně odchýlí.
+# Spuštění: python main.py configs/experiment_reference_no_max_step.yaml
+
+reference:
+  max_step: 0.0       # největší krok [den]; 0 = bez omezení
