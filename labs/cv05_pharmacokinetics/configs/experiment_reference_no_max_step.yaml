@@ -1,0 +1,10 @@
+# Experiment (ukázka, proč je omezení kroku nutné): solve_ivp bez omezení největšího kroku
+# (max_step 0, jako ode45 ve výchozím nastavení) a bez dělení na úseky. Mezi dávkami
+# koncentrace klesá pomalu, řešič volí dlouhé kroky a krátké infúze přeskočí. Model
+# v Simulinku proto má MaxStep 0,01 a stejná hodnota je výchozí v base.yaml.
+#   python main.py configs/experiment_meronem_1g.yaml configs/experiment_reference_no_max_step.yaml
+# Spuštění: python main.py configs/experiment_reference_no_max_step.yaml
+
+reference:
+  max_step: 0.0         # největší krok [h]; 0 = bez omezení
+  split: false

@@ -1,0 +1,16 @@
+# Experiment: teofylin i.v., úvodní dávka a udržovací infúze aminofylinu, dospělý nekuřák.
+# SYNTOPHYLLIN 24 mg/ml (SÚKL 0000610, revize SPC 17. 9. 2021): 10 ml obsahuje
+# aminophyllinum 240 mg (tj. theophyllinum 205,7 mg), podíl teofylinu 205,7/240 = 0,857;
+# bod 4.2: „Úvodní dávka je 6 mg/ kg tělesné hmotnosti … pomalou intravenózní injekcí“;
+# tabulka „Udržovací dávka aminofylinu mg/kg tělesné hmotnosti“, dospělí nekuřáci 0,7
+# (1 – 12 hod) a 0,5 (>12 hod). Záhlaví tabulky neuvádí „/h“; jako rychlost infúze
+# v mg/(kg·h) ji vykládá cvičení (stejně jako „1 až 1,5 mg/kg/h“ u novorozenců v bodě
+# 4.2) [interpretace]. Bod 5.2: distribuční objem průměrně 0,45 l/kg,
+# terapeutické koncentrace 10–20 mg/l. Poločas 7–9 h u dospělých astmatiků nekuřáků
+# uvádí SPC Euphyllin CR N 200 mg (SÚKL 0253478, revize 13. 8. 2025, bod 5.2); zvolen
+# střed 8 h. Úvodní dávka se podá v čase 0 a infúze začíná současně.
+# Spuštění: python main.py configs/experiment_theophylline.yaml
+
+loading:
+  enabled: true
+  name: teofylin (aminofylin i.v.), nekuřák

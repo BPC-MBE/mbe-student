@@ -1,0 +1,109 @@
+# Konfigurace cvičení 5: farmakokinetické modely. Základ má normované hodnoty modelu
+# v Simulinku (k0/Vd = 1, ke = 1, c(0) = 1, resp. 0; D80); konkrétní léčiva jsou
+# experimenty: python main.py configs/experiment_<název>.yaml
+#
+# Jednotky: čas v hodinách, objem v litrech, dávka v mg (nitrosvalová injekce v jednotkách
+# sekce intramuscular), koncentrace v mg/l = μg/ml, clearance v ml/min (jako v SPC).
+#
+# Model v Simulinku mbe_cv5_jednokompartment_reseni.slx (R2020a) obsahuje tři části:
+#   „Infuse“: Constant (1) → Sum (|+-) → Integrator (počáteční podmínka 0) = c;
+#     c → Gain (1) → záporný vstup Sum; c → Scope „Infuse“  (dc/dt = 1 − c, c(0) = 0);
+#   „Bolus“: Constant1 (0) → Sum1 (|+-) → Integrator1 (1) → Gain1 (1) → Sum1; Scope
+#     „Bolus“  (dc/dt = −c, c(0) = 1);
+#   „Opakovaná infuse“: Pulse Generator (Time based, Amplitude 2000/20, Period 8,
+#     PulseWidth (0.5/8)*100 %, PhaseDelay 0) → Sum2 (|+-) → Integrator2 (0) → Gain2
+#     (0.615) → Sum2; Integrator2 → Mux → Scope; Integrator2 → Integrator3 → Display
+#     „Integrace po jednu periodu (t=8 hod)“ (ve skutečnosti AUC 0–56 h). Parametry
+#     opakované infúze jsou v experiment_meronem_1g.yaml.
+# Řešič modelu: VariableStepAuto, RelTol 1e-3, AbsTol auto, MaxStep 0,01, StopTime 56.
+
+solver:               # vlastní integrátor (integrators.py, continuity gate)
+  method: rk4         # euler | rk2 | rk4
+  h: 0.01             # krok [h]; libovolný kladný
+  split: true         # integrace po úsecích mezi hranami dávkování (začátek a konec
+                      # infúze); false = přes hrany (ukázka v experiment_no_split.yaml)
+
+reference:            # solve_ivp, obdoba řešiče modelu v Simulinku
+  method: RK45        # RK45 | RK23 | DOP853 | Radau | BDF | LSODA
+  rtol: 1.0e-3        # relativní tolerance (Simulink RelTol; výchozí hodnota solve_ivp)
+  atol: 1.0e-6        # absolutní tolerance [mg/l] (výchozí hodnota solve_ivp)
+  max_step: 0.01      # největší krok [h] (Simulink MaxStep); 0 = bez omezení (ukázka
+                      # v experiment_reference_no_max_step.yaml)
+  split: true         # integrace po úsecích mezi hranami dávkování
+
+basic:                # nitrožilní injekce (bolus) a infúze; Simulink „Bolus“ a „Infuse“
+  ke: 1.0             # rychlostní konstanta eliminace [h^-1] (Gain, Gain1: 1)
+  c0: 1.0             # koncentrace po nitrožilní injekci c(0) [mg/l] (Integrator1: 1)
+  rate: 1.0           # rychlost infúze k0/Vd [mg/(l·h)] (Constant: 1)
+  t_end: 10.0         # konec simulace [h] (zvoleno: 10 časových konstant 1/ke)
+
+infusion:             # opakovaná infúze; normované hodnoty (přívod 1 mg/(l·h) po dobu
+                      # 0,5 h á 8 h jako časování bloku Pulse Generator)
+  name: normované hodnoty
+  weight: 1.0         # hmotnost [kg]
+  volume_per_kg: 1.0  # distribuční objem [l/kg] (Vd = 1 l)
+  clearance: null     # clearance [ml/min]; null = zadává se ke
+  ke: 1.0             # rychlostní konstanta eliminace [h^-1]
+  dose: 0.5           # dávka [mg]: u = D/(Vd·t_inf) = 1 mg/(l·h)
+  infusion_time: 0.5  # doba infúze t_inf [h] (PulseWidth (0.5/8)*100 % z periody 8 h)
+  interval: 8.0       # dávkovací interval τ [h] (Period 8)
+  t_end: 24.0         # konec simulace [h] (tři dávky)
+
+renal:                # výpadek funkce ledvin (SPC Meronem; zapínají experimenty Meronem)
+  enabled: false
+  auc_factors: []     # kolikrát vzroste AUC (clearance klesne stejně)
+  dose_fractions: []  # upravená dávka jako podíl jednotkové dávky
+  intervals: []       # upravený dávkovací interval [h]
+  t_end: 96.0         # konec simulace [h]
+
+loading:              # úvodní dávka a udržovací infúze (zapínají experimenty s teofylinem)
+  enabled: false
+  name: teofylin
+  volume_per_kg: 0.45 # distribuční objem [l/kg]
+  half_life: 8.0      # biologický poločas eliminace [h]
+  salt_factor: 0.857  # podíl teofylinu v aminofylinu [-]
+  loading_dose: 6.0   # úvodní dávka aminofylinu [mg/kg]
+  rates: [0.7, 0.5]   # udržovací infúze aminofylinu [mg/(kg·h)]
+  rate_times: [0.0, 12.0]  # začátky rychlostí [h]
+  t_end: 72.0         # konec simulace [h]
+  target_low: 10.0    # terapeutické rozmezí [mg/l]
+  target_high: 20.0
+
+intramuscular:        # nitrosvalová injekce Penicilinu G, model sval → plazma (zadání 6)
+  name: Penicilin G
+  dose: 1.0e+6        # dávka [m.j.] (prezentace s. 17: 1·10⁶ m.j.)
+  unit: m.j.          # jednotka dávky; koncentrace v m.j./ml
+  weight: 80.0        # hmotnost [kg] (Simulink: 1e6/(0.35*80*1000))
+  volume: 28.0        # distribuční objem [l] = 0,35 l/kg · 80 kg (s. 17: 0,3–0,4 l/kg)
+  k12: 2.0            # přestup sval → plazma [h^-1]: VÝCHOZÍ ODHAD, ne řešení (úkol:
+                      # nalezněte hodnoty, které splní tabulku)
+  ke: 1.0             # eliminace [h^-1]: VÝCHOZÍ ODHAD, ne řešení
+  t_end: 8.0          # konec simulace [h] (Simulink StopTime 8)
+  table_t: [0.5, 1.0, 4.0, 6.0, 8.0]    # časy tabulky [h] (s. 17)
+  table_low: [20.0, 18.0, 1.5, 0.2, 0.05]   # koncentrace v plazmě od [m.j./ml]
+  table_high: [28.0, 24.0, 3.0, 0.6, 0.07]  # do [m.j./ml]; v 8 h upraveno z 0,08–0,11
+                      # (D80: s původní hodnotou nemá zadání spolu s poločasem řešení)
+  peak_time_range: [0.25, 0.5]   # maximum za 15–30 min (s. 17; SPC Penicilin G BBP 5.2)
+  half_life_range: [0.70, 0.85]  # poločas eliminace [h] (D80: terminální poločas z i.v.
+                      # dat SPC Penicilin G BBP 5.2 je 0,775 h)
+
+fit:                  # odhad parametrů (rozšiřující úkol): data = středy rozmezí tabulky
+  initial: [30.0, 2.0, 0.5]   # počáteční odhad [c0 [m.j./ml], k12 [h^-1], ke [h^-1]]
+
+plotting:
+  figsize: [11.0, 5.0] # velikost grafu [palce]; výška se násobí podle počtu os
+  font_size: 12       # velikost písma popisků [pt]
+  colors:
+    numerical: blue   # vlastní integrátor
+    reference: red    # solve_ivp
+    analytical: black # analytické řešení
+    dosing: black     # přívod u(t)
+    table: green      # tabulka zadání
+    target: green     # terapeutické rozmezí
+    fit: purple       # data pro odhad parametrů
+    renal0: black     # výpadek ledvin: normální funkce a stupně 1–3
+    renal1: blue
+    renal2: orange
+    renal3: red
+  save: true          # uložit grafy (PNG) a použitou konfiguraci do output/<experiment>/
+  dpi: 150            # rozlišení uložených grafů [bodů na palec]

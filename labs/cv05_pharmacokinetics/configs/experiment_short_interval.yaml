@@ -1,0 +1,7 @@
+# Experiment: normovaná opakovaná infúze s dávkovacím intervalem 1 h místo 8 h. Další dávka
+# přijde dřív, než se léčivo eliminuje, a koncentrace kumuluje: v ustáleném stavu kmitá mezi
+# dvěma hodnotami (kumulační faktor R = 1/(1 − e^(−ke·τ)) = 1,582).
+# Spuštění: python main.py configs/experiment_short_interval.yaml
+
+infusion:
+  interval: 1.0         # dávkovací interval [h]

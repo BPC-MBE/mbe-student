@@ -1,0 +1,6 @@
+# Experiment: Eulerova metoda místo RK4 se stejným krokem 0,01 h. Odchylka od přesného
+# řešení je o několik řádů větší než u RK4.
+# Spuštění: python main.py configs/experiment_method_euler.yaml
+
+solver:
+  method: euler

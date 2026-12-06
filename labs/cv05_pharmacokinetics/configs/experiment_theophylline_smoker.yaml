@@ -1,0 +1,11 @@
+# Experiment: teofylin i.v. jako experiment_theophylline.yaml, dospělý kuřák. SYNTOPHYLLIN
+# 24 mg/ml (SÚKL 0000610), bod 4.2: udržovací dávka aminofylinu dospělí kuřáci 1 (1–12 h)
+# a 0,8 mg/kg (> 12 h); poločas 4–5 h u kuřáků (SPC Euphyllin CR N 200 mg, SÚKL 0253478,
+# bod 5.2), zvolen střed 4,5 h.
+# Spuštění: python main.py configs/experiment_theophylline_smoker.yaml
+
+loading:
+  enabled: true
+  name: teofylin (aminofylin i.v.), kuřák
+  half_life: 4.5
+  rates: [1.0, 0.8]
