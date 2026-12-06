@@ -8,7 +8,8 @@ Vstupy jsou dva stromy:
 
 Výstup (kořen webu, větev ``gh-pages``):
 
-- ``index.html``: rozcestník (přednášky, cvičení, šablony, příklady, klonování),
+- ``index.html``: rozcestník (přednášky, cvičení, šablony, příklady, klonování,
+  odkaz na doplňkové materiály),
 - ``labs/<cvičení>/``: stránka cvičení z ``README.md`` a soubory cvičení (odkazy
   z README tak fungují i na webu),
 - ``downloads/<cvičení>.zip``: šablona cvičení ke stažení,
@@ -39,6 +40,7 @@ from pathlib import Path
 SITE_URL = "https://bpc-mbe.github.io/mbe-student/"
 REPO_URL = "https://github.com/BPC-MBE/mbe-student"
 SITE_NAME = "BPC-MBE – Modely v biologii a epidemiologii"
+SUPPLEMENTARY_URL = "https://github.com/BPC-UIM/doplnkove-materialy"
 LAB_RE = re.compile(r"^cv(\d{2})_[a-z0-9_]+$")
 LECTURE_RE = re.compile(r"^Lecture_(\d)\.pdf$")
 EXAMPLE_RE = re.compile(r"^examples_(\d{2})_([a-z0-9_]+)\.pdf$")
@@ -136,6 +138,10 @@ def index_markdown(labs: list[tuple[str, str]], lectures: list[str],
         out += [_md_table(["Sada", "PDF zadání"], rows), ""]
     else:
         out += ["Příklady zatím nejsou zveřejněny.", ""]
+    out += ["## Doplňkové materiály", "",
+            "Nepovinné doplňkové materiály k praktickému programování v Pythonu (git "
+            "a GitHub, psaní a testování kódu, struktura projektu) jsou dostupné ve "
+            f"[veřejném repozitáři]({SUPPLEMENTARY_URL}).", ""]
     return "\n".join(out)
 
 
