@@ -8,8 +8,8 @@ Popis:
     Testy výstupů běhu a grafů (D77): název podadresáře output/<experiment>/, uložená
     konfigurace a meze os. Každý vykreslený průběh, který nediverguje, leží celý v grafu
     a určuje meze; časová osa pokrývá celý vykreslený interval. Poznámku „(mimo rozsah)“
-    smí mít jen průběh vlastního integrátoru, který diverguje nebo se výrazně odchýlí od
-    přesného řešení (práh 5 % rozsahu reference); v základní konfiguraci a ve všech
+    smí mít jen průběh vlastního integrátoru, který diverguje, tj. překročí rozsah přesného
+    řešení o víc než jeho šířku (práh 100 %, D78); v základní konfiguraci a ve všech
     experimentech v configs/ žádný, v záměrně nestabilním případě (Euler, h = 0,015 s)
     právě průběhy dvoubuněčného modelu.
     Testy nezávisí na stavu studentských úkolů: nedoplněný úkol jen ubere grafy
@@ -43,7 +43,7 @@ student_task = pytest.mark.xfail(raises=NotImplementedError, strict=False,
                                  reason="Studentský úkol zatím není doplněn.")
 
 # Záměrně divergující případ: Eulerova metoda je pro dvoubuněčný model stabilní jen pro
-# h < 0,0105 s; s h = 0,015 s kmity rostou (P1 řádově 10⁵ mmHg), solve_ivp je přesný.
+# h < 0,0125 s; s h = 0,015 s kmity rostou (P1 řádově 10⁵ mmHg), solve_ivp je přesný.
 UNSTABLE = "solver:\n  method: euler\n  h: 0.015\n"
 # Průběhy, které smějí mít poznámku „(mimo rozsah)“: (případ, graf, popisek bez poznámky).
 # Ve všech ostatních grafech a ve všech konfigurovaných experimentech žádný.
@@ -196,10 +196,10 @@ class TestFitAxes:
         check_axes("syntetický graf", ax)
         plt.close(fig)
 
-    @pytest.mark.parametrize("excess, flagged", [(0.03, False), (0.10, True)])
+    @pytest.mark.parametrize("excess, flagged", [(0.6, False), (1.5, True)])
     def test_divergence_threshold(self, excess: float, flagged: bool) -> None:
-        # Práh DIVERGENCE_TOL = 5 % šířky rozsahu přesné reference: průběh 3 % nad
-        # referencí poznámku nedostane a určuje meze, průběh 10 % nad ní ji dostane.
+        # Práh DIVERGENCE_TOL = 100 % šířky rozsahu přesné reference (D78): průběh 60 % šířky
+        # nad rozsahem poznámku nedostane a určuje meze, průběh 150 % nad ním ji dostane.
         t = np.linspace(0.0, 2.0, 201)
         ref = 100 + 20 * np.sin(2 * np.pi * t)                  # rozsah 80–120, šířka 40
         fig, ax = plt.subplots()
@@ -277,6 +277,7 @@ class TestFitAxes:
             check_axes("cv04_celularni_model", ax)
 
 
+@pytest.mark.usefixtures("cached_model_runs")   # zrychlení, viz conftest.py
 class TestBackflowReference:
     @student_task
     @pytest.mark.parametrize("overlay, accurate", [(None, True),
@@ -306,6 +307,7 @@ class TestBackflowReference:
             assert np.all(np.isfinite(p_ref)) and p_ref.size > 1
 
 
+@pytest.mark.usefixtures("cached_model_runs")   # zrychlení, viz conftest.py
 class TestAxisLimits:
     @pytest.mark.parametrize("case", CASES, ids=case_id)
     def test_all_figures(self, case: Path | str | None, figures, tmp_path: Path) -> None:

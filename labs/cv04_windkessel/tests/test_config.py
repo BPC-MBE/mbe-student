@@ -133,6 +133,7 @@ class TestConfig:
             load_config(*CONFIG_FILES, tmp_path)
 
 
+@pytest.mark.usefixtures("cached_model_runs")   # zrychlení, viz conftest.py
 class TestMain:
     def test_runs(self, tmp_path: Path, capsys) -> None:
         # Kód 0 i s nedokončenými úkoly (vypíší se hlášky „Úkol:“). Výstupy jdou do

@@ -13,6 +13,8 @@ Popis:
 
 from __future__ import annotations
 
+from pathlib import Path
+
 import numpy as np
 import pytest
 import sympy as sp
@@ -57,16 +59,17 @@ class TestCheckedResults:
         m = sp.eye(2)
         assert app.checked_jacobian(m, STATES) is m
 
-    def test_phase_reports_tuples(self, cfg, monkeypatch) -> None:
+    def test_phase_reports_tuples(self, cfg, monkeypatch, tmp_path: Path) -> None:
         # Náhradní Jacobiho matice: test nezávisí na úkolu jacobian.
         monkeypatch.setattr(app, "jacobian", lambda rhs, states: sp.eye(2))
         monkeypatch.setattr(app, "equilibria", lambda rhs, states: [(0, 0)])
         with pytest.raises(NotImplementedError, match="dict=True"):
-            app.phase_equilibria(cfg)
+            app.phase_equilibria(cfg, tmp_path)
 
 
 class TestPartialMethods:
-    def test_missing_method_is_reported_once(self, cfg, monkeypatch, capsys) -> None:
+    def test_missing_method_is_reported_once(self, cfg, monkeypatch, capsys,
+                                             tmp_path: Path) -> None:
         # RK4 „není doplněná“: fáze vypíše hlášku jednou a ostatní metody dokončí.
         # Model i integrátory jsou náhradní (x' = −x, DummyIntegrator), test proto
         # nezávisí na studentských úkolech.
@@ -77,7 +80,7 @@ class TestPartialMethods:
         monkeypatch.setattr(app, "load_integrator",
                             lambda method: Missing() if method == "rk4" else DummyIntegrator())
         monkeypatch.setattr(app, "make_lv_rhs", lambda *args: (lambda t, y: -y))
-        app.phase_compare(cfg)
+        app.phase_compare(cfg, tmp_path)
         out = capsys.readouterr().out
         assert out.count("Úkol: Doplňte krok RK4") == 1
         assert "Eulerova metoda: P(200)" in out and "2. řádu: P(200)" in out
@@ -99,13 +102,13 @@ class TestFormatting:
 
 
 class TestAutomatonPhase:
-    def test_reports_stop(self, cfg, monkeypatch, capsys) -> None:
+    def test_reports_stop(self, cfg, monkeypatch, capsys, tmp_path: Path) -> None:
         # Vymření obou populací ohlásí fáze větou a vypíše poslední iteraci.
         from predator_prey import automaton
         empty = automaton.initial_grid(4, 0, 0, np.random.default_rng(0))
         run = automaton.AutomatonRun(empty, empty, np.array([0, 0, 0]), np.array([1, 0, 0]), 1)
         monkeypatch.setattr(app, "simulate_automaton", lambda *args: run)
         monkeypatch.setattr(app, "plot_automaton", lambda *args: None)
-        app.phase_automaton(cfg)
+        app.phase_automaton(cfg, tmp_path)
         out = capsys.readouterr().out
         assert "Simulace skončila po iteraci 1: obě populace vymřely" in out

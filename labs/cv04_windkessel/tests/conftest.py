@@ -7,7 +7,11 @@ a spustit i tehdy, když studentův ``integrators.py`` chybí, není doplněný 
 
 from __future__ import annotations
 
+import contextlib
+import copy
+import io
 import math
+import warnings
 from collections.abc import Callable
 from pathlib import Path
 
@@ -75,6 +79,81 @@ def output_to_tmp(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     import main
 
     monkeypatch.setattr(main, "OUTPUT_ROOT", tmp_path / "output")
+
+
+# Sekce konfigurace, které čte app.run_model (krok, metoda, čas, nastavení solve_ivp).
+RUN_MODEL_SECTIONS = frozenset({"solver", "time", "reference"})
+
+
+class RecordingConfig:
+    """Obal konfigurace, který zaznamená čtené sekce (atributy nejvyšší úrovně)."""
+
+    def __init__(self, cfg) -> None:
+        self._cfg, self.sections = cfg, set()
+
+    def __getattr__(self, name: str):
+        self.sections.add(name)
+        return getattr(self._cfg, name)
+
+
+class _OrderedMessages(set):
+    """Množina vypsaných hlášek (``printed`` v app.py), která si pamatuje jejich pořadí."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.order: list[str] = []
+
+    def add(self, message: str) -> None:
+        if message not in self:
+            self.order.append(message)
+        super().add(message)
+
+
+@pytest.fixture(scope="session")
+def _model_runs() -> dict:
+    return {}
+
+
+@pytest.fixture
+def cached_model_runs(_model_runs: dict, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Zrychlení testů (STYLE.md §4): ``app.run_model`` spočítá každou simulaci jen jednou
+    za běh pytestu.
+
+    Klíč tvoří vše, co ``run_model`` čte: model, parametry, metoda, sekce ``solver``,
+    ``time`` a ``reference`` a funkce ``app.load_integrator`` (jiný integrátor = jiný
+    klíč). Že ``run_model`` nečte jiné sekce konfigurace, ověří ``RecordingConfig``.
+    Hlášky (``Úkol:`` …) a varování výpočtu se při každém volání zopakují stejně jako
+    bez mezipaměti; vrací se hluboká kopie, takže fáze sdílená pole nezmění. Výpočet
+    tedy proběhne kódem cvičení, jen se neopakuje pro konfigurace se stejnými vstupy.
+    """
+    from windkessel import app
+
+    original = app.run_model
+
+    def run_model(name, params, cfg, printed, method=None):
+        key = (name, params, method or cfg.solver.method, cfg.solver, cfg.time,
+               cfg.reference, app.load_integrator)
+        if key not in _model_runs:
+            recorder, messages = RecordingConfig(cfg), _OrderedMessages()
+            with warnings.catch_warnings(record=True) as caught, \
+                    contextlib.redirect_stdout(io.StringIO()):
+                warnings.simplefilter("always")
+                run = original(name, params, recorder, messages, method)
+            assert recorder.sections <= RUN_MODEL_SECTIONS, (
+                f"run_model čte i sekce {sorted(recorder.sections - RUN_MODEL_SECTIONS)}; "
+                "doplňte je do RUN_MODEL_SECTIONS a do klíče mezipaměti.")
+            _model_runs[key] = (run, messages.order, [(str(w.message), w.category)
+                                                      for w in caught])
+        run, messages, caught = _model_runs[key]
+        for message in messages:        # jako app.attempt: každá hláška jednou za fázi
+            if message not in printed:
+                printed.add(message)
+                print(message)
+        for message, category in caught:
+            warnings.warn(message, category, stacklevel=2)
+        return copy.deepcopy(run)
+
+    monkeypatch.setattr(app, "run_model", run_model)
 
 
 @pytest.fixture

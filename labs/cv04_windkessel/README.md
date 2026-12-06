@@ -484,11 +484,12 @@ i `config.yaml`, tj. konfigurace, se kterou běh proběhl (základ sloučený s 
 Každý běh grafy a konfiguraci přepíše. Ukládání vypíná `plotting.save: false`.
 
 Meze os se určují z vykreslených průběhů. Výjimkou je průběh vlastního integrátoru, který
-diverguje nebo se výrazně odchýlí od přesného řešení: má neplatné hodnoty nebo překročí
-rozsah přesného řešení `solve_ivp` (s omezeným krokem) o více než 5 % jeho šířky. Nastává
-to při nestabilním kroku, ale i u stabilní, avšak nepřesné metody (např. průtok spojkou
-$Q_{12}$ dvoubuněčného modelu při Eulerově metodě s krokem $h = 0{,}005$ s). Takový průběh
-meze neurčuje, v grafu je oříznutý a v legendě má poznámku „(mimo rozsah)“.
+diverguje: má neplatné hodnoty nebo překročí rozsah přesného řešení `solve_ivp` (s omezeným
+krokem) o více než celou jeho šířku. Takový průběh meze neurčuje, v grafu je oříznutý
+a v legendě má poznámku „(mimo rozsah)“. Nastává to při nestabilním kroku (např. Eulerova
+metoda s krokem $h = 0{,}015$ s u dvoubuněčného modelu). Odchylka stabilní, avšak nepřesné
+metody (např. průtok spojkou $Q_{12}$ dvoubuněčného modelu při Eulerově metodě s krokem
+$h = 0{,}005$ s) se zobrazí celá.
 
 ## Kontrola
 

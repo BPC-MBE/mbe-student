@@ -212,11 +212,13 @@ $$\tau_{n+1} = \tau_n - k \cdot (\tau_n - \tau_p) \cdot \Delta t .$$
 | `cooling/model.py` | pravá strana modelu, analytické a symbolické řešení | `cooling_rhs`, `analytical_solution`, `symbolic_solution` |
 | `cooling/solver.py` | simulace vlastním integrátorem a funkcí `solve_ivp` | – |
 | `cooling/app.py` | fáze cvičení (výpisy, výpočty) | – |
-| `cooling/plotting.py` | grafy | – |
+| `cooling/plotting.py` | grafy, meze os | – |
+| `cooling/output.py` | výstupy běhu: adresář `output/<experiment>/` a uložení konfigurace | – |
 | `cooling/config.py` | načtení a kontrola konfigurace | – |
 | `configs/base.yaml` | výchozí hodnoty podle zadání | – |
 | `configs/experiment_*.yaml` | experimenty: přepisují jen vybrané hodnoty | – |
 | `tests/` | testy (`python -m pytest`) | – |
+| `output/` | grafy a konfigurace posledního běhu každého experimentu (vytváří `main.py`) | – |
 
 Soubor `integrators.py` je ve všech cvičeních stejný. V tomto cvičení se doplňuje funkce
 `euler_step`, ve cvičení 2 funkce `rk2_step` a `rk4_step`. V dalších cvičeních se soubor
@@ -270,7 +272,10 @@ kratší a výsledek je k dispozici přesně v čase konce simulace.
       h: 0.2
     ```
 
-    Spuštění: `python main.py configs\muj_experiment.yaml`.
+    Spuštění: `python main.py configs\muj_experiment.yaml`. Název souboru bez přípony je
+    zároveň názvem adresáře výstupů v `output/`, smí proto obsahovat jen písmena bez
+    diakritiky, číslice a znaky `_`, `-`, `.` a nesmí začínat tečkou; jiný název program
+    odmítne hláškou `Chyba konfigurace`.
 
     Hodnoty, se kterými výpočet nefunguje (např. krok $h \le 0$), program odmítne hláškou
     `Chyba konfigurace`. Hodnoty mimo předpoklad zadání program přijme a vypíše upozornění:
@@ -293,8 +298,18 @@ Spuštění cvičení a testů z adresáře cvičení:
 .venv\Scripts\python -m pytest
 ```
 
-Grafy se zobrazí v okně. Pro uložení do adresáře `graphs/` nastavte v konfiguraci
-`plotting.save: true`.
+Grafy se zobrazí v okně a uloží se jako PNG do adresáře `output/<experiment>/`: bez
+argumentu do `output/base/`, s experimentem `configs\experiment_step_1h.yaml` do
+`output/experiment_step_1h/` (název souboru bez přípony). Do téhož adresáře se uloží
+i `config.yaml`, tj. konfigurace, se kterou běh proběhl (základ sloučený s experimentem).
+Každý běh grafy a konfiguraci přepíše. Ukládání vypíná `plotting.save: false`.
+
+Meze os se určují z vykreslených průběhů. Výjimkou je diskrétní simulace, která diverguje:
+má neplatné hodnoty nebo překročí rozsah analytického řešení o více než celou jeho šířku.
+Nastává to při příliš velkém kroku (`configs\experiment_step_5h.yaml`). Takový průběh meze
+neurčuje, v grafu je oříznutý a v legendě má poznámku „(mimo rozsah)“. Překmitávání teploty
+okolí s krokem 3 h (`configs\experiment_step_3h.yaml`) tuto mez nepřekročí a v grafu je
+celé.
 
 ## Kontrola
 

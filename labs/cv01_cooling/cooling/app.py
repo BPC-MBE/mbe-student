@@ -1,7 +1,8 @@
 """Fáze cvičení 1; spouští je ``main.py`` v pořadí podle zadání.
 
 Každá fáze si spočítá, co potřebuje, a nedokončený úkol (``NotImplementedError``)
-ukončí jen tuto fázi.
+ukončí jen tuto fázi. Fáze dostává konfiguraci a adresář výstupů běhu
+(``output/<experiment>/``), do kterého ukládá grafy.
 """
 
 from __future__ import annotations
@@ -16,7 +17,6 @@ from .model import analytical_solution, symbolic_solution, symbolic_to_function
 from .plotting import plot_comparison
 from .solver import load_integrator, simulate, simulate_reference
 
-GRAPHS_DIR = Path(__file__).resolve().parents[1] / "graphs"
 METHOD_LABELS = {"euler": "Eulerova metoda", "rk2": "RK2", "rk4": "RK4"}
 
 
@@ -26,7 +26,7 @@ def fine_grid(t_end: float, h_plot: float) -> np.ndarray:
     return np.linspace(0.0, t_end, n + 1)
 
 
-def phase_symbolic(cfg: AppConfig) -> None:
+def phase_symbolic(cfg: AppConfig, out_dir: Path) -> None:
     """Fáze 1: symbolické řešení (sympy) a jeho shoda s analytickým řešením."""
     print("== Symbolické řešení (sympy) ==")
     expr = symbolic_solution()
@@ -39,7 +39,7 @@ def phase_symbolic(cfg: AppConfig) -> None:
     print(f"Největší rozdíl od analytického řešení na [0; {cfg.time.t_end:g}] h: {diff:.3g} °C")
 
 
-def phase_simulation(cfg: AppConfig) -> None:
+def phase_simulation(cfg: AppConfig, out_dir: Path) -> None:
     """Fáze 2: diskrétní simulace vlastním integrátorem a tabulka hodnot."""
     s, m = cfg.solver, cfg.model
     print(f"\n== Diskrétní simulace: {METHOD_LABELS[s.method]}, h = {s.h:g} h ==")
@@ -57,7 +57,7 @@ def phase_simulation(cfg: AppConfig) -> None:
     print(f"τ({t[-1]:g} h) = {tau[-1]:.6f} °C")
 
 
-def phase_compare(cfg: AppConfig) -> None:
+def phase_compare(cfg: AppConfig, out_dir: Path) -> None:
     """Fáze 3: srovnání s analytickým řešením a solve_ivp v jednom grafu.
 
     Pořadí výpočtů odpovídá pořadí úkolů: analytické řešení, spojitá simulace
@@ -80,7 +80,7 @@ def phase_compare(cfg: AppConfig) -> None:
     print(f"{METHOD_LABELS[s.method]} (h = {s.h:g} h): {len(t)} bodů, "
           f"největší odchylka {err_num:.3g} °C")
 
-    plot_comparison(cfg.plotting, GRAPHS_DIR, METHOD_LABELS[s.method], s.h, t, tau,
+    plot_comparison(cfg.plotting, out_dir, METHOD_LABELS[s.method], s.h, t, tau,
                     t_ana, tau_ana, t_ref, tau_ref, ref.method)
 
 

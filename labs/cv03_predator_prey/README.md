@@ -284,11 +284,13 @@ zopakovat.
 | `predator_prey/automaton.py` | populační celulární automat | `wolves_step`, `sheep_step` |
 | `predator_prey/solver.py` | simulace vlastním integrátorem a funkcí `solve_ivp` | – |
 | `predator_prey/app.py` | fáze cvičení (výpisy, výpočty) | – |
-| `predator_prey/plotting.py` | grafy | – |
+| `predator_prey/plotting.py` | grafy, meze os | – |
+| `predator_prey/output.py` | výstupy běhu: adresář `output/<experiment>/` a uložení konfigurace | – |
 | `predator_prey/config.py` | načtení a kontrola konfigurace | – |
 | `configs/base.yaml` | výchozí hodnoty podle zadání | – |
 | `configs/experiment_*.yaml` | experimenty: přepisují jen vybrané hodnoty | – |
 | `tests/` | testy (`python -m pytest`) | – |
+| `output/` | grafy a konfigurace posledního běhu každého experimentu (vytváří `main.py`) | – |
 
 Soubor `integrators.py` je ve všech cvičeních stejný. Nejdřív ho nahraďte svým souborem
 `integrators.py` z cvičení 2 (zkopírujte celý soubor; obsahuje doplněné funkce
@@ -386,10 +388,13 @@ $r = 0{,}4$, $a = 0{,}03$, $b = 0{,}1$, $s = 0{,}1$, $P(0) = 100$, $Q(0) = 10$.
       stop: 0.3
     ```
 
-    Spuštění: `python main.py configs\muj_experiment.yaml`. Hodnoty, se kterými výpočet
-    nefunguje (např. krok $h \le 0$, záporná počáteční populace nebo pravděpodobnost mimo
-    interval 0 až 1), program odmítne hláškou `Chyba konfigurace`. Nekladné parametry
-    modelů výpočet nezastaví, program na ně upozorní.
+    Spuštění: `python main.py configs\muj_experiment.yaml`. Název souboru bez přípony je
+    zároveň názvem adresáře výstupů v `output/`, smí proto obsahovat jen písmena bez
+    diakritiky, číslice a znaky `_`, `-`, `.` a nesmí začínat tečkou; jiný název program
+    odmítne hláškou `Chyba konfigurace`. Hodnoty, se kterými výpočet nefunguje (např. krok
+    $h \le 0$, záporná počáteční populace nebo pravděpodobnost mimo interval 0 až 1),
+    program odmítne hláškou `Chyba konfigurace`. Nekladné parametry modelů výpočet
+    nezastaví, program na ně upozorní.
 
 ## Spuštění
 
@@ -408,8 +413,20 @@ Spuštění cvičení a testů z adresáře cvičení:
 .venv\Scripts\python -m pytest
 ```
 
-Grafy se zobrazí v okně. Pro uložení do adresáře `graphs/` nastavte v konfiguraci
-`plotting.save: true`.
+Grafy se zobrazí v okně a uloží se jako PNG do adresáře `output/<experiment>/`: bez
+argumentu do `output/base/`, s experimentem `configs\experiment_step_0_5.yaml` do
+`output/experiment_step_0_5/` (název souboru bez přípony). Do téhož adresáře se uloží
+i `config.yaml`, tj. konfigurace, se kterou běh proběhl (základ sloučený s experimentem).
+Každý běh grafy a konfiguraci přepíše. Ukládání vypíná `plotting.save: false`.
+
+Meze os se určují z vykreslených průběhů. Výjimkou je průběh metody s pevným krokem
+(Eulerova metoda, RK2, RK4), který diverguje: má neplatné hodnoty nebo překročí rozsah
+přesného řešení (`solve_ivp` s malou tolerancí, v grafu se nevykresluje) o více než celou
+jeho šířku. Ve fázovém a Cobweb diagramu se to posuzuje v obou osách. Nastává to u Eulerovy
+metody s krokem 0,5 roku a 1 rok (`configs\experiment_step_0_5.yaml`,
+`configs\experiment_step_1.yaml`). Takový průběh meze neurčuje, v grafu je oříznutý
+a v legendě má poznámku „(mimo rozsah)“. Ostatní průběhy, ve fázovém diagramu celé smyčky,
+leží v grafu celé; spirála Eulerovy metody s výchozím krokem 0,1 roku tuto mez nepřekročí.
 
 ## Kontrola
 

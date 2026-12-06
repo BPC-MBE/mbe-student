@@ -60,6 +60,21 @@ def dummy_integrator() -> DummyIntegrator:
     return DummyIntegrator()
 
 
+@pytest.fixture(autouse=True)
+def output_to_tmp(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Testy nezapisují do adresáře ``output/`` cvičení: ``main.py`` ukládá výstupy běhu
+    do dočasného adresáře testu (``tmp_path/output``).
+
+    Nejde-li ``main.py`` načíst (např. syntaktická chyba v modelu), žádný test ho nespustí;
+    fixture pak nic nemění, aby neshodila testy, které balík cvičení nepotřebují (testy gate).
+    """
+    try:
+        import main
+    except Exception:  # chybu ohlásí testy, které main.py potřebují
+        return
+    monkeypatch.setattr(main, "OUTPUT_ROOT", tmp_path / "output")
+
+
 @pytest.fixture(scope="session")
 def octave_ref() -> dict[str, np.ndarray]:
     """Reference z běhu ``mbe_cv01_symb_euler_2026.m`` v Octave (klíč ``source`` popisuje původ)."""

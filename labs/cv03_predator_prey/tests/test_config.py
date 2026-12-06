@@ -16,6 +16,7 @@ from pathlib import Path
 import matplotlib
 import pytest
 
+from predator_prey import app
 from predator_prey.config import config_warnings, load_config
 from main import CONFIG_FILES, HERE, main
 
@@ -138,19 +139,28 @@ class TestConfig:
             load_config(*CONFIG_FILES, tmp_path)
 
 
+# Celé běhy main.py v testech grafy neukládají (doba běhu); ukládání výstupů ověřuje
+# test_plotting.py a celý běh s uložením spouští tools/check_labs.py.
+NO_SAVE = "plotting:\n  save: false\n"
+
+
 class TestMain:
-    def test_runs(self, capsys) -> None:
+    def test_runs(self, capsys, tmp_path: Path) -> None:
         # Kód 0 i s nedokončenými úkoly (vypíší se hlášky „Úkol:“).
-        assert main([]) == 0
+        assert main([str(overlay(tmp_path, NO_SAVE))]) == 0
         assert "Traceback" not in capsys.readouterr().out
 
     @pytest.mark.filterwarnings("error::RuntimeWarning")
     @pytest.mark.parametrize("name", ["experiment_step_1.yaml"])
-    def test_runs_with_experiment(self, name: str, capsys) -> None:
+    def test_runs_with_experiment(self, name: str, capsys, tmp_path: Path,
+                                  monkeypatch: pytest.MonkeyPatch) -> None:
         # Nestabilní výpočet s velkým krokem (Eulerova metoda s krokem 1 rok) nekončí
         # výjimkou ani varováním numpy o přetečení (varování je zde chybou testu). Kvůli
         # době běhu jen experimenty kroku; všechny experimenty spouští verify_cv03.py.
-        assert main([str(HERE / "configs" / name)]) == 0
+        # Krok solver.h čte jen fáze srovnání metod (PHASE_SECTIONS v test_plotting.py),
+        # ostatní fáze dají totéž co v test_runs.
+        monkeypatch.setattr("main.PHASES", (app.phase_compare,))
+        assert main([str(HERE / "configs" / name), str(overlay(tmp_path, NO_SAVE))]) == 0
         assert "Traceback" not in capsys.readouterr().out
 
     def test_bad_config(self, tmp_path: Path, capsys) -> None:

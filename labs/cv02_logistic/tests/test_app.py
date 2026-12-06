@@ -56,14 +56,15 @@ class TestCheckedSymbolic:
         expr = SYM_K / ((SYM_K / SYM_P0 - 1) * sp.exp(-SYM_R * SYM_T) + 1)
         assert app.checked_symbolic(expr) is expr
 
-    def test_phase_reports_free_constant(self, cfg, monkeypatch) -> None:
+    def test_phase_reports_free_constant(self, cfg, monkeypatch, tmp_path: Path) -> None:
         monkeypatch.setattr(app, "symbolic_solution", lambda: sp.Symbol("C1") * SYM_T)
         with pytest.raises(NotImplementedError, match="C1"):
-            app.phase_symbolic(cfg)
+            app.phase_symbolic(cfg, tmp_path)
 
 
 class TestPartialMethods:
-    def test_missing_method_is_reported_once(self, cfg, monkeypatch, capsys) -> None:
+    def test_missing_method_is_reported_once(self, cfg, monkeypatch, capsys,
+                                             tmp_path: Path) -> None:
         # RK4 „není doplněná“: fáze vypíše hlášku jednou a ostatní metody dokončí.
         # Model i integrátory jsou náhradní (x' = −x, DummyIntegrator), test proto
         # nezávisí na studentských úkolech.
@@ -78,8 +79,8 @@ class TestPartialMethods:
                             lambda t, P0, r, K: P0 * np.exp(-np.asarray(t, dtype=float)))
         monkeypatch.setattr(app, "capacity",
                             lambda t, a, f, b: np.ones_like(np.asarray(t, dtype=float)))
-        app.phase_compare(cfg)
-        app.phase_variable_capacity(cfg)
+        app.phase_compare(cfg, tmp_path)
+        app.phase_variable_capacity(cfg, tmp_path)
         out = capsys.readouterr().out
         assert out.count("Úkol: Doplňte krok RK4") == 2  # jednou v každé fázi
         assert out.count("Eulerova metoda: P(10)") == 2 and out.count("2. řádu: P(10)") == 2
@@ -96,4 +97,3 @@ class TestFineGrid:
     def test_contains_end(self) -> None:
         t = app.fine_grid(10.0, 0.01)
         assert len(t) == 1001 and t[-1] == 10.0
-        assert Path(app.GRAPHS_DIR).name == "graphs"

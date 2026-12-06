@@ -3,7 +3,8 @@
 Každá fáze si spočítá, co potřebuje, a nedokončený úkol (``NotImplementedError``)
 ukončí jen tuto fázi. Fáze srovnání metod jsou výjimkou: hlášku nedokončeného úkolu
 vypíší a pokračují s tím, co už funguje (např. vykreslí Eulerovu metodu a analytické
-řešení, i když RK4 ještě není doplněná).
+řešení, i když RK4 ještě není doplněná). Fáze dostává konfiguraci a adresář výstupů běhu
+(``output/<experiment>/``), do kterého ukládá grafy.
 """
 
 from __future__ import annotations
@@ -22,12 +23,12 @@ from .model import (SYM_K, SYM_P, SYM_P0, SYM_R, SYM_T, analytical_solution, cap
 from .plotting import plot_comparison, plot_variable_capacity, year_unit
 from .solver import load_integrator, make_rhs, simulate, simulate_reference
 
-GRAPHS_DIR = Path(__file__).resolve().parents[1] / "graphs"
 METHOD_LABELS = {"euler": "Eulerova metoda", "rk2": "Rungeova-Kuttova metoda 2. řádu",
                  "rk4": "Rungeova-Kuttova metoda 4. řádu"}
 SHORT_LABELS = {"euler": "Euler", "rk2": "RK2", "rk4": "RK4"}
 
-# Přesné řešení pro výpis odchylek u proměnné kapacity (model nemá analytické řešení).
+# Přesné řešení pro výpis odchylek u proměnné kapacity (model nemá analytické řešení)
+# a pro rozpoznání divergence metod s pevným krokem v grafech (plotting.fit_axes).
 PRECISE = ReferenceConfig(method="DOP853", rtol=1e-10, atol=1e-12, max_step=0.0)
 
 # Pravé strany Malthusova (s. 7) a logistického modelu (s. 10) pro rovnovážné stavy.
@@ -118,7 +119,7 @@ def checked_symbolic(expr: object) -> sp.Expr:
     return expr
 
 
-def phase_symbolic(cfg: AppConfig) -> None:
+def phase_symbolic(cfg: AppConfig, out_dir: Path) -> None:
     """Fáze 1: symbolické řešení (sympy) a jeho shoda s analytickým řešením."""
     print("== Symbolické řešení (sympy) ==")
     expr = checked_symbolic(symbolic_solution())
@@ -133,7 +134,7 @@ def phase_symbolic(cfg: AppConfig) -> None:
     print(f"Největší rozdíl od analytického řešení na [0; {cfg.time.t_end:g}] roků: {diff:.3g}")
 
 
-def phase_equilibria(cfg: AppConfig) -> None:
+def phase_equilibria(cfg: AppConfig, out_dir: Path) -> None:
     """Fáze 2: rovnovážné stavy Malthusova a logistického modelu a jejich stabilita."""
     print("\n== Rovnovážné stavy a stabilita ==")
     m = cfg.model
@@ -147,7 +148,7 @@ def phase_equilibria(cfg: AppConfig) -> None:
                   f"{classify_stability(s_value)} pro r = {m.r:g}")
 
 
-def phase_compare(cfg: AppConfig) -> None:
+def phase_compare(cfg: AppConfig, out_dir: Path) -> None:
     """Fáze 3: Eulerova metoda, RK2, RK4, analytické řešení a solve_ivp (konstantní K).
 
     Odpovídá skriptům mbe_cv02_logisticky_2026.m (první část) a
@@ -200,11 +201,12 @@ def phase_compare(cfg: AppConfig) -> None:
         print(line)
 
     if numerical or p_ana is not None or reference is not None:
-        plot_comparison(cfg.plotting, GRAPHS_DIR, numerical, METHOD_LABELS, s.h,
-                        None if p_ana is None else (t_ana, p_ana), reference, ref.method)
+        exact = simulate_reference(f, m.P0, t_ana, PRECISE) if numerical else None
+        plot_comparison(cfg.plotting, out_dir, numerical, METHOD_LABELS, s.h,
+                        None if p_ana is None else (t_ana, p_ana), reference, ref.method, exact)
 
 
-def phase_variable_capacity(cfg: AppConfig) -> None:
+def phase_variable_capacity(cfg: AppConfig, out_dir: Path) -> None:
     """Fáze 4: logistický model s proměnnou kapacitou K(t) (zadání g).
 
     Odpovídá druhé části skriptu mbe_cv02_logisticky_2026.m. Kapacita se vyhodnocuje
@@ -239,8 +241,9 @@ def phase_variable_capacity(cfg: AppConfig) -> None:
               f"přesného řešení {np.max(np.abs(reference[1] - p_precise)):.3g}")
 
     if numerical or k_line is not None or reference is not None:
-        plot_variable_capacity(cfg.plotting, GRAPHS_DIR, numerical, METHOD_LABELS, s.h, k_line,
-                               reference, ref.method)
+        exact = simulate_reference(f, m.P0, t_fine, PRECISE) if numerical else None
+        plot_variable_capacity(cfg.plotting, out_dir, numerical, METHOD_LABELS, s.h, k_line,
+                               reference, ref.method, exact)
 
 
 PHASES = (phase_symbolic, phase_equilibria, phase_compare, phase_variable_capacity)

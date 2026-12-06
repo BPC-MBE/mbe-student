@@ -34,5 +34,5 @@ plotting:
     numerical: red
     analytical: blue
     reference: green
-  save: false         # true = uložit grafy do adresáře graphs/ (PNG)
+  save: true          # uložit grafy (PNG) a použitou konfiguraci do output/<experiment>/
   dpi: 150            # rozlišení uložených grafů [bodů na palec]

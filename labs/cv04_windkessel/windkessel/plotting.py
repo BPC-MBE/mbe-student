@@ -4,11 +4,13 @@ Meze os (D77, ``fit_axes``) určují jen vykreslené průběhy, které nedivergu
 Q(t), objem, vykreslené řešení ``solve_ivp`` a průběhy vlastního integrátoru s pevným
 krokem, které nedivergují. Průběh vlastního integrátoru se považuje za divergující, má-li
 neplatné hodnoty nebo překročí-li rozsah přesné reference (``solve_ivp`` s omezeným krokem
-a tolerancí, i nevykreslené) o víc než ``DIVERGENCE_TOL`` šířky tohoto rozsahu; zahrnuje
-to i stabilní, ale výrazně nepřesný průběh (velký krok). Takový průběh meze neurčuje, je
-oříznutý a v legendě má poznámku „(mimo rozsah)“. Nevykreslená reference meze neurčuje;
-jen když divergují všechny vykreslené průběhy osy, meze dá její rozsah. Časová osa vždy
-pokrývá celý vykreslený interval. Pevné meze os se nepoužívají.
+a tolerancí, i nevykreslené) o víc než ``DIVERGENCE_TOL`` šířky tohoto rozsahu. Takový
+průběh meze neurčuje, je oříznutý a v legendě má poznámku „(mimo rozsah)“. Práh 100 % je
+společný všem cvičením (D78): odchylka stabilní, ale nepřesné metody zůstane celá vidět
+(Eulerova metoda dvoubuněčného modelu s krokem 0,01 s překročí rozsah o 31 %), nestabilní
+krok 0,015 s jej překročí o víc než 10⁵ %. Nevykreslená reference meze neurčuje; jen když
+divergují všechny vykreslené průběhy osy, meze dá její rozsah. Časová osa vždy pokrývá
+celý vykreslený interval. Pevné meze os se nepoužívají.
 """
 
 from __future__ import annotations
@@ -28,7 +30,7 @@ Reference = tuple[np.ndarray, np.ndarray]  # přesná reference (x, y) pro test 
 L_PER_S_TO_L_PER_MIN = 60.0
 ML_PER_L = 1000.0
 AXIS_MARGIN = 0.05            # okraj osy y: podíl rozsahu dat
-DIVERGENCE_TOL = 0.05         # divergence: překročení rozsahu reference o víc než 5 % jeho šířky
+DIVERGENCE_TOL = 1.0          # divergence: překročení rozsahu reference o víc než jeho šířku
 OUT_OF_RANGE = " (mimo rozsah)"
 GUIDE = "guide"               # gid pomocných čar (osa nuly, konec systoly), meze neovlivní
 
